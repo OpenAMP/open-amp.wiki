@@ -39,4 +39,4 @@ For gracefully bringing down the remote context, the following steps can be perf
 1. The master application sends an application-specific shutdown message to the remote context
 2. The remote application cleans up application resources, sends a shutdown acknowledge to master, and invokes remoteproc_resource_deinit API to deinitialize remoteproc on the remote side.
 
-3. On receiving the shutdown acknowledge message, the master application invokes the remoteproc_shutdown API to shut down the remote processor and deinitialize remoteproc using remoteproc_deinit on its side. 
+3. On receiving the shutdown acknowledge message, the master application invokes the remoteproc_shutdown API to shut down the remote processor and de-initialize remoteproc using remoteproc_deinit on its side. 
