@@ -17,11 +17,8 @@ The following example showcases a sample master application that sends messages 
     /* Application provided callbacks */
     void rpmsg_channel_created( struct rpmsg_channel *rp_chnl );
     void rpmsg_channel_deleted( struct rpmsg_channel *rp_chnl );
-    void rpmsg_rx_cb_t( struct rpmsg_channel *rp_chnl,
-    void *data,
-    int len,
-    void * priv,
-    unsigned long src );
+    void rpmsg_rx_cb_t( struct rpmsg_channel *rp_chnl, void *data,
+                        int len, void * priv, unsigned long src );
     
     /* Globals */
     struct rpmsg_channel *app_rp_chnl;
@@ -29,77 +26,66 @@ The following example showcases a sample master application that sends messages 
     char s_buff[256];
     char r_buff[256];
     
-    int main( int argc , void *argv ) {
+    int main( int argc , void *argv ) { 
+        struct remote_proc *proc;
+        int	idx ,i,ret;
     
-    struct remote_proc *proc;
-    int	idx ,i,ret;
+        /* Initialize Remoteproc */
+        ret = remoteproc_init((void *) remote_fw_name,
+                  rpmsg_channel_created,
+                  rpmsg_channel_deleted,
+                  rpmsg_rx_cb_t, &proc);
     
-    /* Initialize Remoteproc */
-    ret = remoteproc_init((void *) remote_fw_name,
-    rpmsg_channel_created,
-    rpmsg_channel_deleted,
-    rpmsg_rx_cb_t, &proc);
+        /* Boot remote firmware */
+        if(!ret && (proc))
+            ret = remoteproc_boot(proc);
     
-    /* Boot remote firmware */
-    if(!ret && (proc))
-    ret = remoteproc_boot(proc);
+        if(!ret) {
+            /* Block waiting for invocation of rpmsg channel created callback. */
     
-    if(!ret)
-    {
-    /* Block waiting for invocation of rpmsg channel created callback.
-    */
+            /* In RTOS environments control should block here
+               on a blocking primitive, for example, semaphore, which would be
+               released by the rpmsg channel created callback */
     
-    /* In RTOS environments control should block here
-    on a blocking primitive, for example, semaphore, which would be
-    released by the rpmsg channel created callback */
+            /* In bare metal environments, control should block here
+               by spinning on a flag to be released by the rpmsg channel
+               created callback */
     
-    /* In bare metal environments, control should block here
-    by spinning on a flag to be released by the rpmsg channel
-    created callback */
+            /* This is pseudo-code */
+            wait()
     
-    /* This is pseudo-code */
-    wait()
-    
-    /* Setup the buffer with a pattern */
-    memset(s_buff, 0xA5, sizeof(s_buff));
-    
-    
-    /* Send data to remote side. */
-    rpmsg_send(app_rp_chnl, s_buff, sizeof(s_buff));
+            /* Setup the buffer with a pattern */
+            memset(s_buff, 0xA5, sizeof(s_buff));
+
+            /* Send data to remote side. */
+            rpmsg_send(app_rp_chnl, s_buff, sizeof(s_buff));
      
+            /* Block waiting for invocation of rpmsg rx callback. */
+            /* This is pseudo-code */
+            wait();
     
-    /* Block waiting for invocation of rpmsg rx callback. */
-    /* This is pseudo-code */
-    wait();
+            /* Verify the data received in r_buff */
+        }
     
-    /* Verify the data received in r_buff */
-    }
-    
-    /* Shut down the remote processor and de-initialize the system */
-    remoteproc_shutdown(proc);
-    remoteproc_deinit(proc);
+        /* Shut down the remote processor and de-initialize the system */
+        remoteproc_shutdown(proc);
+        remoteproc_deinit(proc);
     }
     
     void rpmsg_channel_created(struct rpmsg_channel *rp_chnl) {
-    
-    app_rp_chnl = rp_chnl;
-    
-    /* Release the context blocked on rpmsg channel creation callback invocation */
+        app_rp_chnl = rp_chnl;
+        /* Release the context blocked on rpmsg channel creation callback invocation */
     }
     
     void rpmsg_channel_deleted(struct rpmsg_channel *rp_chnl) {
-    
-    /* Clean up application resources used by rpmsg */
+        /* Clean up application resources used by rpmsg */
     }
     
     void rpmsg_rx_cb_t(struct rpmsg_channel *rp_chnl, void *data, int len,
-    void * priv,
-    unsigned long src) {
-    
-    /* Copy received data to application buffer */
-    memcpy(r_buff,data,len);
-    
-    /* Release the context blocked on rpmsg rx callback invocation */
+                       void * priv, unsigned long src) {
+        /* Copy received data to application buffer */
+        memcpy(r_buff,data,len);
+        /* Release the context blocked on rpmsg rx callback invocation */
     }
 
 # RPMsg API Usage From Remote Software Context
@@ -107,16 +93,14 @@ After the remote image is up and running, the user application waits for the cha
 
 The code example below shows an echo remote application that uses the RPMsg APIs to echo data received from the master.
 
-#include "open_amp.h"
+    #include "open_amp.h"
 
-/* Internal functions */
-static void rpmsg_channel_created(struct rpmsg_channel *rp_chnl);
-static void rpmsg_channel_deleted(struct rpmsg_channel *rp_chnl);
- 
+    /* Internal functions */
+    static void rpmsg_channel_created(struct rpmsg_channel *rp_chnl);
+    static void rpmsg_channel_deleted(struct rpmsg_channel *rp_chnl);
+    static void rpmsg_rx_cb_t(struct rpmsg_channel *, void *, int, void *, unsigned long);
 
-static void rpmsg_rx_cb_t(struct rpmsg_channel *, void *, int, void *, unsigned long);
-
-/* Globals */
+    /* Globals */
     static struct rpmsg_channel *app_rp_chnl;
     static struct remote_proc *proc = NULL;
     static struct rsc_table_info rsc_info;
@@ -125,47 +109,44 @@ static void rpmsg_rx_cb_t(struct rpmsg_channel *, void *, int, void *, unsigned 
     /* Application entry point */
     int main()
     {
-    int ret;
-    rsc_info.rsc_tab = (struct resource_table *)&resources;
-    rsc_info.size = sizeof(resources);
-    /* Application specific initialization
-    .
-    .
-    .*/
+        int ret;
+        rsc_info.rsc_tab = (struct resource_table *)&resources;
+        rsc_info.size = sizeof(resources);
+        /* Application specific initialization
+        .
+        .
+        . */
     
-    /* Initialize remoteproc on the remote side */
-    ret = remoteproc_resource_init(&rsc_info, rpmsg_channel_created,
-    rpmsg_channel_deleted, rpmsg_rx_cb_t,
-    &proc);
+        /* Initialize remoteproc on the remote side */
+        ret = remoteproc_resource_init(&rsc_info, rpmsg_channel_created,
+                rpmsg_channel_deleted, rpmsg_rx_cb_t, &proc);
     
-    if (ret)
-    {
-    printf("Error during initialization\r\n");
-    }
+        if (ret) {
+            printf("Error during initialization\r\n");
+        }
     
-    /* Wait in infinite loop – echo functionality is provided by callback functions*/
+        /* Wait in infinite loop – echo functionality is provided by callback functions*/
     
-    while(1)
-    {
-    sleep(100);
-    }
-    
-    return 0;
+        while(1) {
+             sleep(100);
+        }
+     
+        return 0;
     }
     
     static void rpmsg_channel_created(struct rpmsg_channel *rp_chnl)
     {
-    /* New channel created, save its handle for subsequent reference */
-    app_rp_chnl = rp_chnl;
+        /* New channel created, save its handle for subsequent reference */
+        app_rp_chnl = rp_chnl;
     }
     
     static void rpmsg_channel_deleted(struct rpmsg_channel *rp_chnl)
     {
-    /* perform any clean up required */
+        /* perform any clean up required */
     }
     
     static void rpmsg_rx_cb_t(struct rpmsg_channel *rp_chnl, void *data, int len, void * priv, unsigned long src)
     {
-    /* Echo data back to master*/
-    rpmsg_send(rp_chnl, data, len);
+        /* Echo data back to master*/
+        rpmsg_send(rp_chnl, data, len);
     }
