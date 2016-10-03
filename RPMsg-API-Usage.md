@@ -150,3 +150,407 @@ The code example below shows an echo remote application that uses the RPMsg APIs
         /* Echo data back to master*/
         rpmsg_send(rp_chnl, data, len);
     }
+
+# RPMsg API Functions
+The RPMSG framework provides following RPMsg APIs for messaging:
+* rpmsg_send
+* rpmsg_sendto
+* rpmsg_send_offchannel
+* rpmsg_trysend
+* rpmsg_trysendto
+* rpmsg_trysendoffchannel
+* rpmsg_get_buffer_size
+* rpmsg_create_ept
+* rpmsg_destroy_ept
+* rpmsg_chnl_cb_t
+* rpmsg_rx_cb_t
+ 
+## rpmsg_send
+
+### Target Files:
+* Function definition — lib/rpmsg/rpmsg.h
+
+This function sends user provided data of specified size to the default endpoint associated with the RPMsg channel. If no TX buffers are available, the API will either block until one becomes available or a timeout of 15 seconds elapses. This function copies the data in its internal buffer so the caller can reclaim the buffer once this call has been returned.
+
+### Usage
+
+    static inline int rpmsg_send(struct rpmsg_channel *rpdev, void *data, int len);
+
+### Arguments
+* rpdev
+  IN direction — The pointer to the RPMsg device
+* data
+  IN direction — The pointer to the buffer containing data
+* len
+  IN direction — The size of the data, in bytes, to transmit
+
+### Return Values
+* RPMSG_SUCCESS
+  The operation completed successfully.
+* RPMSG_ERR_PARAM
+  An invalid parameter was received.
+* RPMSG_ERR_DEV_STATE
+  The remote device is in an invalid state. The device is not in a ready state yet.
+* RPMSG_ERR_NO_MEM
+  An out-of-memory error was received.
+* RPMSG_ERR_NO_BUFF
+  No buffer is present in the virtqueue.
+
+## rpmsg_sendto
+Target Files:
+* Function definition — lib/rpmsg/rpmsg.h
+
+This function sends user provided data of specified size to the RPMsg device endpoint with specfied destination address. In case there are no TX buffers available, the API will block until one becomes available, or a timeout of 15 seconds elapses. This function copies the data in its internal buffer so the caller can reclaim the buffer once this call has been returned.
+
+### Usage
+
+    static inline int rpmsg_sendto(struct rpmsg_channel *rpdev, void *data, int	len, unsigned long dst);
+
+### Arguments
+* rpdev
+IN direction — The pointer to the RPMsg device
+•	data
+IN direction — The pointer to the buffer containing data
+•	len
+IN direction — The size of the data, in bytes, to transmit
+•	dst
+IN direction — The destination address of the message
+
+Return Values
+•	RPMSG_SUCCESS
+
+The operation completed successfully.
+•	RPMSG_ERR_PARAM
+
+An invalid parameter was received.
+•	RPMSG_ERR_DEV_STATE
+
+The remote device is in an invalid state. The device is not in a ready state yet.
+•	RPMSG_ERR_NO_MEM
+
+An out-of-memory error was received.
+•	RPMSG_ERR_NO_BUFF
+
+No buffer is present in the virtqueue.
+ 
+
+Related Topics
+
+RPMsg API Functions
+ 
+
+rpmsg_send_offchannel
+
+Target Files:
+•	Function definition — open_amp/rpmsg/rpmsg.h
+
+This function sends a message using explicit src/dst addresses. In case there are no TX buffers available, the API will block until one becomes available, or a timeout of 15 seconds elapses. This function copies the data in its internal buffer so the caller can reclaim the buffer once this call has been returned.
+
+Usage
+
+static inline int rpmsg_send_offchannel(struct rpmsg_channel *rpdev, unsigned long	src, unsigned long	dst, void	*data, int	len);
+
+Arguments
+•	rpdev
+IN direction — The pointer to the RPMsg device
+•	src
+IN direction — The source address of the message
+•	dst
+IN direction — The destination address of the message
+•	data
+IN direction — The pointer to the buffer containing data
+•	len
+IN direction — The size of the data, in bytes, to transmit
+
+Return Values
+•	RPMSG_SUCCESS
+
+The operation completed successfully.
+•	RPMSG_ERR_PARAM
+
+An invalid parameter was received.
+•	RPMSG_ERR_DEV_STATE
+
+The remote device is in an invalid state. The device is not in a ready state yet.
+•	RPMSG_ERR_NO_MEM
+
+An out-of-memory error was received.
+ 
+
+• 	RPMSG_ERR_NO_BUFF
+
+No buffer is present in the virtqueue.
+
+Related Topics
+
+RPMsg API Functions
+ 
+
+rpmsg_trysend
+
+Target Files:
+•	Function definition — open_amp/rpmsg/rpmsg.h
+
+This function sends user-provided data of specified size to the default endpoint associated with the RPMsg channel. The src and the dst address are that of the RPMsg channel itself. In case there are no TX buffers available, the API will immediately return with an error code. This function copies the data in its internal buffer so the caller can reclaim the buffer once this function has been returned.
+
+Usage
+
+static inline int rpmsg_trysend(struct rpmsg_channel *rpdev, void	*data, int	len);
+
+Arguments
+•	rpdev
+IN direction — The pointer to the RPMsg device
+•	data
+IN direction — The pointer to the buffer containing data
+•	len
+IN direction — The size of the data, in bytes, to transmit
+
+Return Values
+•	RPMSG_SUCCESS
+
+The operation completed successfully.
+•	RPMSG_ERR_PARAM
+
+An invalid parameter was received.
+•	RPMSG_ERR_DEV_STATE
+
+The remote device is in an invalid state. The device is not in a ready state yet.
+•	RPMSG_ERR_NO_MEM
+
+An out-of-memory error was received.
+•	RPMSG_ERR_NO_BUFF
+
+No buffer is present in the virtqueue.
+
+Related Topics
+
+RPMsg API Functions
+ 
+
+rpmsg_trysendto
+
+Target Files:
+•	Function definition — open_amp/rpmsg/rpmsg.h
+
+This function sends user-provided data of specified size to the RPMsg device endpoint with the specfied destination address. In case there are no TX buffers available, the API will immeditately return with an error code. This function copies the data in its internal buffer so the caller can reclaim the buffer once this call has been returned.
+
+Usage
+
+static inline int rpmsg_trysendto(struct rpmsg_channel *rpdev, void	*data,
+int	len, unsigned long	dst);
+
+Arguments
+•	rpdev
+IN direction — The pointer to the RPMsg channel
+•	data
+IN direction — The pointer to the buffer containing data
+•	len
+IN direction — The size of the data, in bytes, to transmit
+•	dst
+IN direction — The destination address of the message
+
+Return Values
+•	RPMSG_SUCCESS
+
+The operation completed successfully.
+•	RPMSG_ERR_PARAM
+
+An invalid parameter was received.
+•	RPMSG_ERR_DEV_STATE
+
+The remote device is in an invalid state. The device is not in a ready state yet.
+•	RPMSG_ERR_NO_MEM
+
+An out-of-memory error was received.
+•	RPMSG_ERR_NO_BUFF
+
+No buffer is present in the virtqueue.
+ 
+
+Related Topics
+
+RPMsg API Functions
+ 
+
+rpmsg_trysendoffchannel
+
+Target Files:
+•	Prototype definition — open_amp/rpmsg/rpmsg.h
+•	Function definition — open_amp/rpmsg/rpmsg.c
+
+This function sends messages to the default endpoint associated with the RPMsg channel. In case there are no TX buffers available, the API will immediately return with an error code. This function copies the data in its internal buffer so the caller can reclaim the buffer once this call has been returned.
+
+Usage
+
+int rpmsg_trysendoffchannel(struct rpmsg_channel *rp_chnl, unsigned long	src, unsigned long	dst,
+char	*data, int	len);
+
+Arguments
+•	rp_chnl
+IN direction — The pointer to the RPMsg channel
+•	src
+IN direction — The source address of the message
+•	dst
+IN direction — The destination address of the message
+•	data
+IN direction — The pointer to the buffer containing data
+•	len
+IN direction — The size of the data, in bytes, to transmit
+
+Return Values
+•	RPMSG_SUCCESS
+
+The operation completed successfully.
+•	RPMSG_ERR_PARAM
+
+An invalid parameter was received.
+•	RPMSG_ERR_DEV_STATE
+
+The remote device is in an invalid state. The device is not in a ready state yet.
+•	RPMSG_ERR_NO_MEM
+ 
+
+An out-of-memory error was received.
+•	RPMSG_ERR_NO_BUFF
+
+No buffer is present in the virtqueue.
+
+Related Topics
+
+RPMsg API Functions
+ 
+
+rpmsg_get_buffer_size
+
+Target Files:
+•	Prototype definition — open_amp/rpmsg/rpmsg.h
+•	Function definition — open_amp/rpmsg/rpmsg.c
+
+This function returns the size of the buffer that is available for sending messages.
+
+Usage
+
+int rpmsg_get_buffer_size(struct rpmsg_channel *rp_chnl);
+
+Arguments
+•	rp_chnl
+IN direction — The pointer to the RPMsg channel
+
+Return Values
+•	RPMSG_SUCCESS
+
+The operation completed successfully.
+•	RPMSG_ERR_PARAM
+
+An invalid parameter was passed.
+•	RPMSG_ERR_DEV_STATE
+
+The remote device is in an invalid state. The device is not in a ready state yet.
+
+Related Topics
+
+RPMsg API Functions
+ 
+
+rpmsg_create_ept
+
+Target Files:
+•	Prototype definition — open_amp/rpmsg/rpmsg.h
+•	Function definition — open_amp/rpmsg/rpmsg.c
+
+This function creates a new endpoint for a given RPMsg channel and returns it to the caller.
+
+Usage
+
+struct rpmsg_endpoint *rpmsg_create_ept(struct rpmsg_channel *rp_chnl, rpmsg_rx_cb_t	cb,
+void	*priv, unsigned long	addr);
+
+Arguments
+•	rp_chnl
+IN direction — The pointer to the RPMsg channel.
+•	cb
+IN direction — The rx callback function for the endpoint.
+•	priv
+IN direction — Any private data; provided as a parameter in the callback.
+•	addr
+IN direction — The local (src) address of the endpoint. If RPMSG_ADDR_ANY is passed as an address, the RPMsg driver chooses the address itself.
+
+Return Values
+•	RPMSG_NULL
+
+This value returns only if an error occurs; otherwise, a valid pointer returns.
+
+Related Topics
+
+RPMsg API Functions
+ 
+
+rpmsg_destroy_ept
+
+Target Files:
+•	Prototype definition — open_amp/rpmsg/rpmsg.h
+•	Function definition — open_amp/rpmsg/rpmsg.c
+
+This function deletes the RPMsg endpoint and reclaims resources.
+
+Usage
+
+void rpmsg_destroy_ept(struct rpmsg_endpoint *rp_ept);
+
+Arguments
+•	rp_ept
+IN direction — The pointer to the RPMsg endpoint to deinitialize
+
+Return Values
+
+None.
+
+Related Topics
+
+RPMsg API Functions
+ 
+
+rpmsg_chnl_cb_t
+
+This is a typdef for channel creation/deletion callback that an application registers with the rpmsg driver during calls to remoteproc_init and remoteproc_resource_init functions.
+
+An example channel creation callback function declaration is provided under Usage.
+
+Usage
+
+void rpmsg_chnl_cb_t(struct rpmsg_channel *rp_chnl);
+
+Arguments
+•	rp_chnl
+IN direction — The pointer to the created RPMsg channel
+
+Related Topics
+
+RPMsg API Functions
+ 
+
+rpmsg_rx_cb_t
+
+Target Files:
+•	Function definition — open_amp/rpmsg/rpmsg_core.h
+
+This is a typedef for the data rx completion callback function that an application must provide during calls to remoteproc_init and rpmsg_create_ept functions. This callback is invoked  by the RPMsg driver when data is received. The application must copy the data to the local buffer before returning this callback fucnction.
+
+An example rx callback function declaration is provided under Usage.
+
+Usage
+
+void rpmsg_rx_complete (struct rpmsg_channel *rp_chnl, void	*data,
+int	len, void	*priv, unsigned long	src);
+
+Arguments
+•	rp_chnl
+IN direction — The pointer to the RPMsg channel on which data is received.
+•	data
+IN direction — The buffer containing received data.
+•	len
+IN direction — The size of data received, in bytes
+•	priv
+IN direction — Any private data provided during endpoint creation
+•	src
+IN direction — The address of the endpoint from which data is received
