@@ -101,3 +101,71 @@ The following example showcases a sample master application that sends messages 
     
     /* Release the context blocked on rpmsg rx callback invocation */
     }
+
+# RPMsg API Usage From Remote Software Context
+After the remote image is up and running, the user application waits for the channel creation callback. The remote application is free to start communications with the master context from that point onward.
+
+The code example below shows an echo remote application that uses the RPMsg APIs to echo data received from the master.
+
+#include "open_amp.h"
+
+/* Internal functions */
+static void rpmsg_channel_created(struct rpmsg_channel *rp_chnl);
+static void rpmsg_channel_deleted(struct rpmsg_channel *rp_chnl);
+ 
+
+static void rpmsg_rx_cb_t(struct rpmsg_channel *, void *, int, void *, unsigned long);
+
+/* Globals */
+    static struct rpmsg_channel *app_rp_chnl;
+    static struct remote_proc *proc = NULL;
+    static struct rsc_table_info rsc_info;
+    extern const struct remote_resource_table resources;
+    
+    /* Application entry point */
+    int main()
+    {
+    int ret;
+    rsc_info.rsc_tab = (struct resource_table *)&resources;
+    rsc_info.size = sizeof(resources);
+    /* Application specific initialization
+    .
+    .
+    .*/
+    
+    /* Initialize remoteproc on the remote side */
+    ret = remoteproc_resource_init(&rsc_info, rpmsg_channel_created,
+    rpmsg_channel_deleted, rpmsg_rx_cb_t,
+    &proc);
+    
+    if (ret)
+    {
+    printf("Error during initialization\r\n");
+    }
+    
+    /* Wait in infinite loop – echo functionality is provided by callback functions*/
+    
+    while(1)
+    {
+    sleep(100);
+    }
+    
+    return 0;
+    }
+    
+    static void rpmsg_channel_created(struct rpmsg_channel *rp_chnl)
+    {
+    /* New channel created, save its handle for subsequent reference */
+    app_rp_chnl = rp_chnl;
+    }
+    
+    static void rpmsg_channel_deleted(struct rpmsg_channel *rp_chnl)
+    {
+    /* perform any clean up required */
+    }
+    
+    static void rpmsg_rx_cb_t(struct rpmsg_channel *rp_chnl, void *data, int len, void * priv, unsigned long src)
+    {
+    /* Echo data back to master*/
+    rpmsg_send(rp_chnl, data, len);
+    }
