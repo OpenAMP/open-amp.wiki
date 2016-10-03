@@ -45,75 +45,60 @@ Consider an example of platform information provided by bare metal applications.
 
 For example, if there is a system with three cores, then for the master context, two such nodes would be defined corresponding to each remote. In the case of the remote, only one node is required (for the master, since each remote can have one master only).
 
-struct hil_proc example_node =
-{
-/* CPU node for remote context */
-{
-/* CPU ID of master */ MASTER_CPU_ID,
-/* Shared memory info - Last field is not used currently */
-{
-SHM_ADDR, SHM_SIZE, 0x00
-},
-/* VirtIO device info */
-{
- 
+    struct hil_proc example_node =
+        /* CPU node for remote context */
+        {
+            /* CPU ID of master */ MASTER_CPU_ID,
+            /* Shared memory info - Last field is not used currently */
+            {
+                SHM_ADDR, SHM_SIZE, 0x00
+            },
+            /* VirtIO device info */
+            {
+                /* Leave these three fields empty as these are obtained from rsc
+                 * table.
+                 */
+                0, 0, 0,
+                /* Vring info */
+                {
+                    {
+                        /* Provide only vring interrupts info here. Other fields are
+                         * obtained from the resource table so leave them empty. */
+                        NULL, NULL, 0, 0,
+                        {
+                            VRING0_IPI_VECT,IPI_PRIORITY,IPI_POLARITY,NULL
+                        }
+                    },
+                    {
+                        NULL, NULL, 0, 0,
+                        {
+                            VRING1_IPI_VECT, IPI_PRIORITY,IPI_POLARITY,NULL
+                        }
+                    }
+                }
+            },
+            /* Number of RPMSG channels */
+            1,
+            /* RPMSG channel info */
+            {
+                {"rpmsg-openamp-demo-channel"}
+            },
+            /* HIL platform ops table. */ NULL,
+            /* Next three fields are for future use only */
+            0,
+            0,
+            NULL
+        };
 
-/* Leave these three fields empty as these are obtained from rsc
-* table.
-*/
-0, 0, 0,
-/* Vring info */
-{
-{
-/* Provide only vring interrupts info here. Other
-fields are
-* obtained from the resource table so leave them
-empty.
-*/
-NULL, NULL, 0, 0,
-{
-VRING0_IPI_VECT,IPI_PRIORITY,IPI_POLARITY,NULL
-}
-},
-{
-NULL, NULL, 0, 0,
-{
-VRING1_IPI_VECT, IPI_PRIORITY,IPI_POLARITY,NULL
-}
-}
-}
-},
-/* Number of RPMSG channels */
-1,
-/* RPMSG channel info */
-{
-{"rpmsg-openamp-demo-channel"}
-},
-/* HIL platform ops table. */ NULL,
-/* Next three fields are for future use only */
-0,
-0,
-NULL
-}
-
-int platform_get_processor_info(struct hil_proc *proc , int cpu_id) {
-int idx;
-for(idx = 0; idx < sizeof(proc_table)/sizeof(struct hil_proc); idx++)
-{
-if((cpu_id == HIL_RSVD_CPU_ID) || (proc_table[idx].cpu_id ==
- 
-cpu_id) ) {
-
-
-}
- 
-
-env_memcpy(proc,&proc_table[idx], sizeof(struct hil_proc));
-return 0;
- 
-}
-return -1;
-}
-
- 
-
+    int platform_get_processor_info(struct hil_proc *proc , int cpu_id)
+    {
+        int idx;
+        for (idx = 0; idx < sizeof(proc_table)/sizeof(struct hil_proc); idx++) {
+            if ((cpu_id == HIL_RSVD_CPU_ID) || (proc_table[idx].cpu_id ==
+               cpu_id) ) {
+               env_memcpy(proc,&proc_table[idx], sizeof(struct hil_proc));
+               return 0;
+            }
+        }
+        return -1;
+    }
