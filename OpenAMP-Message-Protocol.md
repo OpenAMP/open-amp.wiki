@@ -64,6 +64,6 @@ Every RPMsg endpoint has a unique src address and associated call back function.
 
 ![RPMsg Endpoints](http://openamp.github.io/images/rpmsg_endpoints.jpg)
  
-# RPMSG Protocol Limitations
+# RPMsg Protocol Limitations
 * The RPMSG document has the concept of the static channel but it is not implemented in upstream Linux and OpenAMP. Please see https://www.kernel.org/doc/Documentation/rpmsg.txt. The protocol must define connection sequence when channel is created statically. 
 * No synchronization point is defined by the RPMsg after which both sides can communicate reliably with each other. In the current protocol, at startup, the master sends notification to remote to let it know that it can receive name service announcement. However, master does not consider the fact that if the remote is ready to  handle notification at this point in time.
