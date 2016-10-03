@@ -11,7 +11,6 @@ The high level components, such as RPMSG and Remoteproc, use abstractions provid
 | HIL Implementation File | Description |
 |---| ---|
 | lib/include/openamp/hil.h | This is generic code that will not require porting. Exposes public interface of HIL to higher level software modules (rpmsg, remoteproc). It also defines interface for platform and config porting components. |
-| lib/common/hil.c| This is generic code that will not require porting.
-Implements the HIL APIs that enable higher layers to access the HIL data structures. |
+| lib/common/hil.c| This is generic code that will not require porting. Implements the HIL APIs that enable higher layers to access the HIL data structures. |
 
 
