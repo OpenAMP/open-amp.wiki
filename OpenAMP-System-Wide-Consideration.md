@@ -32,6 +32,7 @@ Figure 2-2. Determining the Memory Layout in an AMP System
 * Ensure cooperative usage of shared resources between software environments in the AMP system
 
   For the purpose of this discussion, assume you are using a Linux master/bare metal- based remote system configuration.
+
   The interrupt controller is typically a shared resource in multicore SoCs. It is general practice for OSs to reset and initialize (clear and disable all interrupts) the interrupt controller during their boot sequence given the general assumption that the OS would own the entire system. This will not work in AMP systems; if an OS in remote software context resets and initializes the interrupt controller, it would catastrophically break the master software contexts run time since the master context could already be using the interrupt controller to manage its interrupt resources. Therefore, remote software environments should be patched such that they cooperatively use the interrupt controller (for example, do not reset/clear/disable all interrupts blindly but initialize only the interrupts that belong to the remote context). Ensure the timer peripheral used by the
  
    remote OS/RTOS context is different from the one used by the master software context so the individual run-times do not interfere with each other.
