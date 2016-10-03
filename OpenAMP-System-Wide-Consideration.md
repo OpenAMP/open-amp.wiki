@@ -9,6 +9,7 @@ systems using the OpenAMP framework.
   * Case 1 — A single master software context on processor 1 controlling life cycle and communicating with two independent remote software contexts on processors 2 and 3, in star topology,
 
   * Case 2 — Master software context 1 on processor 1 brings up remote software context 1 on processor 2. This context acts as master software context 2 for remote software context 2 on processor 3, in chain topology.
+    ![System Topology Types](http://openamp.github.io/images/system_topoloty_types.jpg)
 
 * Determine system and IO resource partitioning
   
@@ -24,10 +25,8 @@ systems using the OpenAMP framework.
 
   To develop an AMP system using the OpenAMP Framework, it is important to determine the memory regions that would be owned and shared between each of the participating software environments in the AMP system. For example, in a configuration such as this, the memory address ranges owned (for code/data/bss/heap) by each participating OS or bare metal context, and the shared memory regions to be used by IPC mechanisms (virtio rings and memory for data buffers) needs to be determined. Memory alignment requirements should be taken into consideration while making this determination.
  
-
-   Figure 2-2 illustrates the memory layout for Linux master/Nucleus RTOS-based remote application, and Nucleus RTOS-based master/bare metal-based remote application in chain configuration. After the memory layout is determined, update the platform specific data accessible using the Hardware Interface Layer (HIL) to reflect the memory layout of choice.
-
-   Figure 2-2. Determining the Memory Layout in an AMP System
+   The following image illustrates the memory layout for Linux master/Nucleus RTOS-based remote application, and Nucleus RTOS-based master/bare metal-based remote application in chain configuration. After the memory layout is determined, update the platform specific data accessible using the Hardware Interface Layer (HIL) to reflect the memory layout of choice.
+   ![Determinint the Memory Layout in an AMP System](http://openamp.github.io/images/determine_memory_layout_in_AMP_System.jpg)
 
 * Ensure cooperative usage of shared resources between software environments in the AMP system
 
