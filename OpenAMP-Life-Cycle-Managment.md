@@ -11,8 +11,7 @@ The remoteproc APIs provide life cycle management of remote processors by perfor
 The remoteproc component currently supports Executable and Linkable Format (ELF) for the remote firmware; however, the framework can be easily extended to support other image formats. The remote firmware image publishes the system resources it requires to remoteproc on the master using a statically linked resource table data structure. The resource table data structure contains entries that define the system resources required by the remote firmware (for example, contiguous memory carve-outs required by remote firmware’s code and data sections), and features/functionality supported by the remote firmware (like virtio devices and their configuration information required for RPMsg-based IPC).
  
 The remoteproc APIs on the master processor use the information published through the firmware resource table to allocate appropriate system resources and to create virtio devices for IPC with the remote software context. The following figure illustrates the resource table usage.
-
-Figure 3-1. remoteproc Conceptual Diagram
+![remoteproc diagram](http://openamp.github.io/images/remoteproc_conceptual_diagram.jpg)
 
 When the application on the master calls to the remoteproc_init API, it performs the following:
 * Causes remoteproc to fetch the firmware ELF image and decode it
