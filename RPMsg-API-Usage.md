@@ -11,7 +11,7 @@ After bringing up the remote context, the user application is free to use rpmsg 
 Instructions for bringing up the remote context are present in “remoteproc API Usage” on page 20.
 
 The following example showcases a sample master application that sends messages to a remote, using the rpmsg_send API, then waits for an echo from the remote.
-`
+
     #include "open_amp.h"
     
     /* Application provided callbacks */
@@ -101,4 +101,3 @@ The following example showcases a sample master application that sends messages 
     
     /* Release the context blocked on rpmsg rx callback invocation */
     }
-`
