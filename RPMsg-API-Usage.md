@@ -168,7 +168,7 @@ The RPMSG framework provides following RPMsg APIs for messaging:
 ## rpmsg_send
 
 ### Target Files:
-* Function definition — lib/rpmsg/rpmsg.h
+* Function definition — lib/include/openamp/rpmsg.h
 
 This function sends user provided data of specified size to the default endpoint associated with the RPMsg channel. If no TX buffers are available, the API will either block until one becomes available or a timeout of 15 seconds elapses. This function copies the data in its internal buffer so the caller can reclaim the buffer once this call has been returned.
 
@@ -198,7 +198,7 @@ This function sends user provided data of specified size to the default endpoint
 
 ## rpmsg_sendto
 Target Files:
-* Function definition — lib/rpmsg/rpmsg.h
+* Function definition — lib/include/openamp/rpmsg.h
 
 This function sends user provided data of specified size to the RPMsg device endpoint with specfied destination address. In case there are no TX buffers available, the API will block until one becomes available, or a timeout of 15 seconds elapses. This function copies the data in its internal buffer so the caller can reclaim the buffer once this call has been returned.
 
@@ -230,7 +230,7 @@ This function sends user provided data of specified size to the RPMsg device end
 
 ## rpmsg_send_offchannel
 ### Target Files:
-* Function definition — lib/rpmsg/rpmsg.h
+* Function definition — lib/include/openamp/rpmsg.h
 
 This function sends a message using explicit src/dst addresses. In case there are no TX buffers available, the API will block until one becomes available, or a timeout of 15 seconds elapses. This function copies the data in its internal buffer so the caller can reclaim the buffer once this call has been returned.
 
@@ -264,7 +264,7 @@ This function sends a message using explicit src/dst addresses. In case there ar
 
 ## rpmsg_trysend
 ### Target Files:
-* Function definition — lib/rpmsg/rpmsg.h
+* Function definition — lib/include/openamp/rpmsg.h
 
 This function sends user-provided data of specified size to the default endpoint associated with the RPMsg channel. The src and the dst address are that of the RPMsg channel itself. In case there are no TX buffers available, the API will immediately return with an error code. This function copies the data in its internal buffer so the caller can reclaim the buffer once this function has been returned.
 
@@ -294,7 +294,7 @@ This function sends user-provided data of specified size to the default endpoint
 
 ## rpmsg_trysendto
 ### Target Files:
-* Function definition — lib/rpmsg/rpmsg.h
+* Function definition — lib/include/openamp/rpmsg.h
 
 This function sends user-provided data of specified size to the RPMsg device endpoint with the specfied destination address. In case there are no TX buffers available, the API will immeditately return with an error code. This function copies the data in its internal buffer so the caller can reclaim the buffer once this call has been returned.
 
@@ -326,7 +326,7 @@ This function sends user-provided data of specified size to the RPMsg device end
  
 ## rpmsg_trysendoffchannel
 ### Target Files:
-* Prototype definition — lib/rpmsg/rpmsg.h
+* Prototype definition — lib/include/openamp/rpmsg.h
 * Function definition — lib/rpmsg/rpmsg.c
 
 This function sends messages to the default endpoint associated with the RPMsg channel. In case there are no TX buffers available, the API will immediately return with an error code. This function copies the data in its internal buffer so the caller can reclaim the buffer once this call has been returned.
@@ -360,7 +360,7 @@ This function sends messages to the default endpoint associated with the RPMsg c
 
 ## rpmsg_get_buffer_size
 ### Target Files:
-* Prototype definition — lib/rpmsg/rpmsg.h
+* Prototype definition — lib/include/openamp/rpmsg.h
 * Function definition — lib/rpmsg/rpmsg.c
 
 This function returns the size of the buffer that is available for sending messages.
@@ -383,7 +383,7 @@ This function returns the size of the buffer that is available for sending messa
 
 ## rpmsg_create_ept
 ### Target Files:
-* Prototype definition — lib/rpmsg/rpmsg.h
+* Prototype definition — lib/include/openamp/rpmsg.h
 * Function definition — lib/rpmsg/rpmsg.c
 
 This function creates a new endpoint for a given RPMsg channel and returns it to the caller.
@@ -408,7 +408,7 @@ This function creates a new endpoint for a given RPMsg channel and returns it to
 
 ## rpmsg_destroy_ept
 ### Target Files:
-* Prototype definition — lib/rpmsg/rpmsg.h
+* Prototype definition — lib/include/openamp/rpmsg.h
 * Function definition — lib/rpmsg/rpmsg.c
 
 This function deletes the RPMsg endpoint and reclaims resources.
@@ -426,7 +426,7 @@ None.
 
 ## rpmsg_chnl_cb_t
 #### Target Files:
-* Function definition — lib/rpmsg/rpmsg_core.h
+* Function definition — lib/include/openamp/rpmsg_core.h
 
 This is a typdef for channel creation/deletion callback that an application registers with the rpmsg driver during calls to remoteproc_init and remoteproc_resource_init functions.
 
@@ -442,7 +442,7 @@ An example channel creation callback function declaration is provided under Usag
 
 ## rpmsg_rx_cb_t
 #### Target Files:
-* Function definition — lib/rpmsg/rpmsg_core.h
+* Function definition — lib/include/openamp/rpmsg_core.h
 
 This is a typedef for the data rx completion callback function that an application must provide during calls to remoteproc_init and rpmsg_create_ept functions. This callback is invoked  by the RPMsg driver when data is received. The application must copy the data to the local buffer before returning this callback fucnction.
 
