@@ -104,3 +104,58 @@ For example, if there is a system with three cores, then for the master context,
     }
 
 ## System Environment Porting
+The env directory contains the file `lib/include/openamp/env.h`, which declares all the environment-specific APIs required by the OpenAMP Framework. The OpenAMP Framework reference implementation for Zynq and Zynq UltraScale+ MPSoC contains environmental API implementations/abstractions for simple bare metal execution environments. This reference implementation for Zynq family should serve as a good starting point for enabling other new environments.
+
+The following table presents the key environment APIs and a brief description their expected functionality/implementation.
+
+| Env API | Expected functionality |
+| --- | --- |
+| env_init, env_deinit |Implements the OpenAMP Framework required, environment-specific initialization and deinitialization (for example, in the reference implementation). For bare metal environments: These APIs are stubs that do nothing. |
+| env_allocate_memory, env_deallocate_memory | Implements environment-specific dynamic memory allocation and deallocation primitives. |
+ 
+
+env_memset, env_memcpy, env_strlen, env_strcpy, env_strcmp, env_strncpy, env_strncmp, env_print
+ 
+
+Implements env-layer mapping for the toolset and provides C library primitives used by the OpenAMP Framework. You can provide your own implementation of these APIs to enable the OpenAMP Framework to be used in embedded environments that do not have toolset- provided C libraries available.
+ 
+
+env_map_vatopa, env_map_patova	Implements environment-provided primitives to convert physical address to virtual address and the other way around as well.
+
+env_mb, env_rmb, env_wmb	Implements memory barriers using environment-provided primitives.
+ 
+
+env_create_mutex, env_lock_mutex, env_unlock_mutex, env_delete_mutex
+ 
+
+Implements protection mechanisms depending on the software environment. In the case of RTOS, this API can use
+RTOS provided mutex or binary semaphore primitives to provide env-layer abstractions for protecting access to shared resources.
+
+In the case of bare metal environments where threading capability is typically not present, this API can disable interrupts globally to protect access to shared resources.
+ 
+
+Table 6-4. Environment Porting APIs (cont.)
+ 
+
+env_create_sync_lock, env_acquire_sync_lock, env_release_sync_lock, env_delete_sync_lock
+ 
+
+Implements synchronization mechanisms depending on the software environment. In the case of RTOS, this API can use RTOS-provided blocking primitives like semaphores to enable synchronization.
+ 
+
+In the case of bare metal, this API can use atomic spinlocks to enable synchronization.
+
+env_disable_interrupts, env_restore_interrupts	Implements global interrupt enablement and disablement abstractions using
+environment-provided primitives.
+
+env_sleep_msec	Implements timed sleep abstraction using environment-provided primitives.
+ 
+
+env_enable_interrupt, env_disable_interrupt, env_register_isr
+ 
+
+Implements environmental abstraction to control processor interrupts on a per interrupt basis using environment-provided primitives.
+ 
+
+env_map_memory	Implements environment abstraction to create a MMU tlb entry for a user-specified memory region using environment- provided primitives.
+ 
