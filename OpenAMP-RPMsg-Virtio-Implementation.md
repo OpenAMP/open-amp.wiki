@@ -1,0 +1,3 @@
+# Virtio Overview
+The virtio transport abstraction was originally developed for para-virtualization of Linux-based guests for lguest and KVM hypervisors. It serves as a standardized interface that lguest, KVM, and Mentor Embedded Hypervisors provide for IO virtualization of system resources for the guest operating systems like Linux and Nucleus RTOS. The Linux rpmsg bus driver leverages the virtio implementation in the Linux kernel to enable IPC for Linux in master and remote configurations.
+![Virtio Concept](http://openamp.github.io/images/virtio_concept.jpg)
