@@ -112,7 +112,6 @@ The following table presents the key environment APIs and a brief description th
 | --- | --- |
 | env_init, env_deinit |Implements the OpenAMP Framework required, environment-specific initialization and deinitialization (for example, in the reference implementation). For bare metal environments: These APIs are stubs that do nothing. |
 | env_allocate_memory, env_deallocate_memory | Implements environment-specific dynamic memory allocation and deallocation primitives. |
- 
 | env_memset, env_memcpy, env_strlen, env_strcpy, env_strcmp, env_strncpy, env_strncmp, env_print | Implements environment layer mapping for the toolset and provides C library primitives used by the OpenAMP Framework. You can provide your own implementation of these APIs to enable the OpenAMP Framework to be used in embedded environments that do not have toolset- provided C libraries available. |
 |env_map_vatopa, env_map_patova | Implements environment-provided primitives to convert physical address to virtual address and the other way around as well. |
 | env_mb, env_rmb, env_wmb | Implements memory barriers using environment-provided primitives. |
