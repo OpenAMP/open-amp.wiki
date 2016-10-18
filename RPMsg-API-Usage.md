@@ -10,8 +10,9 @@ After bringing up the remote context, the user application is free to use rpmsg 
 
 Instructions for bringing up the remote context are present in “remoteproc API Usage” on page 20.
 
-The following example showcases a sample master application that sends messages to a remote, using the rpmsg_send API, then waits for an echo from the remote.
+The following example showcases a sample RPMsg master application that sends messages to a remote, using the rpmsg_send API, then waits for an echo from the remote.
 
+```
     #include "open_amp.h"
     
     /* Application provided callbacks */
@@ -22,7 +23,6 @@ The following example showcases a sample master application that sends messages 
     
     /* Globals */
     struct rpmsg_channel *app_rp_chnl;
-    char remote_fw_name []= "remote_firmware";
     char s_buff[256];
     char r_buff[256];
     
@@ -31,14 +31,11 @@ The following example showcases a sample master application that sends messages 
         int	idx ,i,ret;
     
         /* Initialize Remoteproc */
-        ret = remoteproc_init((void *) remote_fw_name,
-                  rpmsg_channel_created,
-                  rpmsg_channel_deleted,
-                  rpmsg_rx_cb_t, &proc);
+        ret = remoteproc_resource_init(&rsc_info, hproc,
+				     rpmsg_channel_created,
+				     rpmsg_channel_deleted, rpmsg_read_cb,
+				     &proc, 1);
     
-        /* Boot remote firmware */
-        if(!ret && (proc))
-            ret = remoteproc_boot(proc);
     
         if(!ret) {
             /* Block waiting for invocation of rpmsg channel created callback. */
@@ -65,11 +62,10 @@ The following example showcases a sample master application that sends messages 
             wait();
     
             /* Verify the data received in r_buff */
+           /* Send shutdown message to remote */
+	   rpmsg_send(app_rp_chnl, &shutdown_msg, sizeof(int));
         }
-    
-        /* Shut down the remote processor and de-initialize the system */
-        remoteproc_shutdown(proc);
-        remoteproc_deinit(proc);
+       remoteproc_resource_deinit(proc); 
     }
     
     void rpmsg_channel_created(struct rpmsg_channel *rp_chnl) {
@@ -87,12 +83,14 @@ The following example showcases a sample master application that sends messages 
         memcpy(r_buff,data,len);
         /* Release the context blocked on rpmsg rx callback invocation */
     }
+```
 
 # RPMsg API Usage From Remote Software Context
 After the remote image is up and running, the user application waits for the channel creation callback. The remote application is free to start communications with the master context from that point onward.
 
 The code example below shows an echo remote application that uses the RPMsg APIs to echo data received from the master.
 
+```
     #include "open_amp.h"
 
     /* Internal functions */
@@ -118,8 +116,10 @@ The code example below shows an echo remote application that uses the RPMsg APIs
         . */
     
         /* Initialize remoteproc on the remote side */
-        ret = remoteproc_resource_init(&rsc_info, rpmsg_channel_created,
-                rpmsg_channel_deleted, rpmsg_rx_cb_t, &proc);
+       remoteproc_resource_init(&rsc_info, hproc,
+				     rpmsg_channel_created,
+				     rpmsg_channel_deleted, rpmsg_read_cb,
+				     &proc, 0);
     
         if (ret) {
             printf("Error during initialization\r\n");
@@ -127,10 +127,14 @@ The code example below shows an echo remote application that uses the RPMsg APIs
     
         /* Wait in infinite loop – echo functionality is provided by callback functions*/
     
-        while(1) {
+        while(!app_rp_chnl) {
+             sleep(100);
+        }
+        while(app_rp_chnl) {
              sleep(100);
         }
      
+	remoteproc_resource_deinit(proc);
         return 0;
     }
     
@@ -150,6 +154,7 @@ The code example below shows an echo remote application that uses the RPMsg APIs
         /* Echo data back to master*/
         rpmsg_send(rp_chnl, data, len);
     }
+```
 
 # RPMsg API Functions
 The RPMSG framework provides following RPMsg APIs for messaging:
@@ -164,6 +169,12 @@ The RPMSG framework provides following RPMsg APIs for messaging:
 * rpmsg_destroy_ept
 * rpmsg_chnl_cb_t
 * rpmsg_rx_cb_t
+* rpmsg_hold_rx_buffer
+* rpmsg_release_rx_buffer
+* rpmsg_get_tx_payload_buffer
+* rpmsg_send_offchannel_nocopy
+* rpmsg_sendto_nocopy
+* rpmsg_send_nocopy
  
 ## rpmsg_send
 
