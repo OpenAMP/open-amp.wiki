@@ -555,3 +555,199 @@ An example rx callback function declaration is provided under Usage.
   IN direction — Any private data provided during endpoint creation
 * src
   IN direction — The address of the endpoint from which data is received
+
+## rpmsg_hold_rx_buffer
+#### Target Files:
+* Function definition — lib/include/openamp/rpmsg.h
+
+Calling this function prevents the RPMsg receive buffer from being released
+back to the pool of shmem buffers. This API can only be called at rx callback
+context (rpmsg_rx_cb_t). With this API, the application doesn't need to copy
+the message in rx callback. Instead, the rx buffer base address is saved in
+application context and further processed in application process. After the
+message is processed, the application can release the rx buffer for future
+reuse in vring by calling the rpmsg_release_rx_buffer() function.
+
+### Usage
+
+    void rpmsg_hold_rx_buffer(struct rpmsg_channel *rp_chnl, void *rxbuf);
+
+### Arguments
+* rp_chnl
+  IN direction — The pointer to the RPMsg channel on which data is received.
+* rxbuf
+  IN direction — The buffer containing received data.
+
+## rpmsg_release_rx_buffer
+#### Target Files:
+* Function definition — lib/include/openamp/rpmsg.h
+
+Releases the rx buffer for future reuse in vring. This API can be called at
+process context when the message in rx buffer is processed.
+
+### Usage
+
+    void rpmsg_release_rx_buffer(struct rpmsg_channel *rp_chnl, void *rxbuf);
+
+### Arguments
+* rp_chnl
+  IN direction — The pointer to the RPMsg channel on which data is received.
+* rxbuf
+  IN direction — The buffer containing received data.
+
+## rpmsg_get_tx_payload_buffer
+#### Target Files:
+* Function definition — lib/include/openamp/rpmsg.h
+
+This API can only be called at process context to get the tx buffer in vring.
+By this way, the application can directly put its message into the vring tx
+buffer without copy from an application buffer. It is the application
+responsibility to correctly fill the allocated tx buffer by data and passing
+correct parameters to the rpmsg_send_nocopy() or rpmsg_sendto_nocopy() function
+to perform data no-copy-send mechanism.
+
+### Usage
+
+    void *rpmsg_get_tx_payload_buffer(struct rpmsg_channel *rp_chnl, uint32_t *size, int wait);
+
+### Arguments
+* rp_chnl
+  IN direction — The pointer to the RPMsg channel on which data is going to be sent.
+* size
+  Out direction — Size of the buffer to be sent.
+* wait
+  IN direction - Whether to wait if there is no buffer found for the first time.
+
+### Return Values
+buffer for data to send
+
+## rpmsg_send_offchannel_nocopy
+#### Target Files:
+* Function definition — lib/include/openamp/rpmsg.h
+
+This function sends txbuf of length len to the remote dst address, and uses
+src as the source address. The message will be sent to the remote processor 
+which the RPMsg channel belongs to.
+The application has to take the responsibility for:
+1. tx buffer allocation (rpmsg_get_tx_payload_buffer() )
+2. filling the data to be sent into the pre-allocated tx buffer
+3. not exceeding the buffer size when filling the data
+4. data cache coherency
+
+After the rpmsg_send_offchannel_nocopy() function is issued the tx buffer is
+no more owned by the sending task and must not be touched anymore unless the
+rpmsg_send_offchannel_nocopy() function fails and returns an error. In that
+case the application should try to re-issue the rpmsg_send_offchannel_nocopy()
+again and if it is still not possible to send the message and the application
+wants to give it up from whatever reasons the rpmsg_release_rx_buffer function
+could be called, passing the pointer to the tx buffer to be released as a parameter.
+
+### Usage
+    int rpmsg_send_offchannel_nocopy(struct rpmsg_channel *rp_chnl, uint32_t src,
+				 uint32_t dst, void *txbuf, int len);
+
+### Arguments
+* rp_chnl
+  IN direction — The pointer to the RPMsg channel on which data is going to be sent.
+* src
+  IN direction — The source address of the message
+* dst
+  IN direction — The destination address of the message
+* txbuf
+  IN direction - buffer to be sent
+* len
+  Out direction — Size of the buffer to be sent.
+
+### Return Values
+* RPMSG_SUCCESS
+  The operation completed successfully.
+* RPMSG_ERR_PARAM
+  An invalid parameter was received.
+* RPMSG_ERR_DEV_STATE
+  The remote device is in an invalid state. The device is not in a ready state yet.
+* RPMSG_ERR_NO_MEM
+  An out-of-memory error was received.
+
+## rpmsg_sendto_nocopy
+#### Target Files:
+* Function definition — lib/include/openamp/rpmsg.h
+
+This function sends txbuf of length len to the remote dst address. 
+The message will be sent to the remote processor which the RPMsg channel
+belongs to. The application has to take the responsibility for:
+1. tx buffer allocation (rpmsg_get_tx_payload_buffer() )
+2. filling the data to be sent into the pre-allocated tx buffer
+3. not exceeding the buffer size when filling the data
+4. data cache coherency
+
+After the rpmsg_sendto_nocopy() function is issued the tx buffer is no more owned
+by the sending task and must not be touched anymore unless the rpmsg_sendto_nocopy()
+function fails and returns an error. In that case the application should try to
+re-issue the rpmsg_sendto_nocopy() again and if it is still not possible to send
+the message and the application wants to give it up from whatever reasons the
+rpmsg_release_rx_buffer function could be called, passing the pointer to the tx buffer
+to be released as a parameter.
+
+### Usage
+    int rpmsg_sendto_nocopy(struct rpmsg_channel *rp_chnl, void *txbuf, int len, uint32_t dst);
+
+### Arguments
+* rp_chnl
+  IN direction — The pointer to the RPMsg channel on which data is going to be sent.
+* dst
+  IN direction — The destination address of the message
+* txbuf
+  IN direction - buffer to be sent
+* len
+  Out direction — Size of the buffer to be sent.
+
+### Return Values
+* RPMSG_SUCCESS
+  The operation completed successfully.
+* RPMSG_ERR_PARAM
+  An invalid parameter was received.
+* RPMSG_ERR_DEV_STATE
+  The remote device is in an invalid state. The device is not in a ready state yet.
+* RPMSG_ERR_NO_MEM
+  An out-of-memory error was received.
+
+## rpmsg_send_nocopy
+#### Target Files:
+* Function definition — lib/include/openamp/rpmsg.h
+
+This function sends txbuf of length len to the remote dst address. 
+The message will be sent to the remote processor which the RPMsg channel
+belongs to. The application has to take the responsibility for:
+1. tx buffer allocation (rpmsg_get_tx_payload_buffer() )
+2. filling the data to be sent into the pre-allocated tx buffer
+3. not exceeding the buffer size when filling the data
+4. data cache coherency
+
+After the rpmsg_send_nocopy() function is issued the tx buffer is no more owned
+by the sending task and must not be touched anymore unless the rpmsg_send_nocopy()
+function fails and returns an error. In that case the application should try to
+re-issue the rpmsg_send_nocopy() again and if it is still not possible to send
+the message and the application wants to give it up from whatever reasons the
+rpmsg_release_rx_buffer function could be called, passing the pointer to the tx
+buffer to be released as a parameter.
+
+### Usage
+    int rpmsg_send_nocopy(struct rpmsg_channel *rp_chnl, void *txbuf, int len);
+
+### Arguments
+* rp_chnl
+  IN direction — The pointer to the RPMsg channel on which data is going to be sent.
+* txbuf
+  IN direction - buffer to be sent
+* len
+  Out direction — Size of the buffer to be sent.
+
+### Return Values
+* RPMSG_SUCCESS
+  The operation completed successfully.
+* RPMSG_ERR_PARAM
+  An invalid parameter was received.
+* RPMSG_ERR_DEV_STATE
+  The remote device is in an invalid state. The device is not in a ready state yet.
+* RPMSG_ERR_NO_MEM
+  An out-of-memory error was received.
