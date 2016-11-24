@@ -156,6 +156,87 @@ The code example below shows an echo remote application that uses the RPMsg APIs
     }
 ```
 
+# RPMsg Zero-Copy Send and Receive Usage
+```
+    #include "open_amp.h"
+    
+    /* Application provided callbacks */
+    void rpmsg_channel_created( struct rpmsg_channel *rp_chnl );
+    void rpmsg_channel_deleted( struct rpmsg_channel *rp_chnl );
+    void rpmsg_rx_cb_t( struct rpmsg_channel *rp_chnl, void *data,
+                        int len, void * priv, unsigned long src );
+    
+    /* Globals */
+    struct rpmsg_channel *app_rp_chnl;
+    
+    int main( int argc , void *argv ) { 
+        struct remote_proc *proc;
+        int idx ,i,ret;
+        void *s_buff;
+        unsigned int s_size;
+
+        /* Initialize Remoteproc */
+        ret = remoteproc_resource_init(&rsc_info, hproc,
+				     rpmsg_channel_created,
+				     rpmsg_channel_deleted, rpmsg_read_cb,
+				     &proc, 1);
+    
+    
+        if(!ret) {
+            /* Block waiting for invocation of rpmsg channel created callback. */
+    
+            /* In RTOS environments control should block here
+               on a blocking primitive, for example, semaphore, which would be
+               released by the rpmsg channel created callback */
+    
+            /* In bare metal environments, control should block here
+               by spinning on a flag to be released by the rpmsg channel
+               created callback */
+    
+            /* This is pseudo-code */
+            wait();
+    
+            /* Get a buffer for the data to send */
+            s_buff = rpmsg_get_tx_payload_buffer(app_rp_chnl, &s_size, 0);
+			/* Setup the buffer with a pattern */
+            memset(s_buff, 0xA5, sizeof(s_buff));
+
+            /* Send data to remote side. */
+            rpmsg_send_nocopy(app_rp_chnl, s_buff, s_size));
+     
+            /* Block waiting for invocation of rpmsg rx callback. */
+            /* This is pseudo-code */
+            wait();
+    
+            /* Verify the data received in r_buff */
+           /* Send shutdown message to remote */
+	   rpmsg_send(app_rp_chnl, &shutdown_msg, sizeof(int));
+        }
+       remoteproc_resource_deinit(proc); 
+    }
+    
+    void rpmsg_channel_created(struct rpmsg_channel *rp_chnl) {
+        app_rp_chnl = rp_chnl;
+        /* Release the context blocked on rpmsg channel creation callback invocation */
+    }
+    
+    void rpmsg_channel_deleted(struct rpmsg_channel *rp_chnl) {
+        /* Clean up application resources used by rpmsg */
+    }
+    
+    void rpmsg_rx_cb_t(struct rpmsg_channel *rp_chnl, void *data, int len,
+                       void * priv, unsigned long src) {
+		/* Hold the RX buffer */
+		rpmsg_hold_rx_buffer(rp_chnl, data);
+		
+        /* Process the rx data - pseudo-code */
+		process_data(rp_chnl, data);
+		
+		/* Release the data after processing */
+		rpmsg_release_rx_buffer(rp_chnl, data);
+    }
+```
+
 # RPMsg API Functions
 The RPMSG framework provides following RPMsg APIs for messaging:
 * rpmsg_send
