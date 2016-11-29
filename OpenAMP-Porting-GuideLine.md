@@ -69,4 +69,14 @@ Before the user can use any Remoteproc/RPMsg APIs, the user will need to:
   if using the OpenAMP in Linux userspace. It is only required if the RTOS or
   baremetal OpenAMP application runs as RPMsg master.
 
+## User to Provide Resource Table
 
+User needs to specify the following information in the resource table:
+* number of vrings, OpenAMP only supports two vrings for now.
+* address range of vrings
+* vring size
+* virtio device features, e.g. RPMSG name service bit ('0')
+* memory for the firmware, if remoteproc master will load the remote firmware and boot it.
+
+Please refer to `apps/machine/zynqmp/rsc_table.c` as an example.
+You can refer to 
