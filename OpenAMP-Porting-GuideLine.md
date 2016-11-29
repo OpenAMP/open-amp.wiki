@@ -78,5 +78,7 @@ User needs to specify the following information in the resource table:
 * virtio device features, e.g. RPMSG name service bit ('0')
 * memory for the firmware, if remoteproc master will load the remote firmware and boot it.
 
-Please refer to `apps/machine/zynqmp/rsc_table.c` as an example.
-You can refer to 
+Here are the exmaples:
+* apps/machine/zynqmp/rsc_table.c
+* apps/machine/zynqmp_r5/rsc_table.c
+* apps/machine/zynq7/rsc_table.c
