@@ -1,11 +1,57 @@
 # OpenAMP Overview
 ***
-The OpenAMP Framework implementation provides the necessary API infrastructure required to develop AMP systems.
 
-An AMP system is characterized by multiple homogeneous and/or heterogeneous processing cores (for example, the Texas Instruments TI OMAP (System on Chips) SoCs have dual ARM Cortex A15, dual ARM Cortex M4, and C64 DSP cores). These cores typically run independent instances of homogeneous and/or heterogeneous software environments, such as Linux, RTOS, and Bare Metal that work together to achieve the design goals of the end application. While Symmetric Multiprocessing (SMP) operating systems allow load balancing of application workload across homogeneous processors present in such AMP SoCs, asymmetric multiprocessing design paradigms are required to leverage parallelism from the heterogeneous cores present in the system.
+## OpenAMP Intro
 
-Increasingly, today’s multicore applications require heterogeneous processing power. Heterogeneous multicore SoCs often have one or more general purpose CPUs (for example, dual ARM Cortex A9 cores on Xilinx Zynq) with DSPs and/or smaller CPUs and/or soft IP (on SoCs such as Xilinx Zynq MPSOC). These specialized CPUs, as compared to the general purpose CPUs, are typicallyt dedicated for demand-driven offload of specialized application functionality to achieve maximum system performance. Systems developed using these types of SoCs, characterized by heterogeneity in both hardware and software, are generally termed as AMP systems.
+OpenAMP is a community effort that seeks to standardize and implement how multiple embedded environments interact with each other. It provides a standard and an open source implementation to facilitate AMP development for embedded systems. 
 
-In AMP systems, it is typical for software running on a master to bring up software/firmware contexts on a remote on a demand-driven basis and communicate with them using IPC mechanisms to offload work during run time. The participating master and remote processors may be homogeneous or heterogeneous in nature.
+The vision is that regardless of the operating environment/operating system, it should be possible to use identical interfaces to interact with other operating environments in the same system.
 
-A master is defined as the CPU/software that is booted first and is responsible for managing other CPUs and their software contexts present in an AMP system. A remote is defined as the CPU/software context managed by the master software context present.
+Furthermore, these operating environments can interoperate over a standardized protocol, making it possible to mix and match any two or more operating systems in the same device.
+
+To accomplish the above, OpenAMP is divided into the following efforts:
+* A standardization group under the Multicore Association umbrella
+  - Standardizing the low-level protocol that allows systems to interact
+  - Standardizing on the user level APIs that allows applications to be portable
+  - Standardizing on the low-level OS/HW abstraction layer that abstracts the open source implementation from the underlying OS and hardware, simplifying the porting to new environments
+  - See <http://www.multicore-association.org/workgroup/oamp.php>
+* An open source project that implements a clean-room implementation of OpenAMP
+  - BSD License
+  - See <https://github.com/OpenAMP/open-amp>
+
+### Operating Environments
+
+OpenAMP is supported in various operating environments through an a) OpenAMP open source project (OAOS), b) a Linux kernel project (OALK), and c) multiple proprietary implementations (OAPI). The Linux kernel support (OALK) come through the regular remoteproc/RPMsg/Virtio efforts in the kernel.
+
+The operating environments that OpenAMP supports include:
+* Linux user space - OAOS
+* Linux kernel - OALK
+* Multiple RTOS's - OAOS/OAPI including Nucleus, FreeRTOS, uC/OS, VxWorks and more
+* Bare Metal (No OS) - OAOS
+* In OS's on top of hypervisors - OAOS/OAPI
+* Within hypervisors - OAPI
+
+### OpenAMP Capabilities
+
+OpenAMP currently supports the following interactions between operating environments:
+* Lifecycle operations - Such as starting and stopping another environment
+* Messaging - Sending and receiving messages
+* Proxy operations - Remote access to systems services such as file system
+
+Read more about the OpenAMP System Components [here](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Components-and-Capabilities).
+
+In the future OpenAMP is envisioned to also encompass other areas important in a heterogeneous environment, such as power management and managing the lifecycle of non-CPU devices.
+
+### OpenAMP Guidelines
+
+There are a few guiding principles that governs OpenAMP:
+* Provide a clean-room implementation of OpenAMP with business friendly APIs and licensing
+  - Allow for compatible proprietary implementations and products
+* Base as much as possible on existing technologies/open source
+projects/standards
+  - In particular remoteproc, RPMsg and virtio
+* Never standardize on anything unless there is an open source
+implementation that can prove it
+* Always be backwards compatible (unless there is a really, really good
+reason to change)
+  - In particular make sure to be compatible with the Linux kernel implementation of remoteproc/RPMsg/virtio
