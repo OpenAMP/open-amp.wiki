@@ -3,7 +3,7 @@
 
 ## OpenAMP Intro
 
-OpenAMP is a community effort that seeks to standardize and implement how multiple embedded environments interact with each other. It provides a standard and an open source implementation to facilitate AMP development for embedded systems. 
+OpenAMP is a community effort that seeks to standardize and implement how multiple embedded environments interact with each other using AMP. It provides a standard and an open source implementation to facilitate AMP development for embedded systems. Read more about Asymmetric Multi-Processing [here]()
 
 The vision is that regardless of the operating environment/operating system, it should be possible to use identical interfaces to interact with other operating environments in the same system.
 
