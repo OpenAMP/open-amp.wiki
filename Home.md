@@ -14,7 +14,7 @@ Read more about OpenAMP system considerations [here](https://github.com/OpenAMP/
 To accomplish the above, OpenAMP is divided into the following efforts:
 * A standardization group under the Multicore Association umbrella
   - Standardizing the low-level protocol that allows systems to interact [here](https://github.com/OpenAMP/open-amp/wiki/RPMsg-Messaging-Protocol)
-    - Built on top of [virtio](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Porting-GuideLine)
+    - Built on top of [virtio](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-RPMsg-Virtio-Implementation)
   - Standardizing on the user level APIs that allows applications to be portable
     - [RPMSG](https://github.com/OpenAMP/open-amp/wiki/RPMsg-API-Usage)
     - [remoteproc](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Life-Cycle-Management)
