@@ -3,7 +3,7 @@
 
 ## OpenAMP Intro
 
-OpenAMP is a community effort that seeks to standardize and implement how multiple embedded environments interact with each other using AMP. It provides conventions and standards as well as an open source implementation to facilitate AMP development for embedded systems. Read more about Asymmetric Multiprocessing [here](https://github.com/OpenAMP/open-amp/wiki/AMP-Intro).
+OpenAMP is a community effort that is standardizing and implementing how multiple embedded environments interact with each other using AMP. It provides conventions and standards as well as an open source implementation to facilitate AMP development for embedded systems. Read more about Asymmetric Multiprocessing [here](https://github.com/OpenAMP/open-amp/wiki/AMP-Intro).
 
 The vision is that regardless of the operating environment/operating system, it should be possible to use identical interfaces to interact with other operating environments in the same system.
 
@@ -13,13 +13,14 @@ Read more about OpenAMP system considerations [here](https://github.com/OpenAMP/
 
 To accomplish the above, OpenAMP is divided into the following efforts:
 * A standardization group under the Multicore Association umbrella
-  - Standardizing the low-level protocol that allows systems to interact [here](https://github.com/OpenAMP/open-amp/wiki/RPMsg-Messaging-Protocol)
+  - Standardizing the low-level protocol that allows systems to interact [(more info here)](https://github.com/OpenAMP/open-amp/wiki/RPMsg-Messaging-Protocol)
     - Built on top of [virtio](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-RPMsg-Virtio-Implementation)
-  - Standardizing on the user level APIs that allows applications to be portable
+  - Standardizing on the user level APIs that allow applications to be portable
     - [RPMSG](https://github.com/OpenAMP/open-amp/wiki/RPMsg-API-Usage)
     - [remoteproc](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Life-Cycle-Management)
   - Standardizing on the low-level [OS/HW abstraction layer](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Porting-GuideLine) that abstracts the open source implementation from the underlying OS and hardware, simplifying the porting to new environments
-  - See <http://www.multicore-association.org/workgroup/oamp.php>
+  - Please join the [Multicore Association working group](markus.levy@multicore-association.org)!
+  - See <http://www.multicore-association.org/workgroup/oamp.php> for more info
 * An open source project that implements a clean-room implementation of OpenAMP
   - Runs in multiple environments, see below
   - BSD License
@@ -28,7 +29,7 @@ To accomplish the above, OpenAMP is divided into the following efforts:
 
 ### Operating Environments
 
-OpenAMP is supported in various operating environments through an a) OpenAMP open source project (OAOS), b) a Linux kernel project (OALK), and c) multiple proprietary implementations (OAPI). The Linux kernel support (OALK) come through the regular remoteproc/RPMsg/Virtio efforts in the kernel.
+OpenAMP is supported in various operating environments through an a) OpenAMP open source project (OAOS), b) a Linux kernel project (OALK), and c) multiple proprietary implementations (OAPI). The Linux kernel support (OALK) comes through the regular remoteproc/RPMsg/Virtio efforts in the kernel.
 
 The operating environments that OpenAMP supports include:
 * Linux user space - OAOS
