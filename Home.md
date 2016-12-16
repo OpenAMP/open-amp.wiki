@@ -19,7 +19,7 @@ To accomplish the above, OpenAMP is divided into the following efforts:
     - [RPMSG](https://github.com/OpenAMP/open-amp/wiki/RPMsg-API-Usage)
     - [remoteproc](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Life-Cycle-Management)
   - Standardizing on the low-level [OS/HW abstraction layer](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Porting-GuideLine) that abstracts the open source implementation from the underlying OS and hardware, simplifying the porting to new environments
-  - Please join the [Multicore Association working group](markus.levy@multicore-association.org)!
+  - Please join the Multicore Association working group <markus.levy@multicore-association.org>!
   - See <http://www.multicore-association.org/workgroup/oamp.php> for more info
 * An open source project that implements a clean-room implementation of OpenAMP
   - Runs in multiple environments, see below
