@@ -24,10 +24,10 @@ Inter-Processor Interrupts (IPIs) are normally used for notifications. The virtq
 During the initialization of rpmsg, the following tasks are performed:
 * The master context creates both the TX and RX virtqueues, and initializes the corresponding VRINGs with buffers from shared memory.
 
-* A dedicated shared memory manager component within the RPMsg framework provides fixed-size buffers from a predefined shared memory space defined in HIL.
+* A dedicated shared memory manager component within the RPMsg framework on the master side provides fixed-size buffers from a predefined shared memory space.
 
 * The master transmits data to the remote by obtaining buffers referenced by descriptors in the TX virtqueue
 
-* The master populates the virtque buffers with data, and notifies the corresponding remote using notification mechanisms defined in the HIL.
+* The master populates the virtque buffers with data, and notifies the corresponding remote using notification mechanisms defined in VirtIO.
 
  
