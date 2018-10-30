@@ -1,9 +1,10 @@
 The OpenAMP Framework uses libmetal to provide abstractions that allow for
 porting of the OpenAMP Framework to various software environments (operating
 systems and bare metal environments) and machines (processors/platforms).
-To port OpenAMP for your platform, you will need to add your system environment
-support to libmetal, and add your platform specific remoteproc driver in
-OpenAMP `lib/remoteproc/drivers/` directory.
+To port OpenAMP for your platform, you will need to:
+* add your system environment support to libmetal,
+* implement your platform specific remoteproc driver.
+* define your shared memory layout and specify it in a resource table.
 
 ## Add System/Machine Support in Libmetal
 User will need to add system/machine support to `lib/system/<SYS>/`
