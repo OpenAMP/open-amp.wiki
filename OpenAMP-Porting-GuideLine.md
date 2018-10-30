@@ -10,17 +10,12 @@ User will need to add system/machine support to `lib/system/<SYS>/`
 directory in libmetal repository. OpenAMP requires the following libmetal
 primitives:
 * `alloc`, for memory allocation and memory free
-* `cache`, for flushing cache and invalidating cache
 * `io`, for memory mapping. OpenAMP required memory mapping in order to access
    vrings and carved out memory.
-* `irq`, for IRQ handler registration, IRQ disable/enable and global IRQ
-  handling.
 * `mutex`
-* `shmem`. For RTOS, you can use the implementation from `lib/system/generic/`.
 * `sleep`, at the moment, OpenAMP only requires microseconds sleep as when
-  OpenAMP fails to get a buffer to send messages, it will call this function
-  to sleep and then try again.
-* `time`, for timestamp
+   OpenAMP fails to get a buffer to send messages, it will call this function
+   to sleep and then try again.
 * `init`, for libmetal initialization.
 
 Please refer to `lib/system/generic/` when adding RTOS support to libmetal.
