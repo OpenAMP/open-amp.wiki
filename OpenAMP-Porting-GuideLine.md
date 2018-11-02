@@ -197,7 +197,7 @@ void main(void)
 	 * If you don't use remoteproc, you will need to define your own VirtIO
 	 * device.
 	 */
-	vdev = remtoeproc_create_virtio(&rproc, 0, VIRTIO_DEV_MASTER, NULL);
+	vdev = remoteproc_create_virtio(&rproc, 0, VIRTIO_DEV_MASTER, NULL);
 
 	/* This step is only required if you are VirtIO device master.
 	 * Initialize the shared buffers pool.
