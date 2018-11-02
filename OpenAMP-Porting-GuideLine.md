@@ -96,7 +96,7 @@ void main(void)
 	 */
 	remoteproc_shutdown(&rproc);
 
-	/* Destory the remoteproc instance */
+	/* Destroy the remoteproc instance */
 	remoteproc_remove(&rproc);
 }
 ```
