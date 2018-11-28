@@ -9,3 +9,7 @@
 
 ===Meeting Notes ===
 [[WW45]]
+
+== WW48 ==
+* Updates – Wendy
+* A proposal for a hardware description format based on device tree to describe a heterogeneous system in full, including processors of different architectures and different views of memory and peripherals – Stefano
