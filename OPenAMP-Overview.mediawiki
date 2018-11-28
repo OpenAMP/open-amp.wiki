@@ -7,7 +7,7 @@
 [[Meeting-Notes|Meeting Notes]]
 
 == Current Work ==
-[[Current-Work]]
+[[Current-Work|Current Work]]
 
 ==  Future topics ==
-[[Future-Topics]]
+[[Future-Topics|Future Topics]]
