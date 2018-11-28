@@ -1,0 +1,25 @@
+= Future Topics =
+
+== HW description (Xilinx, TI, ST, Mentor) ==
+* How to describe HW to System SW – Complete HW vs. OS centric subsystems – DT, IPExact. More info can be found [[hw-description|here]].
+
+== System Resource Management – (ST, Xilinx, TI, Cypress) ==
+* How to configure and assign resources and peripherals to coprocessors
+
+== OpenAMP project support for Virtio spec (Xilinx, TI, ST, Mentor) ==
+* Packed vrings, indirect descriptors, …
+* Virtio device handshake improvements
+
+== Big data – (Xilinx, TI, ST) ==
+* Rpmsg buffer management
+* Zero copy and big buffer
+* Heterogeneous Memory Management. More info can be found [[hmm|here]]
+
+== Kernel remoteproc patches - Loic ==
+== Remoteproc/rpmsg regression test – Loic ==
+== Secure coprocessor support – Loic ==
+== Early coprocessor boot – late attach - Loic ==
+== Lifecycle management and Trusted & Embedded Base Boot Requirement (T/E-BBR) – Etsam ==
+== Lifecycle management with Linux remote – Etsam ==
+== Rpmsg protocol documentation for remote – Etsam ==
+== MCU – MCU issues, rpsmg only - Mark ==
