@@ -1,0 +1,10 @@
+= Welcome to the OpenAMP wiki! =
+
+== Meeting Notes ==
+[[Meeting-Notes|Meeting Notes]]
+
+== Current Work ==
+[[Current-Work|Current Work]]
+
+==  Future topics ==
+[[Future-Topics|Future Topics]]
