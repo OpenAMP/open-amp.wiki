@@ -1,0 +1,32 @@
+= Meeting Notes WW48 =
+
+== 11/29/2018 ==
+
+; Participants:
+: Etsam Anjum – Mentor
+: Arnaud Pouliquen – ST
+: Loic Pallardy – ST
+: Bill Mills – TI
+: Marc Grosen – TI
+: Felix Rubinstein – Xilinx
+: Tomas Evensen – Xilinx
+: Stefano Stabellini – Xilinx
+: Jiaying (Wendy) Liang – Xilinx
+
+== OpenAMP Status ==
+Wendy (Xilinx) – 
+* Issue #139
+* Big data –
+
+== OpenAMP Proposal ==
+=== Stefano (Xilinx) ===
+Stefano – presented a trivial device tree which described the full system not only Linux.
+Bill – definitely sees the need for that. Bill would like to see the partitioning overlay or the language. Stefano this is just a prototype and once he would finalize the effort he would share with others.
+Tomas – see it as tree prune language.
+Etsam – [[https://www.embedded.com/print/4436959|Device tree partitioning for multicore, multi-OS embedded software designs]]
+Loic – in ST they have their own tools to define the system.
+Loic – what is the goal for full description?
+   Stefano – the big problem with regards to different running mode on ARM.
+   Stefano – configuration of the hw to allow accessing the peripheral.
+   Stefano presented access and ranges properties which describe different hw subsystems local addresses pointing to the same physical address.
+Tomas – describing both system tree, FPGA and the board in a standard manner.
