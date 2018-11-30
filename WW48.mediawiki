@@ -16,7 +16,9 @@
 == OpenAMP Status ==
 Wendy (Xilinx) – 
 * Issue #139
-* Big data –
+  * virtio/remoteproc status for one side to be notified by the other side's status change
+* Big data – 
+  * Investigating libmetal shared memory APIs, the API is supposed to be available across different OSes. On Linux, it will use DMA buffer, maybe ION.
 
 == OpenAMP Proposal ==
 === Stefano (Xilinx) ===
