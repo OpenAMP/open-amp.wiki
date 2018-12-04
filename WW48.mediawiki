@@ -28,7 +28,8 @@ Wendy (Xilinx) –
 * Etsam – [[Device tree partitioning for multicore, multi-OS embedded software designs|https://www.embedded.com/print/4436959]]
 * Loic – in ST they have their own tools to define the system.
 * Loic – what is the goal for full description?
-** Stefano – the big problem with regards to different running mode on ARM.
-** Stefano – configuration of the hw to allow accessing the peripheral.
-** Stefano presented access and ranges properties which describe different hw subsystems local addresses pointing to the same physical address.
+** Stefano - describe the full system, then convert it into multiple traditional DTs
+** Stefano - don't know how to handle multiple ARM execution mode yet
+** Stefano - encode hardware topology, including access limitations to peripherals
+** Stefano presented access and ranges properties which describe different hw subsystems access capabilities and address mappings
 * Tomas – describing both system tree, FPGA and the board in a standard manner.
