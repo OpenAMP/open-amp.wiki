@@ -11,8 +11,16 @@
 [[WW45]]
 
 == WW48 ==
+=== Agenda ===
 * Updates – Wendy
 * A proposal for a hardware description format based on device tree to describe a heterogeneous system in full, including processors of different architectures and different views of memory and peripherals – Stefano
 
 ===Meeting Notes ===
 [[WW48]]
+
+== WW49 ==
+=== Agenda ===
+* Updates – Wendy, Stefano
+* Show-Cases
+** using RPMsg for control path for Sound Open Firmware in ELC – Arnaud
+** OpenAMP show-cases - Pinecone  
