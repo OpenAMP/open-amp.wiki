@@ -1,0 +1,30 @@
+= Meeting Notes WW49 =
+
+== 12/06/2018 ==
+
+; Participants:
+: Bjorn Andersson – Linaro
+: Etsam Anjum – Mentor
+: Arnaud Pouliquen – ST
+: Bill Mills – TI
+: Marc Grosen – TI
+: Felix Rubinstein – Xilinx
+: Tomas Evensen – Xilinx
+: Stefano Stabellini – Xilinx
+: Jiaying (Wendy) Liang – Xilinx
+: Sergei Korneichuk – Xilinx
+
+
+== OpenAMP Status ==
+Wendy (Xilinx) 
+* how to fix existing kernel to make it backward compatible
+* Kernel CI to also verify remoteproc patches
+
+Stefano (Xilinx)
+* Work in progress
+
+Bjorn (Linaro)
+* Catching up on patches and discussions to move forward
+
+Arnaud (ST)
+* Presented: Firmware Architecture, Driver Architecture, SOF Platforms, RPMsg TTY, RPMsg HostFS, RPMsg CLK
