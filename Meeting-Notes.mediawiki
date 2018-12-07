@@ -24,4 +24,7 @@
 ** Shared memory allocation libmetal abstraction: https://github.com/OpenAMP/libmetal/issues/70
 * Show-Cases
 ** using RPMsg for control path for Sound Open Firmware in ELC – Arnaud
-** OpenAMP show-cases - Pinecone  
+** OpenAMP show-cases - Pinecone
+
+===Meeting Notes ===
+[[WW49]]
