@@ -14,6 +14,7 @@
 * Rpmsg buffer management
 * Zero copy and big buffer
 * Heterogeneous Memory Management. More info can be found [[hmm|here]]
+* libmetal shared memory allocation: https://github.com/OpenAMP/libmetal/issues/70
 
 == Kernel remoteproc patches - Loic ==
 == Remoteproc/rpmsg regression test – Loic ==
