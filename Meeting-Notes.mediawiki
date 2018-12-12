@@ -31,5 +31,8 @@
 
 == WW50 ==
 === Agenda ===
+* Audio meeting change
+** Linaro is going to replace bluejeans with zoom in 2019.1.
 * Updates - Wendy and Bjorn
+** NXP brought up difference between RPMsg lite and OpenAMP
 * Libmetal Shared Memory Allocation APIs Discussion - Wendy
