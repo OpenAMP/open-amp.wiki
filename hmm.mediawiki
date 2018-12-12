@@ -1,4 +1,4 @@
-= HMM (Heterogeneous Memory Management) ==
+= HMM (Heterogeneous Memory Management) =
 
 == Use Cases ==
 * pcie/ccix endpoint side memory pools
