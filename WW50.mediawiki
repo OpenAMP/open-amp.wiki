@@ -1,0 +1,36 @@
+= Meeting Notes WW49 =
+
+== 12/06/2018 ==
+
+; Participants:
+: Arnaud Pouliquen – ST
+: Bill Mills – TI
+: Etsam Anjum - Mentor
+: Felix Rubinstein – Xilinx
+: Tomas Evensen – Xilinx
+: Stefano Stabellini – Xilinx
+: Jiaying (Wendy) Liang – Xilinx
+: Sergei Korneichuk – Xilinx
+: Patrik Stromblad – Enea
+
+
+== OpenAMP Status ==
+Wendy (Xilinx) 
+* Linaro switching to Zoom starting from 2019
+
+* Tomas to reach out to NXP to get status
+
+== Presentation ==
+Wendy presented libmetal shared memory allocation architecture. It's available here.
+=== Feedback ===
+* Loic - not against ION.
+ ** kernel interface share buffers with co-processor, standard messaging to exchange data
+* Bill - a lot of criticism on ION. Make a lot of sense to allocate OMAP drm to get buffers for graphics. Proposes to talk about ION choice. It would be great to support the same set of ioctl's of what ION supports.
+** proposed to hide the implementation away from the application
+** hide dma physical address rather use buffer id and the offset
+** support for scatter gather case
+ 
+* Stefano - libmetal allocation should support multiple implementations not only ION
+
+
+* Patrik - How can we understand the physical memory corresponds to virtual memory?
