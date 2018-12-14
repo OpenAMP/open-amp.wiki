@@ -24,7 +24,7 @@ Wendy (Xilinx)
 Wendy presented libmetal shared memory allocation architecture. It's available here.
 === Feedback ===
 * Loic - not against ION.
- ** kernel interface share buffers with co-processor, standard messaging to exchange data
+** kernel interface share buffers with co-processor, standard messaging to exchange data
 * Bill - a lot of criticism on ION. Make a lot of sense to allocate OMAP drm to get buffers for graphics. Proposes to talk about ION choice. It would be great to support the same set of ioctl's of what ION supports.
 ** proposed to hide the implementation away from the application
 ** hide dma physical address rather use buffer id and the offset
