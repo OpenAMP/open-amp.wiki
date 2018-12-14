@@ -22,16 +22,15 @@ Wendy (Xilinx)
 
 == Presentation ==
 Wendy presented libmetal shared memory allocation architecture. It's available here.
+http://openamp.github.io/docs/mca/Libmetal-Shared-Memory-Allocation.pdf
 === Feedback ===
 * Loic - not against ION.
-** kernel interface share buffers with co-processor, standard messaging to exchange data
+** common kernel interface share buffers with co-processor, standard messaging to exchange data
 * Bill - a lot of criticism on ION. But ION makes a lot of sense to allocate OMAP drm to get buffers for graphics. Proposes to talk about ION choice. It would be great to support the same set of ioctl's of what ION supports on remoteproc or other device driver.
 ** proposed to hide the implementation away from the application
 ** some kernel driver wants to hide dma physical address.  In this case, rather use buffer id and the offset
 ** support for scatter gather case
- 
 * Stefano - libmetal allocation API should support multiple implementations not only ION
-
 
 * Patrik - How can we understand the physical memory corresponds to virtual memory?
 ** Wendy - remoteproc driver or device driver will provide the mapping. Can use libmetal io_region to store this mapping information.
