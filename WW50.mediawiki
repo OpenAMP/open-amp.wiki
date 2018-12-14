@@ -34,3 +34,6 @@ Wendy presented libmetal shared memory allocation architecture. It's available h
 
 
 * Patrik - How can we understand the physical memory corresponds to virtual memory?
+
+
+Libmetal shared memory allocation need another round of discussions so we will cover it during next OpenAMP meeting.
