@@ -36,3 +36,6 @@
 * Updates - Wendy and Bjorn
 ** NXP brought up difference between RPMsg lite and OpenAMP
 * Libmetal Shared Memory Allocation APIs Discussion - Wendy
+
+=== Meeting Notes ===
+[[WW50]]
