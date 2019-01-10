@@ -1,0 +1,41 @@
+= Meeting Notes =
+
+== WW45 ==
+=== Agenda ===
+* OpenAMP update – Wendy
+* Update on forming an OpenAMP entity as MCA is winding down – Felix
+* Initial thoughts on a System Device Tree – Stefano
+* using RPMsg for control path for Sound Open Firmware in ELC – Arnaud
+
+===Meeting Notes ===
+[[WW45]]
+
+== WW48 ==
+=== Agenda ===
+* Updates – Wendy
+* A proposal for a hardware description format based on device tree to describe a heterogeneous system in full, including processors of different architectures and different views of memory and peripherals – Stefano
+
+===Meeting Notes ===
+[[WW48]]
+
+== WW49 ==
+=== Agenda ===
+* Updates – Wendy, Stefano
+** Shared memory allocation libmetal abstraction: https://github.com/OpenAMP/libmetal/issues/70
+* Show-Cases
+** using RPMsg for control path for Sound Open Firmware in ELC – Arnaud
+** OpenAMP show-cases - Pinecone
+
+===Meeting Notes ===
+[[WW49]]
+
+== WW50 ==
+=== Agenda ===
+* Audio meeting change
+** Linaro is going to replace bluejeans with zoom in 2019.1.
+* Updates - Wendy and Bjorn
+** NXP brought up difference between RPMsg lite and OpenAMP
+* Libmetal Shared Memory Allocation APIs Discussion - Wendy
+
+=== Meeting Notes ===
+[[WW50]]
