@@ -1,0 +1,9 @@
+= Meeting Notes =
+
+== WW02 ==
+=== Agenda ===
+* [https://github.com/OpenAMP/openamp.github.io/blob/master/fomalizing/Formalizing%20OpenAMP%20project.pdf Formalizing OpenAMP project] – recently we have been working on investigating different approaches on how to set up an open-source project. In this presentation, we would like to present a few approaches, pros and cons - Felix, Stefano
+
+
+=== Meeting Notes ===
+Members will go over the presentation another time and will brainstorm offline. We will have a follow up meeting and will try to make a decision jointly
