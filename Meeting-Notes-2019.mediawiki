@@ -7,3 +7,25 @@
 
 === Meeting Notes ===
 Members will go over the presentation another time and will brainstorm offline. We will have a follow up meeting and will try to make a decision jointly
+
+== WW10 ==
+=== Agenda ===
+* Come up with agenda for Linaro Connect
+* Welcome session during Linaro Connect to demo OpenAMP
+* Webex session to demo OpenAMP (a few weeks later)
+* Lazy evaluation of new time (as more and more companies are interested in joining OpenAMP meeting)
+
+
+=== Meeting Notes ===
+Attendees: Bill, Loic, Arnaud, Felix, Stefano, Wendy and Ed.
+* Agenda for Linaro Connect:
+** Formation of the OpenAMP
+** Buffer sharing and/or big data
+*** dma_buf import (in Linux kernel)
+*** shared mem api update
+** CI loop
+** System device tree update
+** Organizing meeting
+* Welcome session during Linaro Connect to demo OpenAMP – Ed Mooring (from Xilinx) works on presentation. Ed has already got a Linaro template presentation and works on it.
+* Lazy evaluation of new time – no objections if it would be applicable.
+
