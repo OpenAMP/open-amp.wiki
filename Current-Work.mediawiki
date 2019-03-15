@@ -1,5 +1,8 @@
 = Current Work =
 
+== Formation of OpenAMP project ==
+* Will be finalized after or during BKK19 Linaro Connect
+
 == OpenAMP CI ==
 * CI regression for every push request from OpenAMP repo
 * Enabling OpenAMP tests for different users to run on different platforms
