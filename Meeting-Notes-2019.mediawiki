@@ -36,7 +36,7 @@ OpenAMP Relaunch
 * Intro to new organization
 * Call to action
 === Meeting Notes ===
-Attendees: Jelabros(Silicon Labs, Micrium), Bill Mills (Linux strategy at TI), Clement Leger (Kalaray), Danut Milea (Windriver), Maarten Koning (Windriver), Etsam Anjum (Mentor Graphics, Co-authored 1st version OpenAMP with Wendy), Loic Pallardy (ST Micro), Arnaud Pouliquen (ENEA), Patrik Stromblad (Green Hills), Tim Reed (Green Hills), Tomas Evensen (Xilinx), Felix Rubinstein (Manager of OpenAMP team at Xilinx), Ed Mooring (OpenAMP maintainer at Xilinx), Stefano Stabellini (Xilinx), Bruce Ashfield (Xilinx), Nathalie Chan King Choy (Helping Xilinx on various open source efforts)
+Attendees: Jean Labrosse (Silicon Labs, Micrium), Bill Mills (Linux strategy at TI), Clement Leger (Kalaray), Danut Milea (Windriver), Maarten Koning (Windriver), Etsam Anjum (Mentor Graphics, Co-authored 1st version OpenAMP with Wendy), Loic Pallardy (ST Micro), Arnaud Pouliquen (ENEA), Patrik Stromblad (Green Hills), Tim Reed (Green Hills), Tomas Evensen (Xilinx), Felix Rubinstein (Manager of OpenAMP team at Xilinx), Ed Mooring (OpenAMP maintainer at Xilinx), Stefano Stabellini (Xilinx), Bruce Ashfield (Xilinx), Nathalie Chan King Choy (Helping Xilinx on various open source efforts)
 * OpenAMP has been around 4 years
 * Looking for founding members
 * Vision statement
