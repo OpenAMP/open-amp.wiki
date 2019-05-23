@@ -143,3 +143,36 @@ Attendees: Jean Labrosse (Silicon Labs, Micrium), Bill Mills (Linux strategy at 
 * Tomas will send out the paperwork & initial template from Linaro in about a week
 * Maarten: Can you share the slides?
 ** Tomas will send
+
+== WW20 ==
+=== Agenda ===
+* Nail down the details for the new OpenAMP organization. I have sent the templates to the people who have expressed interest in being a founding member.
+* Linaro LITE coding days - any OpenAMP activities? (Not covered)
+* Topics for future meetings
+
+=== Meeting notes ===
+* Bill can’t make it today but is working on logo
+* Have openampproject.org & .com, No longer have openamp.org & .com
+** AMP -> Audio equipment
+** AMP -> Google Accelerated Mobile pages
+* Reviewed & discussed Linaro project templates for Membership Agreement and Charter.  Nothing really to change for the Anti-trust agreement.
+* Next call will be next week, due to holiday in France in 2 weeks
+
+== WW21 ==
+=== Agenda ===
+* Finalize open items in the membership agreement
+* System Device Tree update – if time
+
+=== Meeting notes ===
+* How to get good publicity and attention for the OpenAMP Project re-launch?
+** Best timing would be to align with a big event like Linaro Connect or ELC because the press will be paying attention then.  Have signatures/endorsement by all the Platinum Members.
+* Discussed open items in Membership Agreement and Charter
+** Removed General membership
+** Deferred a number of decisions to the Governing Board.  Idea: Keep things as simple as possible for launch.
+* Bill showed us his ideas for possible logos
+* Action items
+** Bill: Concern about Charter requirement for all new inbound code contributions having to be BSD-3.  Bringing in other modules (e.g. on host) may be of other permissive license types.  Bill has action item to look at what Yocto charter has done.
+** Bill: Send out logo drafts for everyone to review & think about.
+** Nathalie: Clean up Membership Agreement and Charter doc and send out clean version
+** All: Have their Legal teams review Membership Agreement and Charter doc + Anti-trust doc
+** Tomas: Ask Linaro to review changes we made to their Membership Agreement and Charter template.  Also ask them about how they get their project logos designed.
