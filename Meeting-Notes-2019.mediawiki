@@ -179,3 +179,38 @@ Attended: Tomas E., Tony McD., Mark G., Arnaud P., Bruce A., Clement L., Dan M.,
 ** All: Have their Legal teams review Membership Agreement and Charter doc + Anti-trust doc
 ** Tomas: Ask Linaro to review changes we made to their Membership Agreement and Charter template.  Also ask them about how they get their project logos designed.
 * Next meeting: June 6th
+
+== WW25 ==
+Attended: Arnaud P., Azzedine T., Bill F. (Linaro), Bill M. (TI), Bjorn, Bruce A., chenroid, Clement L. (Kalray), Dan M. (Wind River), Don H., Ed M., Eric F. (TI), Etsam A. (MGC), felix, Joakim B. (Linaro), Kumar G., Loic P. (ST), Maarten K., Mark G. (TI), Nathalie CKC, Rob H., Saravana K. (Google), Stefano S., Suman A. (TI), Tomas E., Tony McD. (Xilinx), Trilok S. 
+
+=== Agenda ===
+* Tomas: System Device Tree presentation
+* Bruce: Lopper demo
+* Kalray: Suggestions for OpenAMP Project membership agreement additions, if time.  (Ran out of time, didn't cover)
+
+=== Meeting notes ===
+* Tomas' presentation about System Device Trees, may be familiar to some.  Sets the context for Bruce's Lopper demo.
+* OpenAMP Project re-launch is planned as a Linaro Community Project & will include AMP aspects of System Device Trees.  Contact Tomas if you're interested in being a founding member - 8 so far.  $2500/yr membership to "keep the lights on" (e.g. mailing list, webpage, etc.).
+* Lopper: 
+** Term from gardening - cutting tool for pruning trees.
+** The inputs are known files.  The tools are open source.
+* Questions after demo: 
+** Saravana K. (Google): You're not actually transforming the address? e.g. 0 vs. all Fs
+*** Bruce: Correct, not currently.  Next, will implement ranges.
+*** Stefano: Should be able to handle your case using ranges.
+** Rob H.: Presentation says the tool is open source, but is the code available?
+*** Bruce: Not ready yet.  Planned.  Still in early prototype phase.
+*** Tomas: Need to add documentation.  Bruce is full time on this and Stefano is working on spec.
+** Bjorn: Couldn't you implement this with platform dtsi and domain-specific and board dts?  Why use superset dts?
+*** Stefano: 
+**** Still need ranges property under CPU cluster & need to be able to prune
+**** See value in describing full platform.  Some customer personas do want this info.
+**** Demo is showing just 1 file, for simplicity.  Can still use include files.
+*** Kumar: With a full platform described, can do error checking/validation, and other tools can have access (e.g. Xen at runtime), can see what resources are secure vs. not
+*** Tomas: In future (not implemented yet) could have wildcards.  Could build whitelists of what can be included.
+* Action items
+** Tomas, Bruce, Stefano: Give a progress update to the larger audience in a couple months
+** Azzedine: Host a deep dive technical discussion at Linaro Connect in September (perhaps day before or after)
+*** Tomas agrees we should do this & maybe even have some coding
+** Nathalie: Poll to see who will be at Linaro Connect, ELC, ELC Europe, Linux Plumbers
+*** Goal is to make sure to have discussion opportunities available to those who are not Linaro members
