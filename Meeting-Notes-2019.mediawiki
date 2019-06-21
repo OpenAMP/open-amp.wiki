@@ -190,7 +190,7 @@ Attended: Arnaud P., Azzedine T., Bill F. (Linaro), Bill M. (TI), Bjorn, Bruce A
 
 === Meeting notes ===
 * Tomas' presentation about System Device Trees, may be familiar to some.  Sets the context for Bruce's Lopper demo.
-** Tomas sent out the slides to everyone. You can find them [here](https://drive.google.com/open?id=1M7S3-OqMJzDxUHIQFzRQPF6lALNYX-Uy).
+** Tomas sent out the slides to everyone. You can find them [https://drive.google.com/open?id=1M7S3-OqMJzDxUHIQFzRQPF6lALNYX-Uy here].
 * OpenAMP Project re-launch is planned as a Linaro Community Project & will include AMP aspects of System Device Trees.  Contact Tomas if you're interested in being a founding member - 8 so far.  $2500/yr membership to "keep the lights on" (e.g. mailing list, webpage, etc.).
 * Lopper: 
 ** Term from gardening - cutting tool for pruning trees.
