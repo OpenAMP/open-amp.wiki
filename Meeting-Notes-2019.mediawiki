@@ -226,6 +226,7 @@ Attended: Arnaud P., Azzedine T., Bill F. (Linaro), Bill M. (TI), Bjorn, Bruce A
 ** Let's discuss next steps
 
 === Meeting Notes ===
+* Attended: Tomas E., Dan M., Stefano S., Maarten K., Arnaud P., Suman A., Ed M., Loic P., Nathalie CKC
 * F2F at Linaro Connect
 ** Linaro Connect schedule was posted this week
 ** Monday: DT talks
@@ -247,9 +248,9 @@ Attended: Arnaud P., Azzedine T., Bill F. (Linaro), Bill M. (TI), Bjorn, Bruce A
 ** 2 sets of bindings needed to make SystemDT work
 *** 1: OpenAMP stuff doesn't require changes to core bindings. Can discuss in OpenAMP group.
 *** 2: Changes required to core DT spec (e-paper). Needs to be discussed on DT spec mailing list.
-	*** Not everyone on DT spec mailing list has been following SystemDT discussion
-	*** OpenAMP should discuss & get alignment internally first, before going to DT spec mailing list.  --> Host System DT meeting at Connect & get alignment there
-	*** Stefano to continue working on examples & hold off on contacting DT spec mailing list until we get better alignment in OpenAMP group
+**** Not everyone on DT spec mailing list has been following SystemDT discussion
+**** OpenAMP should discuss & get alignment internally first, before going to DT spec mailing list.  --> Host System DT meeting at Connect & get alignment there
+**** Stefano to continue working on examples & hold off on contacting DT spec mailing list until we get better alignment in OpenAMP group
 ** Tomas to check w/ Bill Fletcher about list of emails for who to get alignment with
 ** Devicetree.org steering committee stopped about 1 year ago (led by Grant)
 *** Qualcomm, ST, ARM trying to revive community via Linaro
