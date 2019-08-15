@@ -284,3 +284,50 @@ Attended: Arnaud P., Azzedine T., Bill F. (Linaro), Bill M. (TI), Bjorn, Bruce A
 *** To prepare for press release, Tomas recommends targeting end of August for signature (maybe +1 week).  Tomas to find Marketing person to help us write a blurb.
 *** ST: Loic agrees should announce at Connect. Concern about vacation period in France -> 1st week Sept more realistic for signature. Also concern about # ST depts that need to review press release.
 *** Tomas & Nathalie to find out if we can get openamp.org domain back
+
+== WW33 ==
+=== Attended: ===
+Tomas E., Maarten K., Dan M., Bruce A., Stefano S., Ed M., Bill M., Nathalie CKC
+
+=== Action items: ===
+* Nathalie: Check with Vicky about:
+** Community Project & non-Linaro member attendance to OpenAMP & SystemDT (hosted by OpenAMP) meetings.  Also meeting space (with dial-in capability).  Ref. community project slide deck.
+** If Linaro Marketing helps draft the press release, or if we need to have OpenAMP group draft the release
+* Nathalie: Make a final call for logo proposals & announce we'll vote at next call.  Send out logos that we have so far.
+* Bill: Send his logo candidates to Nathalie
+* Tomas: Send Arnaud's logo to Bill & Nathalie
+* Tomas: Get Marketing help for press release
+* Tomas: Sync up with Bill Fletcher & Steve McIntyre to align with DT evolution meetings
+* Tomas & Stefano: Sync up with Steve McIntyre to align presentations
+
+=== Notes: ===
+* How to ensure non-Linaro members can attend the meetings that happen during Linaro Connect?  Some of them might not be attending the conference.
+** Maarten asked Linaro if he could join as a Community member
+*** 2.2 Anyone may apply to be a community member
+*** VP of Member Services (Scott Bambrough) wrote back
+**** Linaro is not set up to handle individuals as members.
+**** Welcome to attend Connect & participate.
+** Stefano: There is a Linaro Community Projects slide deck
+*** Linaro may make available some passes, team building, meeting space/hacking room
+*** Stefano had seen at previous Connect - Community day doesn't require full week ticket
+*** $750 for 1 day pass. Maybe discounted rate for Members. What about community project members?
+* Update on founding member status
+** 8 companies on board
+** Only NXP has not replied to the emails. Tomas spoke to Rob last week in Cambridge.
+** Xilinx & Wind River have signatures
+** Bill: Confident that TI will sign & pay eventually. Shooting for the end of Aug goal.
+** ST also has concerns about end of Aug due to vacation period in France. Shooting for early Sept.
+** Need to prepare for press release & announcement at Connect in September
+* Logo
+** Need to choose logo for press release & announcement
+** Bill thinks it would be helpful to round the corners on Arnaud's proposal
+* Press release
+** Tomas will ask someone at Xilinx for Marketing help
+** Does Linaro help with drafting the press releases?
+* OpenAMP Meetings at Linaro Connect
+** Proposal: 12-2pm on Thursday, so that it's at the normal dial-in time for those who can't be there in person
+** SystemDT & RTOS meetings hosted by OpenAMP group would be separate
+*** SystemDT
+**** At the Wednesday DT call, Stefano suggested to for OpenAMP group to organize SystemDT meeting and we work together with them to create the stories. They were open to the idea.
+**** Bill M. asked Steve about his role in DT -> Expects to be spending 60-80% of his time on it
+** Next, need to come up with agenda
