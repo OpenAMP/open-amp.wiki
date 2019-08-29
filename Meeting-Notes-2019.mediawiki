@@ -331,3 +331,74 @@ Tomas E., Maarten K., Dan M., Bruce A., Stefano S., Ed M., Bill M., Nathalie CKC
 **** At the Wednesday DT call, Stefano suggested to for OpenAMP group to organize SystemDT meeting and we work together with them to create the stories. They were open to the idea.
 **** Bill M. asked Steve about his role in DT -> Expects to be spending 60-80% of his time on it
 ** Next, need to come up with agenda
+
+== 2019-Aug-29 ==
+=== Attended ===
+Tomas E., Stefano S., Nathalie CKC, Dan M., Tony McD., Maarten K., Ed M.
+A lot of people are away on vacation this week.
+=== Action items ===
+* Email Nathalie if your company has a page related to OpenAMP that we need to link to
+* Email Tomas & Nathalie if your company has a page related to OpenAMP that we need to link to, for the bare-bones site
+* If you want to volunteer to design the webpage, email Tomas & Nathalie
+* Nathalie ask Jessica if they want to do separate press release too
+* Let us know if your company also plans to do a separate press release
+* Update on creation of OpenAMP organization - Tomas/Nathalie
+** Who has signed so far: Wind River, Kalray, Xilinx
+*** Checking with Vicky about Linaro, but she is on vacation this week and next
+** Mailing list & web site
+*** We don't have openamp.org back, so will launch with openampproject.org in the mean time
+*** Domain has been transferred to Linaro IT
+*** Fall-back plan: Tidy up existing bare-bones webpage.  Will remove link to MCA.  
+**** Ideally, get help with a nicer website
+**** Email Tomas & Nathalie if your company has a page related to OpenAMP that we need to link to, for the bare-bones site
+**** If you want to volunteer to design the webpage, email Tomas & Nathalie
+** Press release
+*** From previous meeting, sounded like ST might need at least a week to approve press release. Nathalie asked Linaro if they could draft it by Sept 6 & have not got confirmation yet if that is feasible.
+*** Would like to have quotes from some of the founding members
+**** Maarten to prepare a quote from WindRiver
+**** Email Nathalie & Tomas with quote from your company by early next week, if you would like one included in the general project press release (assuming company signs Membership Agreement in time)
+*** We will decouple choosing the logo from approving the press release, to give more time for tidying up logo
+*** What's everyone's press release approval process?
+**** Common for the project to announce & the members to also announce, so there's more press coverage.  Xilinx will prepare a Xilinx press release.
+**** Wind River -> Jessica Miller
+***** Nathalie ask Jessica if they want to do separate press release too
+***** Let us know if your company also plans to do a separate press release
+** Asked Linaro if CEO can include the launch announcement in his keynote.  Waiting on response.
+* Update on System DeviceTrees, including kick-off meeting next week
+** Linaro doing Device Tree Evolution & there are several areas they are looking for teams to drive
+** OpenAMP will lead 2 areas
+*** System DT
+*** Generating RTOS info from DT
+*** Tomas will call 1st meeting next week & then ask about what time works for participants
+**** Wed AM California time (in anti-phase timeslot of DT Evolution bi-weekly meetings)
+*** Will invite OpenAMP & DT folks & ppl can forward to others who may be interested
+** Stefano has SystemDT proposal for next week's meeting
+*** What needs to change in devicedree.org spec: CPU Clusters
+*** AMP: How to specify what goes into different domains
+* Meetings at Linaro Connect 
+** Who's coming to the conference for sure?
+** Who's only able to come for the OpenAMP meetings if they can get day pass?
+** DT Evolution: Wed afternoon, Thur morning
+** OpenAMP meeting: 12-2pm on Thur
+** Monday DT & OpenAMP talks at the conference
+** WindRiver, Mentor & Kalray are active in OpenAMP & not Linaro members
+*** Maarten tried to register as a community member with Linaro to try to get member discount
+**** He was not able to get the community membership as an individual. Paid the full price for Mon-Thur.
+*** Nathalie to ask Vicky if it's possible to get a couple discounted 1-week passes
+* Go over [https://docs.google.com/document/d/1T0ie4xDOItEiJThmat-Cv7KwWqXJZD94mzD7n-1CndI/edit?usp=sharing "logo proposals"] and decide/vote.  
+** Would it look good on a T-shirt?
+** Readability
+** Showing topology
+** Self-explanatory
+*** Eliminate the abstract ones
+** Maarten retracts 2A
+** Don't like lowercase mp in AMP & don't want to confuse with open amplifier spec
+** 5B is a great watermark for slides
+*** Do we have to only pick 1?  Many projects have both a logo & a word mark
+*** 6 would be a great word mark if you fix MP
+*** 6 could be combined with logo from 5-series
+**** Maybe some circles where they touch P
+**** Kalray also voted for 5C by email
+** Felix suggested O with AMP written inside
+** Can tell Ebba we'll ask the 5-series designer to give us the proper file formats, so the Linaro designer doesn't have to
+
