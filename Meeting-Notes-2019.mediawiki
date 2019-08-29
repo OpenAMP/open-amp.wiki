@@ -337,11 +337,11 @@ Tomas E., Maarten K., Dan M., Bruce A., Stefano S., Ed M., Bill M., Nathalie CKC
 Tomas E., Stefano S., Nathalie CKC, Dan M., Tony McD., Maarten K., Ed M.
 A lot of people are away on vacation this week.
 === Action items ===
-* Email Nathalie if your company has a page related to OpenAMP that we need to link to
 * Email Tomas & Nathalie if your company has a page related to OpenAMP that we need to link to, for the bare-bones site
 * If you want to volunteer to design the webpage, email Tomas & Nathalie
 * Nathalie ask Jessica if they want to do separate press release too
 * Let us know if your company also plans to do a separate press release
+* Nathalie to ask Vicky if it's possible to get a couple discounted 1-week passes for the non-Linaro members to attend the meetings
 === Notes ===
 * Update on creation of OpenAMP organization - Tomas/Nathalie
 ** Who has signed so far: Wind River, Kalray, Xilinx
