@@ -342,6 +342,7 @@ A lot of people are away on vacation this week.
 * If you want to volunteer to design the webpage, email Tomas & Nathalie
 * Nathalie ask Jessica if they want to do separate press release too
 * Let us know if your company also plans to do a separate press release
+=== Notes ===
 * Update on creation of OpenAMP organization - Tomas/Nathalie
 ** Who has signed so far: Wind River, Kalray, Xilinx
 *** Checking with Vicky about Linaro, but she is on vacation this week and next
@@ -385,7 +386,7 @@ A lot of people are away on vacation this week.
 *** Maarten tried to register as a community member with Linaro to try to get member discount
 **** He was not able to get the community membership as an individual. Paid the full price for Mon-Thur.
 *** Nathalie to ask Vicky if it's possible to get a couple discounted 1-week passes
-* Go over [https://docs.google.com/document/d/1T0ie4xDOItEiJThmat-Cv7KwWqXJZD94mzD7n-1CndI/edit?usp=sharing "logo proposals"] and decide/vote.  
+* Go over [https://docs.google.com/document/d/1T0ie4xDOItEiJThmat-Cv7KwWqXJZD94mzD7n-1CndI/edit?usp=sharing logo proposals] and decide/vote.  
 ** Would it look good on a T-shirt?
 ** Readability
 ** Showing topology
