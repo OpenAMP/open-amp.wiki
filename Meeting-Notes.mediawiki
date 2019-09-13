@@ -5,4 +5,5 @@
 
 == 2019 ==
 [[TSC-Meeting-Notes-2019|OpenAMP Technical Steering Committee Meeting Notes for 2019]]
+
 [[System-DT-Meeting-Notes-2019|System Device Tree Meeting Notes for 2019]]
