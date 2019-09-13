@@ -403,3 +403,74 @@ A lot of people are away on vacation this week.
 ** Felix suggested O with AMP written inside
 ** Can tell Ebba we'll ask the 5-series designer to give us the proper file formats, so the Linaro designer doesn't have to
 
+== 2019-Sept-12 ==
+=== Attended ===
+Tomas E., Bill M., Stefano S., Arnaud P., Loic P., Etsam A., Manju M., Mark G., Nathalie CKC., Ed M.
+
+=== Agenda ===
+* Update on OpenAMP organization - Nathalie
+** Who has signed, who is in the queue, …
+** Last chance to get into the press release (this Friday!)
+** Announcement at Linaro Connect
+** Website, mailing list
+* Decide/vote on logo, see:
+** https://docs.google.com/document/d/1y-CEs0swlDokijWO-OA_3pdj8xrsLDasTKwMqDPaGBc
+* Face-to-face meeting at Linaro Connect
+** Will go from 12:15 – 2pm to allow people to grab lunch
+** It will be possible to call in, even though experience says that it is sometimes hard to hear everyone. Will have at least two microphones this time.
+** Discuss agenda for face-to-face
+
+=== Notes ===
+* Update on OpenAMP organization
+** Members who have signed on: Xilinx, Wind River, Linaro, Kalray, Mentor
+** Very close with ARM & ST.  Shooting for end of this week to get into the press release.
+** TI is shooting for before Connect.
+** Tomas will follow up with NXP
+** We have a website in progress that's going to have consistent look & feel with the other community projects, like trusted firmware's
+** TSC mailing list has all the members of this call invitation.  Will use it to send out the notes & invite people to opt out or let us know if anyone else needs to be added.
+* Logo discussion
+** If red line is too high up, it looks like spell check error
+** Want to see a circuit-style connector to emphasize the red line's role as a connector
+** The vertical line of the "P" dropping down so low looks a bit strange
+** Consider how the logo looks when you zoom out a bit (e.g. when it's in the corner of a website or slides)
+** We mocked up some variations to see how they looked
+** Nathalie to bring group's feedback to designer and finalize the logo with him
+* System DT F2F at Connect will be 9-10:30 am on the Thursday
+* OpenAMP F2F at Connect will be 12:15-2pm on the Thursday.  Who wants to present on future/current ideas?
+** Ed & team are doing a talk on Monday on their work
+*** Prototype
+*** Can have some discussion on alternatives
+** PR has been sitting on Github with various discussions
+*** Those ppl were at BKK, not sure if they will be at SAN
+** Loic: Remoteproc & rpmsg evolutions
+*** Bjorn & Vincent
+**** Vincent tech lead of kernel working group
+**** 1hr open discussion w/ Bjorn & kernel working group about kernel evolutions
+**** Want to involve OpenAMP group
+**** Don't know when it is on Wednesday
+**** Could give an update during OpenAMP meeting
+**** Will help Bjorn in patch review
+*** Will share email on the new mailing list
+** Big buffer
+** Wind River - Tomas to reach out if they want to present their topic
+** What meetings to have & who to drive them
+* Send any additional topics to the tsc mailing list
+* Arnaud on OpenAMP library
+** No release in April
+** Will you have a release openAMP library this year October?
+** Ed: We probably should. Had not thought of it yet.
+** Features waiting on for next release
+*** Some bug fixed
+*** Zero copy
+**** Controversial
+** Cadence was every 6 months with Wendy in April & October
+*** Ed & team to discuss resuming this pattern
+* Arnaud: What regular meetings should we have on technical topics?
+** System DT?
+** OpenAMP technical discussions instead of this "steering committee" meeting
+** Won't be same people involved
+** Kumar used to have a Wednesday OpenAMP technical call for Linaro LITE
+** OpenAMP should drive the OpenAMP technical meeting
+* Clarifying terminology: Re-launched OpenAMP is not a "Linaro project" but rather hosted by Linaro Community Projects
+** Want people to know that they are welcome to participate in OpenAMP without having to be part of a Linaro member company
+
