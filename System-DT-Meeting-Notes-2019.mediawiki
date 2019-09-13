@@ -1,7 +1,7 @@
-= 2019-09-11 =
+= 2019-09-11 First System Device Tree call =
 == Proposed agenda (didn't make it through all of it) ==
 * Logistics: When to meet at Linaro Connect?  When is a good time to have regular meetings, how often, other people to involve, ... - Tomas/Nathalie
-* Quick recap of the problems that System-DTs are solving - Tomas
+* Quick recap of the problems that System-Device Trees are solving - Tomas
 * Proposed additions to specification to describe multiple CPU clusters - Stefano
 * Proposed conventions to allocate resources to domains - Stefano
 * Update on Lopper tool - Bruce
