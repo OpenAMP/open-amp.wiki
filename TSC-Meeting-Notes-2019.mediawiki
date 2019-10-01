@@ -474,3 +474,267 @@ Tomas E., Bill M., Stefano S., Arnaud P., Loic P., Etsam A., Manju M., Mark G., 
 * Clarifying terminology: Re-launched OpenAMP is not a "Linaro project" but rather hosted by Linaro Community Projects
 ** Want people to know that they are welcome to participate in OpenAMP without having to be part of a Linaro member company
 
+== 2019-09-26 ==
+=== Attended ===
+Clement, Dan (Mentor), Etsam, Manju, Tomas, Maarten, Bruce, Stefano, Nathalie, Reid, Kumar, Ben, Ed, Dan (Wind River), Keerthy, Bill, Grant
+
+=== Requests to add to agenda ===
+* Clement: 64-bit resources
+* Maarten: What forum for communication & sharing
+
+=== Notes ===
+* Board meetings to do list
+** How to become maintainer
+** Code of conduct
+** Ed's list of governance items
+** Budget
+** Document guidelines for what is a mergeable change
+
+* Ed: Project update
+** Tentatively scheduling next release for mid-October to go back to April/Oct lifecycle
+** Working on CI loop both at Xilinx & with LAVA
+** Going through pending Github contributions
+** Maarten: Upstream support for commercial OSes
+*** We can hold patches, or push them upstream. Maybe they can help others.  Is it appropriate?
+*** Ed: Don't have experience with it, but know who can ask about it
+**** TO DO: Guidelines: What is a mergeable change?
+**** License is reasonably permissive
+**** Just don't want to cloud things up with ifdefs
+**** Maarten: If OS vendor has a patch & no one else can test, then that doesn't work b/c can't maintain
+**** Stefano: are you thinking changes to libmetal as example? To run on top of proprietary OS in user space.
+**** Maarten: Yes
+**** Tomas: Want to encourage upstreaming, if has binding to Nucleus or other, then can help lift abstraction
+**** Kumar: As long as it's testable & can run in some QEMU environment
+
+* Kumar: What working groups?
+** Tomas: 
+*** System DT
+*** If we have enough energy around proxies b/c stack around OpenAMP makes it more compelling
+**** e.g. eRPC
+
+* Clement: 64-bit
+** Agree on proxy with __ forwarding
+** Resources are described using 1st to bits address
+** Our processor address space is mainly accessible in 64-bit, so above 1st 2 bits will vary
+** Need to do aliases
+** Have Linux + custom OS on OpenAMP, so have to do some stuff that's not native
+** Ed: We need a way to recognize a 64-bit resource table that won't be confused with a 32-bit resource table
+*** Will need changes to kernel implementation of remoteproc
+*** How to version resource table to recognize this
+*** DT - what if 64-bit & 32-bit processor with different mapping needs to share resource
+** Clement: This can be done with remapping function in libmetal side.  OS will populate 64-bit resources & the other system can remap them.
+** Ed: The other system can't physically map 64-bit addresses
+** Stefano: Can specify a cluster is only able to address 32-bit or less. That's as far as DT goes & doesn't tell you what to do about it
+** Clement: Have mapping from 64-bit to 32-bit & have some limitations with it, purely in DT.  Then in OpenAMP side have a little trick to work around - maps 64-bit physical address, truncated & device address computed correctly with DMA remapping.  Some custom code also involved, on OpenAMP side.
+** Ed: Next step might be documentation on OpenAMP list on how it works. Don't see any reason not to support it.  Xilinx parts could have this issue w/ 64-bit APU & 32-bit RPU.  Think it's well worth pursuing.  
+*** Kalray to take lead to provide some architectural thoughts
+*** Tomas: Could be topic for working group with remoteproc
+**** Need to have Bjorn b/c he's the Linux maintainer
+
+* Maarten: Are you happy with state of crash/restart resilience?
+** Ed: No, this has been open issue since before my time at Xilinx.  Crash/restart resilience needs to be addressed.
+** Kumar: Agreed.  We talked about a lot of issues over the years & try to prioritize.  Want to get traction & closure on a problem.  Can regenerate the laundry list & how we want to run the project & take it from there (e.g. Github issues)
+** Maarten: If we can get the backlog up there, some new participants in projects might want to pick things off
+** Tomas: Felix posted a list of things ppl talking about but hadn't had resources to work on.  Mainly Xilinx.  Mentor hasn't had chance to upstream.
+** Dan: We have commercial solution, so haven't been involved in open source side.  Rebasing commercial solution on the latest OpenAMP.  Have some feature sets that only exist in proprietary.  No plan right now to upstream, but it makes sense to upstream them.  e.g. Zero copy & large buffer support.  Other ppl in 
+** Etsam: Rebasing code to latest version of OpenAMP.  Then will add new features that we added to old code base.  Zero copy & large.
+*** Using virtio chaining feature so application can send buffer larger than shared memory buffer size
+*** Then transmit them under 1 notification to improve throughput & data rate w/ rpmessage
+*** Probably take that up in next release. Current release in progress.
+*** After it's working with latest code base, then can upstream it.
+
+* Stefano: Remoteproc & rpmessage
+** Loic was driving most of the discussion
+** Flow control
+** Tty over openamp & tty comes with flow control
+** Can we make the flow control generic for everyone to use, not just tty
+** Bjorn was interested in that
+*** Xon, xoff could become a rpmessage virtio transport thing
+** Problem statement: Memory management
+*** Passing buffer in memory but you don't know the real address. It's translated & you don't know physical
+**** e.g. you are in VM, but many other cases
+*** Loic proposed if we can expose an API to retrieve real address of a buffer, so you can pass the real value
+*** There was no conclusion. Needs deeper dive to see what we can do there
+** Problem statement: Transport
+*** Today's virtio queue doesn't fit
+*** Non-coherent memory
+*** OpenAMP over PCI
+*** Not discussing how to fix it, but gathering list of cases to consider when trying to fix
+** Bill: rpmessage specific or general level at virtio?
+** Stefano: Not clear
+** Bill: Virtionet is virtio but way virtionet is not a good candidate b/c of how it works. It passes any memory from host to node. Not a good model for certain use cases
+** Stefano: exactly.  No clear solution on how to do it, but agreement that we have a problem & need to find way forward.  Virtionet was mentioned in context of PCIe problem.  In non-coherent, need to think of something else entirely underneath rpmessage.
+** Ed: 
+*** Restart survival
+*** Improved debugging: e.g. rpmessage trace like Wireshark or TCP dump
+** Action item: Clean up wiki backlog & make sure to capture these things, then groups can prioritize based on interest
+** Bjorn's schedule has change & can attend OpenAMP meeting timeslot
+** Action: set up meeting on transport & on memory management so he can attend
+** Tomas: Challenge - bit tricky to solve w/ multiple code bases to co-ordinate the changes
+** Maarten: Wind River interested in other transports. We like to run over hypervisor without shared memory.  Would like to participate & maybe contribute.
+** Will use mailing list to send out the meetings.
+*** Tomas: Update bi-weekly TSC invitation to use the mailing list
+** Bill: want to avoid double efforts.
+** Tomas: How can we bring other things related to virtio?
+** Ed: User space applications on Linux to use virtio so don't have to change kernel
+
+* Etsam: We need a coding standard for OpenAMP project, so it is scattered
+** Virtio, virtqueue - Free BSD
+** OpenAMP - some K&R
+** Ed: In my list for governance. Don't care which one, we just need one.
+
+* Ben & Ed: Big buffer implementation. Ben implemented.
+** Etsam: Not aware of it. Would like to know more.
+** Maarten: Did you change any of underlying code?
+** Ed: No. 
+** Tomas: Can be library that's on top.  OpenAMP was a blob before.  Assumes 1 side owns buffer & get message back when it's done.
+** Manju: We have a mailing list.  Can we send an RFC patch series to this effort & architecture doc?  Then ppl can give feedback
+** Tomas: Yes
+** Etsam: This has to be implemented on both master & slave?  Does other side need changes if on 1 side?
+** Ed: Requires additional code on both master & slave.  No changes to OpenAMP or kernel, just additional code.
+** Etsam: What about zero copy?
+** Ed: No, both sides need to agree on the protocol.  It's implementation of simple protocol with shared memory pool.
+** Etsam: In Linux, how things were done?
+** Ben: We're not copying over the application data, we're just sending pointers across virtio & rpmessage.  They agree on the pointers & not the data.
+** Tomas: not a one sized fits all, this is a simple non intrusive implementation. We have customers & they like being standardized. They think rpmessage not that great b/c have to chop up big buffers. This is simple solution that worked for them.
+
+* Maarten: Real-time island & safety island
+** These are painful areas to be in b/c limited
+** Want to leverage OpenAMP to have Linux & Vxworks better together
+** Have more on Linux, less on Vxworks
+** Leverage the best effort OS (aka Linux)
+** Lots of issues around that
+*** Did a bunch of work to make remote file systems work
+*** Did support over multiple transports -> If OpenAMP could support multiple transports, then could use that
+** File system is a service
+** Console is a service
+** TCP forwarding a service - use OpenAMP w/ client debug agent instead of network stack, which is smaller & faster
+** Call it "isled" b/c it's a daemon for islands
+** Could be of general utility to sit on top of OpenAMP
+** Also did an OpenCL RPC service over OpenAMP
+*** Accelerated YOLO running on VxWorks but GPU running Linux
+** Interested to learn about ERPC this week
+** Would like to enable app developers
+** Could see other services loading into isled
+** Could be a sit on top activity, like zero copy library layer
+** Ed: Should we organize as overall application stack, or separate them?  It's starting to look like the beginnings of an application stack for heterogeneous
+** Tomas: Original implementation from mentor had some system calls w/ proxy that was simple & similar.  Makes life easier for lifecycle management - RTOS managed more like Linux & looked like a process you're starting.  Have stdin/stdout connected.  
+** Kumar: ERPC - has idl & various backends & rpmessage lite & been looking at adding an OpenAMP one, number of transports.  See it could play on top.  Have not looked at proxy stuff.
+** Maarten: Just being able to read/write pseudo devices on Linux - can open /linux/dev file and get data that way from the RTOS. That was helpful.
+** Tomas: remote proxy, eRPC, islet.  Don't want too many ways to do it.  Seems like there is something there to work on if can collaborate in open source.
+** Clement: Kalray interested too
+** To discuss at future TSC meeting: Do we have enough energy around this to create a working group?
+
+* AMP & hypervisors
+** Xilinx has R5 and A53/A72
+*** Customer has to decide if should run on R5 or in VM on A53
+*** Don't want customer to have the 2 options more similar to each other
+*** This is 1 reason to have system DT - more consistency
+
+** Messaging
+*** Rpmessage also on top of XEN
+
+** Safety, mixed criticality -> Need commercial solution
+*** Want to get started with Open Source
+*** If we can make it easy for customer to switch, then people can get started with Xen (static, dom0less)
+*** Stefano driving documentation of Xen interfaces. What's minimal set you need.
+*** Want to work with hypervisor vendors
+*** Been talking to Charles at ARM
+*** OpenAMP have semi vendors, RTOS & hypervisor vendors in same room.  If ppl interested, can have discussions more as an interest group.  Collect the requirements.
+*** Dan: Mentor definitely interested. We are looking for a spec.  Should be decent overlap.  ARM has some standards around SMC calls, I think.
+*** Stefano: ARM starting to look at it for another vertical. Want to make it easier to safety certify & will take time.  We picked up docs b/c key for both safety & having good interface & security support.  Enables a community around it.  Someone should be able to start from scratch & do a clean room implementation with whatever license they want.  Today, that's not possible.
+**** System DT interfaces
+**** Interfaces to virtual machine
+**** Memory maps
+**** UART exposed to VM & location
+**** PSCI
+*** Stefano: 1st set of interfaces is essential to have a working system. 2nd set on top of that.
+*** Dan: Guest to guest?
+*** Stefano: yes
+*** Dan: We found peer to peer to be problematic b/c master slave normally
+*** Stefano: One size doesn't fit all
+*** Dan: Is this focused on safety/mixed criticality where some features won't be allowed?
+*** Stefano: 1st step: What is minimal set of interfaces to get up & running. Memory hypercalls not part of that set.  Then discuss what on top of minimal.  Today, some things can't be kconfig'd out of Xen & would be good if they become configurable.
+**** 1st set: Configuration
+**** 2nd: What is Xen/hypervisor exporting to guest
+*** Wind River & ARM interested in this discussion
+*** Grant: Need to get KVM folks in room too
+*** Tomas; Should reach out to Jan from Jailhouse, TI
+*** Grant: Worth asking Microsoft if they care.  Can help us reach out to them.
+
+* System DT
+** Missing ST & TI right now
+** Want to generate all the info in a DT that you need from OpenAMP point of view
+
+* Kumar: Standard bindings for OpenAMP resources
+** Stefano: Very interesting. Didn’t get to it in the System DT meeting.  Need to do better at unifying. Need to come up with single spec that is common enough that can offer flexibility to vendors
+** Stefano: Trying to allow for vendor specific flag field to mapping
+*** Meaning of flag depends on resource & vendor
+*** Everything else is completely identical
+*** This flag field will allow Lopper to translate 
+** Kumar: Can see from SystemDT perspective
+** Stefano: Doesn't take away reason for having better DT remoteproc node
+** Kumar: Let's try to define standard based on commonality we see
+** Stefano: If we had a common spec, Lopper would be much easier.  Bjorn the one to talk to?
+** Kumar: Post on the DT list & hash through it.  Whoever has remoteproc upstream already (ST, TI, etc.)
+
+* Bruce: Lopper
+** Commented out chosen node b/c can use include, or chosen
+** Tool doesn't re-invent anything that CPP or DTC does. 
+** Have lop files of lopper operations in DT format
+** Takes inputs of System DT, rules files, transforms & knows how to output them
+** Need to sync up with Kumar to look at more complicated structures
+** Grant: Want to look at dtc tooling with proper python bindings that work with schema checker
+*** e.g. keep track of type
+** Bruce: Yes, inferring type takes pain & suffering.  
+** Kumar: Take from DTS so get semantic info & can propagate through. It's useful for others to look at.
+** Kumar: What does the OpenAMP output "today's" remoteproc node look like?
+** Stefano: mbox issue
+*** Kumar: Easy enough to deal with & rectify
+** Kumar: Memory region
+*** Stefano: Not sure. For lack of better info, thought would be specified in flag.  Compromise: Don't want to make this a dumping ground, but maybe just 1 vendor flag to allow vendor specifics.
+*** It feels like you're doing this b/c want the transform to represent something that's consistent across any SoC and transform translates to SoC.
+*** Think you're trying to do too much
+*** Whatever you need to do for translating the Xilinx the 
+*** Grant: Or, teach the driver to understand b/c want to minimize transforms
+		
+** Etsam: Mailbox comment: Those are standard bindings. Refer to vendor-specific IPI device. What is your concern with mailbox?
+*** Stefano: Look at remoteproc bindings
+*** Etsam: Agree remoteproc has no standard bindings, but mailbox does have standard bindings. So think we are good there.
+*** Stefano: Will give it another look
+
+** Kumar: Memory regions for this case
+*** Ed: Describing R5 & depends on if you are in lockstep or not if the regions are shared or not
+		
+** Kumar: Is this binding upstream for ZynqMP?
+*** Stefano: Yes
+
+** Kumar: Do think we should take action to come up with standard remoteproc binding
+*** Stefano: Would love it
+*** Grant: Should do it in OpenAMP instead of DTE
+
+=== Action item summary ===
+* Board meetings to do list
+** How to become maintainer
+** Code of conduct
+** Ed's list of governance items
+** Budget
+** Document guidelines for what is a mergeable change
+*** Wind River could push changes upstream for support for commercial OSes
+**** Tomas: Want to encourage upstreaming, if has binding to Nucleus or other, then can help lift abstraction
+**** Kumar: As long as it's testable & can run in some QEMU environment
+* Clement: Send documentation to OpenAMP list on how 64-bit works. Kalray to take lead to provide some architectural thoughts.
+* Consider if we should have a working group around remoteproc
+*** Need to include Bjorn b/c he's the Linux maintainer
+* Etsam: Rebasing code to latest version of OpenAMP.  Then will add new features that we added to old code base.  Zero copy & large.  Probably take that up in next release. After it's working with latest code base, then can upstream it.
+* Clean up wiki backlog, then working groups can prioritize based on interest
+* Set up meeting on transport & on memory management so Bjorn can attend
+* Tomas: Update bi-weekly TSC invitation to use the mailing list
+* Ben & Ed: Send an RFC patch series on big buffer work & architecture doc?  Then ppl can give feedback
+* To discuss at future TSC meeting: Do we have enough energy around Real-time island & safety island to create a working group?
+* Safety, mixed criticality: 1st step: What is minimal set of interfaces to get up & running. Memory hypercalls not part of that set.  Then discuss what on top of minimal.  Make sure to invite: Wind River, ARM, KVM folks, Jan from Jailhouse, TI, Microsoft
+** Grant can help invite Microsoft
+* Let's try to define standard bindings for OpenAMP resources. Post on the DT list & hash through it.
+* Bruce sync up with Kumar to look at more complicated structures for Lopper  
+* Stefano: Look at mailbox standard bindings
+* Future work: Come up with standard remoteproc binding
