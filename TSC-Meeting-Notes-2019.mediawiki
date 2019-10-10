@@ -738,3 +738,102 @@ Clement, Dan (Mentor), Etsam, Manju, Tomas, Maarten, Bruce, Stefano, Nathalie, R
 * Bruce sync up with Kumar to look at more complicated structures for Lopper  
 * Stefano: Look at mailbox standard bindings
 * Future work: Come up with standard remoteproc binding
+
+== 2019-Oct-10 ==
+=== Agenda ===
+* TSC, Board & subgroups meeting scheduling
+* Starting up the subgroups & determining who will drive each
+** OpenAMP: rpmessage & remoteproc, big buffers
+** Higher level services: Proxy, eRPC, WindRiver islet
+** Standardizing hyper calls, hypervisor interfaces
+** System DT (invite also the DT people)
+* Interim release process until we have the working group going for remoteproc, rpmessage
+* System DT
+* Logo
+
+=== Attended ===
+Dan M. (WR), Nathalie CKC (X), Mark G. (TI), Tomas E. (X), Arnaud P. (ST), Bruce A. (X), Etsam A (MGC), Ed M. (X), Stefano S. (X), Grant L. (Arm), Bill M. (TI), Suman A. (TI), Loic P. (ST), Manju (X)
+
+=== Action item summary ===
+* Bill & Loic: Find owner for rpmessage, remoteproc subgroup
+* Tomas: Reach out to NXP about Membership Agreement & about leading higher level services sub group
+* Dan: Talk to Maarten about leading higher level services sub group
+* Tomas: Proposing Thur 8am Pacific - 5pm France, 4pm UK.
+** Propose next week is TSC and clears up who is owner for the subgroups. Please send other agenda items.
+* Ed: ask Wendy how previous releases worked.
+* Ed: Reach out to mailing list & work with Arnaud on what to go into release
+* Nathalie: Send out Github link to logos (Done: see links here below)
+** [https://github.com/OpenAMPProject/website/blob/master/assets/images/content/openAMP_LOGOMARKX.svg Logo mark]
+** [https://github.com/OpenAMPProject/website/blob/master/assets/images/content/openAMP_WORDMARKX.svg Word mark]
+** [https://github.com/OpenAMPProject/website/blob/master/assets/images/content/openAMP_combox.svg Combined]
+* Tomas/Nathalie: Set up next System DT call with DTE, RTOS & OpenAMP folks. Co-ordinate with Steve.
+
+=== Meeting Notes ===
+* Board meeting, Governance, etc.
+** Once we have TI & NXP signed up, we will have 1st board meeting
+** Will talk about Governance
+** Ed has made a document of the things we need to figure out for Governance
+** Decide what the Board should decide & what should be deferred to TSC to decide
+** Budget
+* Subgroups
+** Proposal: Let's have a rotating schedule in fixed timeslot each week
+*** 4 subgroups + TSC -> Every 5 weeks each meets
+*** Rest of time talk over mailing list
+*** Bill: 1 topic every 5 weeks may be too far apart. 
+*** If subgroup needs a topic-specific meeting, can set up special call for that
+** Traditional OpenAMP: rpmessage, remoteproc, big buffers, Loic's list, both cleanroom & for Linux kernel
+** Higher level services: Proxy, eRPC, WindRiver islet
+** Standardizing hyper calls, hypervisor interfaces
+** System DT (invite also the DT people)
+*** Could make sense to have this aligned with Steve's DTE meetings
+*** Could then have Thur rotate thru 4 topics instead of 5
+** Who would like to be owners?
+*** Tomas volunteered to continue to drive TSC
+*** Stefano volunteered for hypervisor & hyper calls
+*** OpenAMP rpmessage, remoteproc
+**** Tomas suggests Kumar, but he is not here
+**** Loic: Kumar has good view from Zephyr, RTOS, baremetal. What about Linux kernel?
+***** Need alignment between Linux kernel & OpenAMP
+***** Do we want to influence kernel frameworks?
+**** Bill: Not saying Kumar isn't a good owner, but some discussions are happening with Linaro, so there may be someone else.
+**** Bill & Loic: Find owner for rpmessage, remoteproc
+**** Tomas: We appreciate when Bjorn calls in.  He is interested when it's kernel.
+**** Loic: Discussed with Vincent.  Although no cards, there is 1 Linaro guy starting to have a look at rpmessage, remoteproc & he may be a good candidate.
+*** Higher level services
+**** NXP not on call
+***** Reach out to NXP
+**** Dan: Think WR interested. Will talk to Maarten about it.
+*** System DT
+**** Tomas can continue driving it with help of Stefano & Nathalie, if no other volunteers
+** Loic: Would be better to have earlier than 9pm France time so we can get more ST participants. Before 6pm.
+** Tomas: Proposing Thur 8am Pacific - 5pm France, 4pm UK.
+*** No objections
+*** Propose next week is TSC and clears up who is owner for the subgroups. Please send other agenda items.
+* Grant: Devicetree.org
+** Doesn't have very many member companies
+** It's a small amt of $ and not much activity at that time & other distractions
+** It could make sense to kick-off again as DTE gets momentum
+** DTE predominantly Linux
+* Ed: Release
+** What do we want to do for an interim release process until we have Governance in place?
+** What outstanding PRs/features need to go into this release before we freeze?
+** Last release was before Ed joined, so not sure how it worked.  Ed: ask Wendy how previous releases worked.
+** Would like inputs from those who have stake -> Loic, Arnaud
+** C++ related PR that fixes something that broke but have not tested yet
+** Ed: Reach out to mailing list & work with Arnaud on what
+** Loic: Could we have several maintainers to have review of code b/c different use models?
+** Ed: Think decision for board
+** Tomas: Think good idea to have additional maintainer.
+** Ed: Good to have at least a backup. Kumar & perhaps others may have commit rights.
+** Tomas: Formality would be to define roles & have board decide that.  In the mean time, Ed & Arnaud can work together to make sure what needs to get done happens & can engage others on mailing list.
+** Etsam: What is tentative timeline for next OpenAMP release?  MGC have been rebasing.
+** Ed: Want a list of what is outstanding that should go in. Don't want have large pile of new stuff at last moment.  That should go into Q1 2020 release.
+** Etsam: No well-defined coding standard. Should pick one.  No preference which.
+** Ed: No preference which.  It's in list of Governance items to figure out.
+* Loic: Where to find OpenAMP logo?  Would like to use in presentation for ELCE.
+** Nathalie: Send out Github link to logos
+* System DT
+** Tomas/Nathalie: Set up next System DT call with DTE, RTOS & OpenAMP folks. Co-ordinate with Steve.
+*** Topic to discuss: Should we have a separate mailing list?  
+** Tomas: Concern to have to explain OpenAMP specific needs in great detail to regular DT folks.
+** Loic: Explain the need & that should give good context
