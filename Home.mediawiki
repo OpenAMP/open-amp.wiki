@@ -10,4 +10,4 @@
 [[Current-Work|Current Work]]
 
 ==  Future topics ==
-[[Future-Topics|Future Topics]]
+[[Future-Topics-for-OpenAMP-classic-sub-group|Future Topics for OpenAMP "classic" sub-group (rpmessage, remoteproc, etc.)]]
