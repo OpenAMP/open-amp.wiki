@@ -1,4 +1,7 @@
-= Future Topics =
+= Future Topics for OpenAMP classic sub-group =
+
+2019-10-17:
+This list (needs update) covers topics for the "OpenAMP classic" (sub-group to decide if they want new name) sub-group to discuss what to work on at their first sub-group meeting.  This sub-group covers areas such as remoteproc, rpmessage, virtio, big buffers.
 
 == HW description (Xilinx, TI, ST, Mentor) ==
 * How to describe HW to System SW – Complete HW vs. OS centric subsystems – DT, IPExact. More info can be found [[hw-description|here]].
