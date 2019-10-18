@@ -837,3 +837,83 @@ Dan M. (WR), Nathalie CKC (X), Mark G. (TI), Tomas E. (X), Arnaud P. (ST), Bruce
 *** Topic to discuss: Should we have a separate mailing list?  
 ** Tomas: Concern to have to explain OpenAMP specific needs in great detail to regular DT folks.
 ** Loic: Explain the need & that should give good context
+
+== 2019-Oct-17 ==
+=== Attended ===
+Tomas E. (X), Maarten K. (WR), Mark G. (TI), Wes S. (X), Etsam A. (MGC), Nathalie C.K.C. (X), Stefano S. (X), Clement L. (Kalray), Bruce A. (X), Loic P. (ST), Ed M. (X)
+
+=== Proposed agenda ===
+*  Close on owner to drive each of the sub-groups
+** OpenAMP: rpmessage & remoteproc, big buffers --> Bill & Loic had action item to find owner
+** Higher level services: Proxy, eRPC, WindRiver islet --> Do we have interest from NXP or Wind River to be owner?
+** Standardizing hyper calls, hypervisor interfaces --> Stefano volunteered
+** System DT --> Tomas volunteered if no one else wants to take it
+* Decide on order for cycling sub-groups (i), (ii), (iii), and TSC meetings through this timeslot. (System DT calls will be in a different slot, because also inviting the DT people)
+
+=== Action items ===
+* Tomas & Stefano: will lead the meetings for System DT sub-group
+* Nathalie: Follow up with Steve so we don't clash with DT meetings
+* Stefano: will lead the meetings for Hypervisor sub-group
+* Tomas: will lead the meetings for TSC
+* Loic: will send email to Matthieu about leading OpenAMP rpmessage, remoteproc sub-group & CC Tomas and Nathalie
+* Matthieu: Lead 1st OpenAMP rpmessage, remoteproc sub-group call during next Thursday's 15:00 UTC slot
+* Sub-group leaders: We have this timeslot once a week & groups can feel free to use it.  If leader wants to reserve a slot, send Tomas & Nathalie email
+* All: If you want to propose other topics for discussion, can update the relevant sub-group wiki page:
+** https://github.com/OpenAMP/open-amp/wiki#Future_topics
+* Nathalie: Ask Linaro about Google Doc area for OpenAMP project
+
+=== Notes ===
+* Membership status:
+** TI: Legal is done, circulating for signature
+** Tomas followed up with Rob for NXP
+* Mailing list/website
+** Nathalie: Clement had issue with CC on his RFC. Bill F. helping us based on experience setting up Trusted Firmware.  He had not seen similar issue with CC.  Will have to check with Linaro IT.
+** Nathalie: Web designer added top nav bar that links to Linaro & other projects, similar to what the Trusted Firmware & other sites have.
+* System DT: Will schedule sub-group meetings in another slot, not the Thur 15:00 UTC
+** Nathalie: Follow up with Steve so we don't clash with DT
+* Hypervisor: Stefano will lead the meetings
+* TSC: Tomas will lead the meetings
+* Traditional OpenAMP: Loic & Bill M. had action to find owner
+** Loic discussed with Vincent G.  Proposed Mathieu Poirier from Linaro, in kernel working group to lead OpenAMP remoteproc, rpmessage sub-group.  Mathieu is interested.
+** Although Mathieu's role is with kernel, Loic mentioned both kernel & other side.
+** Loic can help Mathieu with the different topics we want to address
+*** Main list of topics is what we discussed during Connect
+*** Some additional topics from Bjorn
+** Loic shared with Bill M. Bill thinks it's a good possibility.
+** Vote: Any reservations with asking Mathieu to lead this subgroup?  None.
+** Tomas proposes that this topic starts next week
+*** Clement had proposed 64-bit support for topic
+*** Wes: lifecycle management of accelerators
+**** Beyond CPU heterogeneous targets, with remoteproc
+** What should we call this subgroup?  Will decide next week in the group
+* Higher level services
+** Dan suggested Maarten may be interested last week
+** Tomas reached out to NXP & got no response
+** Maarten OK to drive it
+** Vote: Any reservations? None
+* Should we have fixed rotating schedule + side meetings on different timeslot?  Or, on as-needed basis?
+** Loic: Would be good to have groups running in parallel that can have own periodic meeting schedules
+** Tomas: Proposal - we have this timeslot once a week & groups can feel free to use it
+*** Hypervisor, TSC & services maybe
+*** Need to decide early what next week's topic will be
+*** If leader wants to reserve a slot, send Tomas & Nathalie email
+**** Stefano: Sounds good
+* If you want to propose other topics for discussion, can update the relevant sub-group wiki page:
+* https://github.com/OpenAMP/open-amp/wiki#Future_topics
+** Loic: Think Linaro could provide Google Doc area
+** Nathalie: To ask about Google Doc area
+* Maarten: Scope
+** For higher level services, discovery is important
+** One of the topics in higher level services subgroup would be about message passing
+** But someone mentioned RPC & that's on top of send-receive-reply
+** So, should RPC be in higher level services, or in rpmessage group?
+** Loic: Agree
+*** Previously had discussed at Connect layer called Services
+*** Will need to have sync meeting between the groups
+** Tomas: Also depends where we have the energy & where we start to see overlap.  Bubble those overlaps up to the TSC.
+** Maarten: What if I want to discuss a topic that really belongs in another group?  Can I be free to make that mistake for now & we figure it out later?
+*** Tomas: Low likelihood of too many overlaps.  Harder problem is getting enough energy on a topic.  Better to err on the side of taking initiative & we figure out overlaps later.
+* For now, will use the TSC mailing list. If we see that there is too much traffic, can look into creating other mailing lists.
+* Loic: will send email to Matthieu about leading OpenAMP rpmessage, remoteproc sub-group & CC Tomas and Nathalie
+* Calendar invitation from Ed for Saturday - accident -> Please disregard it. He sent out cancellation.
+
