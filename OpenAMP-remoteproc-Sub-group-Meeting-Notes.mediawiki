@@ -1,0 +1,15 @@
+= Introduction =
+This sub-group covers areas such as remoteproc, rpmessage, virtio, big buffers, etc.
+The proposed meeting cadence is every 2 weeks.
+= 2019-10-24 First OpenAMP "classic" call =
+== Attended ==
+Bill (TI), Loic (ST), Mathieu (L), Tomas (X), Arnaud (ST), Clement (K), Dan M., Ed M.(X), Maarten K.(WR), Mark G. (TI), Poonam (NXP), Wes S. (X), Stefano S. (X), Bruce A. (X), Manju (X), Nathalie (X)
+== Proposed agenda ==
+* Housekeeping details
+** Decide what the group should be called (helps with consistent naming going forward)
+** Get some volunteers for roles (e.g. note taker for future meetings of this work-group, champions/contributors/reviewers for specific topics)
+** Decide if every 4 weeks cadence in this time slot works, or if more calls are needed
+* Review the topics in the wiki list for OpenAMP classic and that were discussed at Connect SAN19 meeting.  Rank the different topics and identify those that are applicable to Linux and/or OpenAMP.
+** [https://github.com/OpenAMP/open-amp/wiki/TSC-Meeting-Notes-2019#20190926 Notes from meeting at Connect SAN19]
+** [https://github.com/OpenAMP/open-amp/wiki/Future-Topics-for-OpenAMP-remoteproc-sub-group Old "future topics" list from before]
+== Notes ==
