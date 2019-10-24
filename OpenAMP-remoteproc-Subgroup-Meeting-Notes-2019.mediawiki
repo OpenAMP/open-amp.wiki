@@ -18,12 +18,13 @@ Bill (TI), Loic (ST), Mathieu (L), Tomas (X), Arnaud (ST), Clement (K), Dan M., 
 ** [https://github.com/OpenAMP/open-amp/wiki/Future-Topics-for-OpenAMP-remoteproc-sub-group Old "future topics" list from before]
 == Action items ==
 * Topic owners to fill in their topics on the [https://github.com/OpenAMP/open-amp/wiki/Future-Topics-for-OpenAMP-remoteproc-sub-group OpenAMP remoteproc future topics page]
-** Bill: Big data, Resiliency, Late attach
+** Bill: Big data, Resiliency, Late attach, IPC only, Communal Linux repo, CI
 ** Loic: system resource mgmt 
 ** Xilinx: Hardware description
 ** Etsam: Lifecycle mgmt, Protocol documentation
 ** Mark: Discuss with Kumar & post for RTOS side
 * Maarten & Stefano: Let Nathalie know which sub-group is going next Thur at 15:00 UTC
+* Manju/Ed to send mail to list when the "CI in Docker" work is ready for first looks
 * Nathalie to post this week's notes & Bill to fill in on wiki
 == Notes ==
 * Sub-group name: OpenAMP remoteproc
@@ -65,11 +66,7 @@ Bill (TI), Loic (ST), Mathieu (L), Tomas (X), Arnaud (ST), Clement (K), Dan M., 
 ** From Connect SAN19 meeting topics: CI is really important so ppl can reproduce
 ** Wiki page of future topics is a good outline, but not a lot of detail here.
 ** Action for the following owners to update future topics page - Link to presentations from the past, Update the text on what this topic is about & what you're hoping to get out of it (loosely, but not exactly, "requirements"). Objective:  someone coming in cold can understand what the topic means.
-*** Bill: Big data, Resiliency, Late attach
-*** Loic: system resource mgmt 
-*** Xilinx: Hardware description
-*** Etsam: Lifecycle mgmt, Protocol documentation
-*** Mark: Discuss with Kumar & post for RTOS side
+*** [See list in action items]
 * Tomas: How do we get better documentation around how we use & set up OpenAMP and put it in the open?
 ** Mathieu: For someone coming from the cold: Would be good to have a "How to" with a board that has the components open & hello world message passing example & capability to re-compile & re-install everything.
 ** Tomas: Agree. Issue is that it's different across vendors. Trying to harmonize with System DT.
@@ -80,7 +77,7 @@ Bill (TI), Loic (ST), Mathieu (L), Tomas (X), Arnaud (ST), Clement (K), Dan M., 
 ** Manju: Will have to generalize further for other vendors on how to use meta-openamp & how to use Yocto to build the binary.
 ** Bill: That's a major step forward to see it on 1 platform, then everyone can figure out how to generalize on their platforms
 * LITE sprint was in Mid/end June in Austin
-** Most ppl did MCU Zephyr topics. Ed & Bill used that time to make progress here.
+** Most ppl did MCU Zephyr topics. Ed & Bill used that time to make progress here but did not get as far as they wanted.
 ** If we want to do an OpenAMP remoteproc sprint, could do it independent of LITE. Would want ST to be able to join.
 ** Loic: Think need to decouple OpenAMP remoteproc from LITE. It was there b/c Xilinx in LITE and wanted to have integration with Zephyr.  But related to co-processor mgmt, not linked to Zephyr, so good to decouple.
 * Manju: Know many different build systems. Will Yocto Project instructions work for everyone?
