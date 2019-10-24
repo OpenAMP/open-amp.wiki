@@ -17,7 +17,7 @@ Bill (TI), Loic (ST), Mathieu (L), Tomas (X), Arnaud (ST), Clement (K), Dan M., 
 ** [https://github.com/OpenAMP/open-amp/wiki/TSC-Meeting-Notes-2019#20190926 Notes from meeting at Connect SAN19]
 ** [https://github.com/OpenAMP/open-amp/wiki/Future-Topics-for-OpenAMP-remoteproc-sub-group Old "future topics" list from before]
 == Action items ==
-* Topic owners to fill in their topics on the future topics page
+* Topic owners to fill in their topics on the [https://github.com/OpenAMP/open-amp/wiki/Future-Topics-for-OpenAMP-remoteproc-sub-group OpenAMP remoteproc future topics page]
 ** Bill: Big data, Resiliency, Late attach
 ** Loic: system resource mgmt 
 ** Xilinx: Hardware description
