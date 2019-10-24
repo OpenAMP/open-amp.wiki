@@ -27,3 +27,4 @@ This list (needs update) covers topics for the "OpenAMP remoteproc" sub-group to
 == Lifecycle management with Linux remote – Etsam ==
 == Rpmsg protocol documentation for remote – Etsam ==
 == MCU – MCU issues, rpsmg only - Mark ==
+== 64 bits support – 64 bits for elf, addresses and features - Clément ==
