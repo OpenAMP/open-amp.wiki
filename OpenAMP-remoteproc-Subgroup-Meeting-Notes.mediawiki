@@ -16,7 +16,15 @@ Bill (TI), Loic (ST), Mathieu (L), Tomas (X), Arnaud (ST), Clement (K), Dan M., 
 * Review the topics in the wiki list for OpenAMP classic and that were discussed at Connect SAN19 meeting.  Rank the different topics and identify those that are applicable to Linux and/or OpenAMP.
 ** [https://github.com/OpenAMP/open-amp/wiki/TSC-Meeting-Notes-2019#20190926 Notes from meeting at Connect SAN19]
 ** [https://github.com/OpenAMP/open-amp/wiki/Future-Topics-for-OpenAMP-remoteproc-sub-group Old "future topics" list from before]
-
+== Action items ==
+* Topic owners to fill in their topics on the future topics page
+** Bill: Big data, Resiliency, Late attach
+** Loic: system resource mgmt 
+** Xilinx: Hardware description
+** Etsam: Lifecycle mgmt, Protocol documentation
+** Mark: Discuss with Kumar & post for RTOS side
+* Maarten & Stefano: Let Nathalie know which sub-group is going next Thur at 15:00 UTC
+* Nathalie to post this week's notes & Bill to fill in on wiki
 == Notes ==
 * Sub-group name: OpenAMP remoteproc
 * Bill will chair the meeting. Needs a co-chair b/c out sometimes.  
