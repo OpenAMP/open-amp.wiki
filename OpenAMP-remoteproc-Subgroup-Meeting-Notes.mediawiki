@@ -1,0 +1,91 @@
+= Introduction =
+This sub-group covers areas such as remoteproc, rpmessage, virtio, big buffers, etc.
+The proposed meeting cadence is every 2 weeks.
+
+= 2019-11-07 =
+Placeholder for reverse chrono ordering of notes for easier reading :)
+
+= 2019-10-24 First sub-group call =
+== Attended ==
+Bill (TI), Loic (ST), Mathieu (L), Tomas (X), Arnaud (ST), Clement (K), Dan M., Ed M.(X), Maarten K.(WR), Mark G. (TI), Poonam (NXP), Wes S. (X), Stefano S. (X), Bruce A. (X), Manju (X), Nathalie (X)
+== Proposed agenda ==
+* Housekeeping details
+** Decide what the group should be called (helps with consistent naming going forward)
+** Get some volunteers for roles (e.g. note taker for future meetings of this work-group, champions/contributors/reviewers for specific topics)
+** Decide if every 4 weeks cadence in this time slot works, or if more calls are needed
+* Review the topics in the wiki list for OpenAMP classic and that were discussed at Connect SAN19 meeting.  Rank the different topics and identify those that are applicable to Linux and/or OpenAMP.
+** [https://github.com/OpenAMP/open-amp/wiki/TSC-Meeting-Notes-2019#20190926 Notes from meeting at Connect SAN19]
+** [https://github.com/OpenAMP/open-amp/wiki/Future-Topics-for-OpenAMP-remoteproc-sub-group Old "future topics" list from before]
+
+== Notes ==
+* Sub-group name: OpenAMP remoteproc
+* Bill will chair the meeting. Needs a co-chair b/c out sometimes.  
+* The "classic" temporary name is because this is where OpenAMP came from
+* Original pitch: 
+** Clean room implementation
+** Standardize protocol -> We documented it
+*** Want as much as possible to be plug & play and just have virtio as the channel
+** Standardize interface: Kernel, RTOS, baremetal
+** Long list of things that people are interested in. Depends on where ppl have interest & can put resources.
+*** How do we test?
+*** Code cleanup for ease of use
+*** System DT to make it easier to configure both parts
+*** Big buffers
+** Concerns kernel & microprocessor part & userspace
+*** User space: can do system calls or virtio user space implementation
+** It's supposed to be a wire protocol. Should not need to update both sides.  Should work regardless of if 1 side is newer or older.
+* Will Bjorn join call? (kernel maintainer for this area)
+** Tomas asked him at Connect SAN19 & Bjorn thinks he may have some time going forward
+** Loic: Even if Bjorn can't make the calls, if we have community behind idea, can justify on mailing list as having multiple vendors behind it
+** Tomas: Tricky part is here we have cross-functional: have kernel & other parts of project not all on same mailing list. Can discuss more details in call if Bjorn can join.
+* Meeting cadence
+** Bill would like OpenAMP remoteproc sub-group to meet once every 2 weeks. 
+** Maarten is ready for 1st higher level services sub-group call.  Also thinking every 2 weeks to keep momentum.
+** Stefano is ready for 1st hypervisor interface standardization call to define scope & introduce the effort, but maybe better to wait until have material to show. Not more than every other week. Once a month might be OK.
+** Tomas: TSC once a month. Initially, will be deciding things that board chooses to defer to TSC
+*** Loic: If TSC is smaller group, might be OK to do later time that will still accommodate for Europe
+** Decision:
+*** Weekly Thur 15:00 UTC is main slot for larger groups
+*** Thur 19:00 UTC (the old slot) can be used if smaller group needs to meet & 15:00 UTC is taken
+*** OpenAMP remoteproc to take every other 15:00 UTC
+* Bill: Getting all the code in 1 place to accelerate review & upstreaming
+** 1st step in cleaning up a bunch of forks is to put all the stuff in 1 bag to expose it to everyone. 
+** Would be good to collect everyone's kernel code into 1 repo, with branch for each vendor, so you can see everything in 1 place.
+** This repo is not to be a product, just to help accelerate upstreaming.
+** Mathieu: Next step, can consider merging some stuff to prep for upstreaming. OK with different branches in common repo. Don't have to merge if not needed. See value in 1 repo & see how things evolve.
+* Bill: Future topics
+** From Connect SAN19 meeting topics: CI is really important so ppl can reproduce
+** Wiki page of future topics is a good outline, but not a lot of detail here.
+** Action for the following owners to update future topics page - Link to presentations from the past, Update the text on what this topic is about & what you're hoping to get out of it (loosely, but not exactly, "requirements"). Objective:  someone coming in cold can understand what the topic means.
+*** Bill: Big data, Resiliency, Late attach
+*** Loic: system resource mgmt 
+*** Xilinx: Hardware description
+*** Etsam: Lifecycle mgmt, Protocol documentation
+*** Mark: Discuss with Kumar & post for RTOS side
+* Tomas: How do we get better documentation around how we use & set up OpenAMP and put it in the open?
+** Mathieu: For someone coming from the cold: Would be good to have a "How to" with a board that has the components open & hello world message passing example & capability to re-compile & re-install everything.
+** Tomas: Agree. Issue is that it's different across vendors. Trying to harmonize with System DT.
+** Arnaud: Saw PR on Zephyr a few months ago related to rpmessage. May be good starting point for co-processor.  In review by Kumar.  Could be a simple sample to help see how things work.
+*** [https://github.com/zephyrproject-rtos/zephyr/pull/16985 Pull request] sent to Zephyr that proposes an OpenAMP sample answering to the [https://elixir.bootlin.com/linux/latest/source/samples/rpmsg/rpmsg_client_sample.c Linux rpmsg sample client driver].
+** Bill: That's why was pushing for CI. If can do it in CI, can do it in lots of places & it works.
+** Ed: Targeting end of October: a basic Docker container w/ toolchain (Yocto flow) & Xilinx QEMU, incl. generation for R5. Incl. Xilinx github repo as example. Hello world between linux & R5 with baremetal
+** Manju: Will have to generalize further for other vendors on how to use meta-openamp & how to use Yocto to build the binary.
+** Bill: That's a major step forward to see it on 1 platform, then everyone can figure out how to generalize on their platforms
+* LITE sprint was in Mid/end June in Austin
+** Most ppl did MCU Zephyr topics. Ed & Bill used that time to make progress here.
+** If we want to do an OpenAMP remoteproc sprint, could do it independent of LITE. Would want ST to be able to join.
+** Loic: Think need to decouple OpenAMP remoteproc from LITE. It was there b/c Xilinx in LITE and wanted to have integration with Zephyr.  But related to co-processor mgmt, not linked to Zephyr, so good to decouple.
+* Manju: Know many different build systems. Will Yocto Project instructions work for everyone?
+** Loic: Yocto is 1 option. For development, bitbake is taking time to compile all the modules. 
+** Mathieu: Separate compilation mech from distribution makes it easier for ppl to integrate into their flow.
+** Bill: Most important is to publish 1 example that works in any platform in any distribution in any makefile. Then can simplify build flow in the generalization process.
+** Loic: Agree. Also OpenAMP userspace w/ application on top.
+** Bill: Don't worry about explaining how to build Xilinx QEMU if not using Open Embedded. Won't be changing that every developer compile.
+** Mathieu: Agree having 1 example is a huge step forward from nothing at all.  Point was for working towards what kind of environment we want.
+* Loic: How to progress on list of topics?  Fill in topic descriptions & draft list of tasks for each topic.  Will need to define priorities to figure out starting point. Think this list is 2-3 years of work.
+** Bill: That was my purpose for collecting owners for the topics. Prioritization will be harder & have to tackle that together when we meet.  Everyone should come up with their top 3 list.
+** Loic: Don't yet have common git. If anyone has internal solution existing, share
+*** Bill: First step would be to provide links to your repos
+* Role: Notes & organizing calls
+** Tomas: Nathalie can help the sub-groups get off the ground, then to scale, each sub-group should become self-sufficient
+** Nathalie to post this week's notes & Bill to fill in on wiki
