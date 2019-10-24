@@ -27,4 +27,7 @@ This list (needs update) covers topics for the "OpenAMP remoteproc" sub-group to
 == Lifecycle management with Linux remote – Etsam ==
 == Rpmsg protocol documentation for remote – Etsam ==
 == MCU – MCU issues, rpsmg only - Mark ==
-== 64 bits support – 64 bits for elf, addresses and features - Clément ==
+== 64 bits support - Clément ==
+* 64 bits support in elf file (https://patchwork.kernel.org/patch/11175161/)
+* 64 bits addresses in resources table
+* 64 bits features in vdev declaration
