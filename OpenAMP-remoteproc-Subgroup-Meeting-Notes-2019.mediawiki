@@ -24,8 +24,9 @@ Bill (TI), Loic (ST), Mathieu (L), Tomas (X), Arnaud (ST), Clement (K), Dan M., 
 ** Etsam: Lifecycle mgmt, Protocol documentation
 ** Mark: Discuss with Kumar & post for RTOS side
 * Maarten & Stefano: Let Nathalie know which sub-group is going next Thur at 15:00 UTC
-* Manju/Ed to send mail to list when the "CI in Docker" work is ready for first looks
-* Nathalie to post this week's notes & Bill to fill in on wiki
+* Manju/Ed to send mail to list when the "CI in Docker" work is ready for first looks (expected 11/1 ish)
+* Nathalie to post this week's notes & Bill to fill in on wiki (done)
+* Arnaud to publish example pull request to list (done, captured in notes below)
 == Notes ==
 * Sub-group name: OpenAMP remoteproc
 * Bill will chair the meeting. Needs a co-chair b/c out sometimes.  
