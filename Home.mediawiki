@@ -10,7 +10,7 @@
 [[Current-Work|Current Work]]
 
 ==  Future topics ==
-* [[Future-Topics-for-OpenAMP-classic-sub-group|Future Topics for OpenAMP "classic" sub-group (rpmessage, remoteproc, etc.)]]
+* [[Future-Topics-for-OpenAMP-remoteproc-sub-group|Future Topics for OpenAMP remoteproc sub-group]]
 * [[Future-Topics-for-Higher-Level-Services-sub-group|Future Topics for Higher Level Services sub-group (proxy, eRPC, etc.)]]
 * [[Future-Topics-for-System-Device-Tree-sub-group|Future Topics for System Device Tree sub-group]]
 * [[Future-Topics-for-Standardizing-Hypercalls-sub-group|Future Topics for Standardizing Hypercalls sub-group]]
