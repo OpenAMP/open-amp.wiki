@@ -1,11 +1,12 @@
 = Meeting Notes =
 
-== 2018 ==
-[[Meeting-Notes-2018|Meeting Notes from 2018]]
-
 == 2019 ==
 [[TSC-Meeting-Notes-2019|OpenAMP Technical Steering Committee Meeting Notes for 2019]]
 
 [[OpenAMP-remoteproc-Subgroup-Meeting-Notes-2019|OpenAMP remoteproc Sub-group Meeting notes for 2019]]
 
 [[System-DT-Meeting-Notes-2019|System Device Tree Meeting Notes for 2019]]
+
+== 2018 ==
+[[Meeting-Notes-2018|Meeting Notes from 2018]]
+
