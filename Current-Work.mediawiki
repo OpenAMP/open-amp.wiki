@@ -1,0 +1,14 @@
+= Current Work =
+
+== Formation of OpenAMP project ==
+* Launched as a [https://www.openampproject.org/news/openamp-project-joins-the-linaro-community-projects-division/ Linaro Community Project at Linaro Connect SAN19]
+
+== System Device Trees ==
+* [https://github.com/OpenAMP/open-amp/wiki/System-Device-Trees System DT landing page]
+
+== OpenAMP CI ==
+* CI regression for every push request from OpenAMP repo
+* Enabling OpenAMP tests for different users to run on different platforms
+
+== IPC ==
+* Shared memory support to use DMA buffer in Linux userspace
