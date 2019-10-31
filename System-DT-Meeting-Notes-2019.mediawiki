@@ -68,7 +68,7 @@ Grant L. (Arm), Tomas E. (X), Benjamin G. (ST), Dan M. (WR), Don H. (L), Etsam A
 ******* Rob: GPIO maps address this already.  Has pass through mask or property so you can pass through the GPIO flags. You could do that with interrupt # & flags.  That would greatly shorten the map.  It's generic now in DT spec: host 0.2 edition of spec.  There haven't been lots of changes, so should be easy to find.
 ******* Stefano: Take a look at DT spec for GPIO maps
 *** There will be more things that we'll need, but this is the minimal set to be able to describe interrupt & address map.  Now we have technique to do both.
-*** Loic: '''I missed this question''' ??
+*** Loic: How interrupts are defined in the different peripherals which could be accessed by both CPUs?
 **** Stefano: all the interrupt maps under imux 0x14 to A72 GIC & 0x14 to R5 GIC
 **** Grant: Not sure what will happen with current software when it finds same interrupt mapped to 2 different places.  Not clear spec-wise what should happen.
 **** Stefano: Read spec. Don't think this is covered.  This is reason to come up with different binding, so we can clarify what should happen. Don't have a strong opinion - happy to follow your advice.
@@ -80,7 +80,7 @@ Grant L. (Arm), Tomas E. (X), Benjamin G. (ST), Dan M. (WR), Don H. (L), Etsam A
 ***** Stefano: No, could have put 0x14 A72, 0x14 R5.  Not sure if could get rid of 1st & 2nd zero field.
 ***** Grant: You should be able to just have 1 cell & have it be a number…. Or, maybe need flags field if have mix & match of level & edge interrupts going through
 ***** Stefano: Would like to come up with best possible binding. We have option to carry flag field. No simple way to show interrupt being duplicated.  Still need the 3 cells on the right, which are duplicate of device side.  Let's take this offline.
-*** Loic: Can we say 1 map & don't have to parse for virtual interrupt for my controller? A bit like GPIO.  1st you have all A72 then R5. Can we have interrupt map 0 for A72 & map 1 for R5 and then say 1 will use according to parent.
+*** Loic: Current proposal lists all interrupts in one unique map (1st you have all A72 then R5) and so SW will have to parse all map to find configuration associated to physical interrupt controller. Would it be possible to have a map table per interrupt parent and to select the right table according to selected parent? A bit like GPIO for which we have several states possible? Can we have interrupt map 0 for A72 & map 1 for R5 and then say 1 will use according to parent.
 **** Rob: Then you could extend interrupt-parent to have more than 1 phandle.  We probably have to support both the case where the interrupt #s are all the same & case where different.
 **** Loic: Can consider virtual lines & physical lines and do the translations to simplify
 ***** Rob: What do you mean by virtual line? Make up some #s for DT?
