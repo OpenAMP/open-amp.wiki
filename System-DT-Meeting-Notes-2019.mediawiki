@@ -40,7 +40,7 @@ Grant L. (Arm), Tomas E. (X), Benjamin G. (ST), Dan M. (WR), Don H. (L), Etsam A
 *** Interrupt done with intermediary interrupt controller node. Still using the standard bindings, so don't need new bindings.
 *** New bus type (indirect bus - thanks, Grant!) so can put things that don't map into the root address space. If you have default CPU cluster that is Cortex A. Linux will boot & fall naturally into that address space.  System DT will describe things that might not be accessible/visible (e.g. interrupt controller of cortex-R5, which is not visible to Cortex-A) -> Indirect bus will hide it from the Cortex-A.  Wouldn't translate automatically in the parent address node, so Linux wouldn't try to access it.
 *** Thanks to Grant for example
-** Stefano showed example ('''point to the attachment in mailing list archive here''')
+** Stefano showed [http://lists.openampproject.org/pipermail/system-dt/attachments/20191031/6ac98fc8/attachment-0001.txt this example early draft system DTS file]
 *** This time started with full device tree as example.  Short example shown at Connect was artificial.
 *** A72s as default CPU node
 **** Has "cpus" name & doesn't have address map
