@@ -1,3 +1,102 @@
+= 2019-10-31 =
+== Attended ==
+Grant L. (Arm), Tomas E. (X), Benjamin G. (ST), Dan M. (WR), Don H. (L), Etsam A. (MGC), Loic P. (ST), Mark G. (TI), Mathieu P. (L), Rob H. (Arm), Steve McI. (L), Stefano S. (X), Poonam A. (NXP), Vincent G. (L), Joakim B. (L), Ed M. (X), Manju HM (X), Nathalie CKC (X)
+
+== Action items ==
+* Stefano: Remove ranges from amba_rpu
+* Stefano: In next couple weeks, look at GPIO controller extensions & write in detail & send to list so we can discuss.  
+* All: if you can think of simple solution to interrupt-map info duplication, let Stefano know & he will try to add to the example.  
+* Nathalie: Confirm with Kumar that Wed slot will work & send out meeting invitation for 4 weeks from now.
+* Nathalie: Add Connect meeting attendees & send out info on how to subscribe to OpenAMP system-dt mailing list.
+* Nathalie: At bottom of all system-dt-related emails, put how to join the list/get involved/learn more
+
+== Notes ==
+* Mailing list
+** Tomas: Use DT list? OpenAMP list? OpenAMP, then DT list?
+*** Grant: Since we're not quite sure what it's going to look like, until we have concrete proposal, then doing stuff on OpenAMP list is fine. Once have something concrete, then can move over.  This mitigates concern for too much noise.
+*** Steve: Agree. Let's thrash out prototype before letting ppl pick it apart.
+*** Rob: Think only crickets will respond. Suggested device tree spec list b/c not a lot of traffic there. Pretty much everyone cares b/c everyone has complex systems.  Any SoC has Trust Zone, system controller & those start to use DT.
+** Tomas: Let's start on OpenAMP list.  Want to include proprietary OS vendors in the discussion too.  Once we converge, then can move over to DT list.
+** Nathalie: Who should we have on the list?  OpenAMP TSC list, DTE meeting attendees so far.
+*** Tomas: Add anyone who joined the Connect call. Email out details for how to join the list.
+** Steve: Put bottom of any mail out to ppl info on how to join list & where to get info to get involved
+** Tomas: Also include pointers to the wiki landing page, where we have the video from the intro presentation.
+* What works for a regular meeting slot and cadence?  
+** Tomas: Proposing once a month for cadence
+*** Steve, Grant: Seems about right
+** Nathalie: What about the Wednesday slot in the weeks Steve isn't holding the DTE call, every 4 weeks?
+*** Tomas & Steve: OK
+*** No objections on the call
+*** Nathalie: Circle back with Kumar to confirm Wed slot works for the Zephyr folks
+*** Nathalie: Next call in 4 weeks on Wed, if Kumar/Zephyr don't have conflict
+* Stefano: Update on what happened since Connect
+** Stefano: Worked with Grant to get system DT to work in default case
+*** Grant: Regardless of the overall intent of system DT, want to see all the changes/bindings that go into making this work be fairly well defined for each individual component & they shouldn't be too interlinked. 
+**** E.g. Address mapping: DT has always had assumption that address map starts at root node & develops from there.  By using the address map, that changes the default & can fan out to different nodes in the tree.  It's well-described, well-contained & can be implemented independently from the other system DT stuff.
+**** Don't think it's required for you to build a DT that will work with an old kernel, but would like it to be possible
+**** Think Stefano & I were able to get to that point
+** Stefano: Based example on Xilinx Versal device tree. Changes minimal.  Rob has been asking for a full example. Have a full example now that can be shown.
+*** Address map & CPU cluster still there
+*** Interrupt done with intermediary interrupt controller node. Still using the standard bindings, so don't need new bindings.
+*** New bus type (indirect bus - thanks, Grant!) so can put things that don't map into the root address space. If you have default CPU cluster that is Cortex A. Linux will boot & fall naturally into that address space.  System DT will describe things that might not be accessible/visible (e.g. interrupt controller of cortex-R5, which is not visible to Cortex-A) -> Indirect bus will hide it from the Cortex-A.  Wouldn't translate automatically in the parent address node, so Linux wouldn't try to access it.
+*** Thanks to Grant for example
+** Stefano showed example ('''point to the attachment in mailing list archive here''')
+*** This time started with full device tree as example.  Short example shown at Connect was artificial.
+*** A72s as default CPU node
+**** Has "cpus" name & doesn't have address map
+*** cpus_r5
+**** Has address map & compatible CPU cluster
+*** How do we build with R5 GIC?  A72 GIC should be only visible & accessible from A72.
+**** Amba_rpu with indirect bus
+***** Grant: This node has a ranges property, which says that it maps to root node. Is that what you intended?  
+***** Stefano: Wasn't sure - question mark.
+***** Grant: It should not have.  Ranges should be removed.
+*** Address ranges: Only update is this indrect bus
+*** Next, interrupts
+**** Refer to "interrupt-multiplex" in the example
+***** Will be parent of all devices, going to both gic
+***** "interrupt-map" property
+****** First three numbers on left match the device interrupt. The zeros -> ignoring those fields.
+****** e.g. 0x14 going to gic_a72
+****** Then numbers on right indicate where going to instance on A72 & could be different
+***** Down side is this is cumbersome & repeat every interrupt 3 times (at the device, second time for the A72, third time to say it's going to the R5)
+****** Grant: This could be somewhere that needs new binding.  Moving into a new node does make sense b/c the device still has only 1 output line.  Probably only need 1 cell to describe the input to the distributor node b/c there is no state associated (don't care if level or edge).  Think only need the fields if it's a real interrupt controller - what you have here is probably just wire going to multiple GICs.
+******* Stefano: Yes, think just wire.
+****** Grant: This works & would allow us to make progress, but think it's a strong candidate for a new binding.
+******* Stefano: The awkwardness is a good reason to simplify.  
+****** Grant: It's an enumeration.  You have a range of interrupts & you want to take the group & send them somewhere else.  
+******* Rob: GPIO maps address this already.  Has pass through mask or property so you can pass through the GPIO flags. You could do that with interrupt # & flags.  That would greatly shorten the map.  It's generic now in DT spec: host 0.2 edition of spec.  There haven't been lots of changes, so should be easy to find.
+******* Stefano: Take a look at DT spec for GPIO maps
+*** There will be more things that we'll need, but this is the minimal set to be able to describe interrupt & address map.  Now we have technique to do both.
+*** Loic: '''I missed this question''' ??
+**** Stefano: all the interrupt maps under imux 0x14 to A72 GIC & 0x14 to R5 GIC
+**** Grant: Not sure what will happen with current software when it finds same interrupt mapped to 2 different places.  Not clear spec-wise what should happen.
+**** Stefano: Read spec. Don't think this is covered.  This is reason to come up with different binding, so we can clarify what should happen. Don't have a strong opinion - happy to follow your advice.
+**** Under interrupt-multiplex have interrupt-parent: There are 2 (gic_a72 & gic_r5). Not sure if that's OK.
+***** Grant: Don't think it's required
+***** Rob: Interrupt controller should not be there either.  Looks for either interrupt controller or interrupt map.
+**** Stefano: Now only uncertainty remains: What if put 2 times under interrupt map
+***** Grant: Does spec require numerical order?
+***** Stefano: No, could have put 0x14 A72, 0x14 R5.  Not sure if could get rid of 1st & 2nd zero field.
+***** Grant: You should be able to just have 1 cell & have it be a number…. Or, maybe need flags field if have mix & match of level & edge interrupts going through
+***** Stefano: Would like to come up with best possible binding. We have option to carry flag field. No simple way to show interrupt being duplicated.  Still need the 3 cells on the right, which are duplicate of device side.  Let's take this offline.
+*** Loic: Can we say 1 map & don't have to parse for virtual interrupt for my controller? A bit like GPIO.  1st you have all A72 then R5. Can we have interrupt map 0 for A72 & map 1 for R5 and then say 1 will use according to parent.
+**** Rob: Then you could extend interrupt-parent to have more than 1 phandle.  We probably have to support both the case where the interrupt #s are all the same & case where different.
+**** Loic: Can consider virtual lines & physical lines and do the translations to simplify
+***** Rob: What do you mean by virtual line? Make up some #s for DT?
+***** Loic: Yes
+**** Stefano: Currently, the # on the left is a fake #.  That 0x14 on the left is matching the device. We care about what's going to the parent - the # on the right.  Not saying I like this, but describing how it works.  It's essentially a virtual interrupt b/c doesn't exist anywhere.
+**** Rob: OK, if there's 2 number spaces then need a 3rd to be common.
+**** Stefano: Will look at GPIO controller extensions & write in detail & send to list so we can discuss.  Meanwhile, if you can think of simple solution to this, let Stefano know & he will try to add to the example.  In next couple weeks.
+**** Stefano: There is duplication that's not ideal.  It gets us going, and might work, but there is room for improvement.
+*** Stefano: There is more in the example, but just covered the highlights relevant to System DT for discussion today
+*** Rob: What about memory nodes?  What is the R5 using for memory?
+**** Stefano: 
+***** Haven't ported all the OpenAMP domain things. In our system, the R5 sees all the RAM the same as the A72.  
+***** For the carve out, those are configurable & done w/ reserved memory & openAMP stuff.  
+***** The only interesting bit for memory is list of TCM regions, which showed as example in previous discussions.  It's only a few hundred KB & shows up at 2 addresses on Cortex-R & 1 on the Cortex-A.  Don't have it here b/c not in Versal DT yet.  Would be under amba & under address-map for cluster, or amba_rpu will make it appear in 2 locations for R5. See TCM comment in example under cpus_r5.  
+
+
 = 2019-09-26 System Device Tree F2F and call at Connect SAN19 =
 
 == Attended ==
