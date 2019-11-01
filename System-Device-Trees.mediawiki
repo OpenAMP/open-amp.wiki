@@ -4,7 +4,7 @@ Todays heterogeneous SoCs are very hard to configure. Issues like which cores, m
 = Communications =
 
 == Mailing list ==
-We have a Mailman list for system-dt discussions. You can find info about it and subscribe/unsubscribe [https://lists.openampproject.org/mailman/listinfo/system-dt here].
+We have a Mailman list for system-dt discussions. You can find info about it, reach the link to the archives, and subscribe/unsubscribe [https://lists.openampproject.org/mailman/listinfo/system-dt here].
 
 == Meetings ==
 Check out the meeting notes for the System Device Tree meetings on the [https://github.com/OpenAMP/open-amp/wiki/Meeting-Notes OpenAMP Meeting Notes page]
