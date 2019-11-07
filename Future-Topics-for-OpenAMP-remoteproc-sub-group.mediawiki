@@ -91,7 +91,7 @@ Late attach is different from rpmsg only mode in that once Linux comes up, it be
 * Linux could later stop or reload the coprocessor with different firmware
 * Linux may take ownership of crashdump and debug logs
 * Late attach could require that matching firmware file exists in the filesystem, this would make finding the resource table easier
-* Or late attach could require to know where firmware resource table has previously been loaded
+* Or late attach could require to know where firmware resource table has previously been loaded as would be required in RPMSG only mode
 
 Detach means that Linux stops becoming the life cycle owner.  This could happen while Linux is running or as part of Linux crash/shutdown.
 
