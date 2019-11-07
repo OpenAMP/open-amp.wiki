@@ -20,6 +20,11 @@ The sections below should include an short abstract and links to prior discussio
 ** remoteproc could be frontend or backend (ex:could be the block user or block device)
 ** Q: 2019/10/7, should this be its own topic and leave this one to be just virtio mechanics?
 
+== Remoteproc Virtio driver ==
+Remoteproc framework is covering coprocessor management (init, load, start, stop, crash, dump...), but also provides functions for vring support. That complicates the device management, mainly the parent/child relation and the memory region assignment.
+Idea is to create a virtrproc like virtmem or virtcon and rely on DT definition for driver probing.
+* ST has some patches to share
+
 == Big data – (Xilinx, TI, ST) ==
 * Rpmsg buffer management
 * Zero copy and big buffer
@@ -86,12 +91,16 @@ Late attach is different from rpmsg only mode in that once Linux comes up, it be
 * Linux could later stop or reload the coprocessor with different firmware
 * Linux may take ownership of crashdump and debug logs
 * Late attach could require that matching firmware file exists in the filesystem, this would make finding the resource table easier
+* Or late attach could require to know where firmware resource table has previously been loaded
 
 Detach means that Linux stops becoming the life cycle owner.  This could happen while Linux is running or as part of Linux crash/shutdown.
 
+Early booted processor patch sent on ML:
+https://lore.kernel.org/patchwork/patch/1147726/
+
 == Lifecycle management and Trusted & Embedded Base Boot Requirement (T/E-BBR) – Etsam ==
 == Lifecycle management with Linux remote – Etsam ==
-The life cycle management of Linux is required in scenarios where it provides the rich execution environment and certified software environment (e.g on low end CPUs such as cortex M or R) is the system master and responsible to start/stop/recover Linux. The intent here is to cover the driver architecture (e.g. remoteporc replacement ) and device tree bindings for remote Linux. No plan to cover the Linux bootstrapping and RPMSG remote mode operation. They can be treated as separate topics. Linux will still assumed to be the RPMsg master.
+The life cycle management of Linux is required in scenarios where it provides the rich execution environment and certified software environment (e.g on low end CPUs such as cortex M or R) is the system master and responsible to start/stop/recover Linux. The intent here is to cover the driver architecture (e.g. remoteproc replacement ) and device tree bindings for remote Linux. No plan to cover the Linux bootstrapping and RPMSG remote mode operation. They can be treated as separate topics. Linux will still assumed to be the RPMsg master.
 
 == Rpmsg protocol documentation for remote – Etsam ==
 The RPMSG framework master side protocol is well manifested in Linux upstream and new masters (e.g. OpenAMP) can be written using it as a reference. However, there is no standard Doc/Implementation for remote which often leads to problematic protocol scenarios. For instance, consider the two cases below:
@@ -115,6 +124,10 @@ It is required to document all such scenarios i.e. all master actions and expect
 * Are there MISRA issues with libopenamp?
 ** Is malloc required?  Can this be easily mapped to something more static
 * "Big" Data in context of MCU to MCU (same SOC)
+* OpenAMP improvement
+** Libmetal rework to be continued
+** Integrates last feedbacks coming from Nordic benchmark
+** Reduce memory footprint
 
 == 64 bits support - Clément ==
 * 64 bits support in elf file, see https://patchwork.kernel.org/patch/11175161/
@@ -130,8 +143,10 @@ It is required to document all such scenarios i.e. all master actions and expect
 ** example: MCU wants to send console messages to Linux for logging
 ** example: MCU owns a physical UART but wants Linux to use it.
 * Virtual I2C
+** ST has some patches
 ** exmaple: MCU owns phy I2C with multiple devices, presents virtual I2C for to Linux so it can use some but not all of the devices
 * Virtual SPI
+** ST has some patches
 * Virtual GPIO
 * Virtual register bank
 ** via: regmap
