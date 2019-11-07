@@ -28,7 +28,7 @@ The sections below should include an short abstract and links to prior discussio
 * sub topics include allocation, mapping, IOMMU, remoteproc MMU, cache maintenance, address translation
 * DMA-BUF seems to be the obvious choice for allocation API now
 
-== Kernel remoteproc patches - Loic ==
+== Kernel remoteproc CI & patches - Loic ==
 
 == OpenAMP kernel staging tree - Bill ==
 * Create an OpenAMP github repo for linux to collect all carried and WIP patches in one place
@@ -39,7 +39,15 @@ The sections below should include an short abstract and links to prior discussio
 * Alternative: just collect a list of links to the vendor trees
 ** This is definitely easier but it can be a lot of work to find the relevant patches
 
-== Remoteproc/rpmsg regression test – Loic ==
+== Remoteproc/rpmsg CI & regression test – (Xilinx, TI, ST) ==
+Create a CI environment that can build both RTOS and Linux side and test existing and new operations.
+* QEMU based AMP SOC highly desired as target
+* Should be usable in cloud CI (travis etc) and on individual developers desktop
+* V0.1: Start with QEMU fork and any publicly reproducible build
+* V1: Add build flow for easy developer mode
+* Expand to board farm as second phase
+* Nice to have: use upstream QEMU
+
 == Secure coprocessor support – Loic ==
 Add a generic rproc driver to support secure and isolated coprocessor thanks to some trusted services based on OPTEE or other Trusted OS.
 Standard flow will be to load coprocessor firmware and its associated signature somewhere in secure/non-secure shared memory and then to request secure world to load, authenticate coprocessor image and then start coprocessor
