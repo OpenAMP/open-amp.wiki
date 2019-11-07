@@ -121,13 +121,18 @@ It is required to document all such scenarios i.e. all master actions and expect
 ** Does it exist, are there any remaining issues?
 ** target for CI loop
 ** how big is it? Measure as regression test
+* MCU boot first - late-attach
+** Crash recovery
 * Are there MISRA issues with libopenamp?
 ** Is malloc required?  Can this be easily mapped to something more static
 * "Big" Data in context of MCU to MCU (same SOC)
+** zero-copy?
 * OpenAMP improvement
 ** Libmetal rework to be continued
 ** Integrates last feedbacks coming from Nordic benchmark
 ** Reduce memory footprint
+** Stack usage
+* rpmsg-lite: anything missing from libopenamp?
 
 == 64 bits support - Clément ==
 * 64 bits support in elf file, see https://patchwork.kernel.org/patch/11175161/
