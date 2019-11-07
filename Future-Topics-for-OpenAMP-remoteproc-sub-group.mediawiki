@@ -29,6 +29,16 @@ The sections below should include an short abstract and links to prior discussio
 * DMA-BUF seems to be the obvious choice for allocation API now
 
 == Kernel remoteproc patches - Loic ==
+
+== OpenAMP kernel staging tree - Bill ==
+* Create an OpenAMP github repo for linux to collect all carried and WIP patches in one place
+* This is not to create a product, it is to more easily see what problem everyone is working around
+* Suggestion is to have a branch per vendor where they collect all the remoteproc related patches as a rebase branch
+* Extra: Some have suggested trying to merge all the vendor work together ahead of getting to mainline
+** However this step seems controversial, lets not focus on that, at least for now
+* Alternative: just collect a list of links to the vendor trees
+** This is definitely easier but it can be a lot of work to find the relevant patches
+
 == Remoteproc/rpmsg regression test – Loic ==
 == Secure coprocessor support – Loic ==
 == Early coprocessor boot – late attach - Loic ==
