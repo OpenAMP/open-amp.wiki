@@ -63,7 +63,32 @@ Some tasks:
 * How to manage resource table in that case? Should we rely on some secure services or should we consider it as input for communication link (aka rpmsg) configuration between coprocessor and Linux kernel (and in that case could stay non-secure)
 * Q: Can we make this generic enough to be used when coproessor is to be owned/trusted by a hypervisor instead of the secure world
 
-== Early coprocessor boot – late attach - Loic ==
+== Linux RPMSG only mode - Bill (TI,) ==
+RPMSG should be usable in the Linux kernel when Linux will never be the life-cycle manager for that coprocessor.
+
+In many modern systems the Linux kernel is not the most trusted entity in the system.  Sometimes a given coprocessor is loaded and managed by another entity that is more secure (ex: secure world), more safe (ex: dual lock-set R5), or more trusted (hypervisor).  In these system Linux may never be the one that loads/starts/restarts/crash dumps the coprocessor but Linux still needs to use a rpmsg channel and perhaps other virtio based communication channels.
+
+* Need to tell remoteproc that it is not the controller
+* Need to find the resource table in use
+* remoteproc still needs to do: IOMMU mapping, PA to DA, etc
+* Q: Can we make a generic remoteproc that is usable for this case that can handle some (but not all) SOCs?
+* This model brings up many cases for robustness
+ 
+== RPMSG robustness - Bill (TI,ST) ==
+* If coprocessor goes down and comes backup, Linux needs to recognize that and re-establish rpmsg communication
+* If Linux goes down (crash/shutdown) and restarts while the coprocessor stays running, coprocessor needs to recognize that and re-establisg rpmsg communication
+* The restart should be advertised to the applications not hidden from them.  Applications should take recovery actions themselves.
+** On Linux this would probably mean an error code from the existing handle and a need to open a new one (or a issue a reset ioctl)
+
+== Early coprocessor boot – late attach, detach - Loic (ST,TI) ==
+Late attach is different from rpmsg only mode in that once Linux comes up, it becomes the life cycle controller for the coprocessor.
+* Linux should have the option to stay with the firmware already loaded on the coprocessor.
+* Linux could later stop or reload the coprocessor with different firmware
+* Linux may take ownership of crashdump and debug logs
+* Late attach could require that matching firmware file exists in the filesystem, this would make finding the resource table easier
+
+Detach means that Linux stops becoming the life cycle owner.  This could happen while Linux is running or as part of Linux crash/shutdown.
+
 == Lifecycle management and Trusted & Embedded Base Boot Requirement (T/E-BBR) – Etsam ==
 == Lifecycle management with Linux remote – Etsam ==
 The life cycle management of Linux is required in scenarios where it provides the rich execution environment and certified software environment (e.g on low end CPUs such as cortex M or R) is the system master and responsible to start/stop/recover Linux. The intent here is to cover the driver architecture (e.g. remoteporc replacement ) and device tree bindings for remote Linux. No plan to cover the Linux bootstrapping and RPMSG remote mode operation. They can be treated as separate topics. Linux will still assumed to be the RPMsg master.
