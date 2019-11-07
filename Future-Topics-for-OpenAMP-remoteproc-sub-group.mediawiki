@@ -25,6 +25,8 @@ This list (needs update) covers topics for the "OpenAMP remoteproc" sub-group to
 == Early coprocessor boot – late attach - Loic ==
 == Lifecycle management and Trusted & Embedded Base Boot Requirement (T/E-BBR) – Etsam ==
 == Lifecycle management with Linux remote – Etsam ==
+The life cycle management of Linux is required in scenarios where it provides the rich execution environment and certified software environment (e.g on low end CPUs such as cortex M or R) is the system master and responsible to start/stop/recover Linux. The intent here is to cover the driver architecture (e.g. remoteporc replacement ) and device tree bindings for remote Linux. No plan to cover the Linux bootstrapping and RPMSG remote mode operation. They can be treated as separate topics. Linux will still assumed to be the RPMsg master.
+
 == Rpmsg protocol documentation for remote – Etsam ==
 The RPMSG framework master side protocol is well manifested in Linux upstream and new masters (e.g. OpenAMP) can be written using it as a reference. However, there is no standard Doc/Implementation for remote which often leads to problematic protocol scenarios. For instance, consider the two cases below:
 
