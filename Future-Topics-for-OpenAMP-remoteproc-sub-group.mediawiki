@@ -26,7 +26,7 @@ The sections below should include an short abstract and links to prior discussio
 * Heterogeneous Memory Management. More info can be found [[hmm|here]]
 * libmetal shared memory allocation: https://github.com/OpenAMP/libmetal/issues/70
 * sub topics include allocation, mapping, IOMMU, remoteproc MMU, cache maintenance, address translation
-* DMA-BUF seems to be the obvious choice for allocation API now
+* DMA-BUF heaps seems to be the obvious choice for allocation API now
 
 == Kernel remoteproc CI patches - Loic ==
 The rate of remoteproc/rpmsg patch review/acceptance seems slow, what can we do to accelerate it?  This page has a lot of stuff (and there is a lot more waiting as 2nd tier of features).  (This is not about maintainer bashing; it is about working better together.)
@@ -73,7 +73,7 @@ In many modern systems the Linux kernel is not the most trusted entity in the sy
 * remoteproc still needs to do: IOMMU mapping, PA to DA, etc
 * Q: Can we make a generic remoteproc that is usable for this case that can handle some (but not all) SOCs?
 * This model brings up many cases for robustness
- 
+
 == RPMSG robustness - Bill (TI,ST) ==
 * If coprocessor goes down and comes backup, Linux needs to recognize that and re-establish rpmsg communication
 * If Linux goes down (crash/shutdown) and restarts while the coprocessor stays running, coprocessor needs to recognize that and re-establisg rpmsg communication
@@ -117,6 +117,6 @@ It is required to document all such scenarios i.e. all master actions and expect
 * "Big" Data in context of MCU to MCU (same SOC)
 
 == 64 bits support - Clément ==
-* 64 bits support in elf file (https://patchwork.kernel.org/patch/11175161/)
+* 64 bits support in elf file, see https://patchwork.kernel.org/patch/11175161/
 * 64 bits addresses in resources table
 * 64 bits features in vdev declaration
