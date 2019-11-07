@@ -121,7 +121,7 @@ It is required to document all such scenarios i.e. all master actions and expect
 * 64 bits addresses in resources table
 * 64 bits features in vdev declaration
 
-== Misc I/O over VirtIO/RPMSG ==
+== Misc I/O over VirtIO/RPMSG - Loic, Bill ==
 * Put the "IO" in VirtIO
 * Virtual UART
 ** ST has patches
@@ -137,3 +137,13 @@ It is required to document all such scenarios i.e. all master actions and expect
 ** via: regmap
 ** Can be used on its own or as the base level of some of the above (GPIO seems obvious)
 * Should these be over RPMSG, direct over virtio, or both?
+
+== Improve Coprocessor debug capabilities - Loic ==
+Today rproc framework offers access to a virtual trace file (circular buffer filed by coprocessor) which limit coprocessor debug capabilities.
+Tracks to explore:
+* How to store coprocessor traces in a log file (syslog like) to improve  trace depth?
+* How to get same timestamp between Linux and coprocessors to correlate trace
+* How to control coprocessor debug infrastructure (coresight?)
+* Is it possible to debug coprocessor firmware thanks to GDB/GDB server over rpmsg or mailbox?
+* How to avoid clashing with external JTAG debugger (RPMSG only mode may help here)
+
