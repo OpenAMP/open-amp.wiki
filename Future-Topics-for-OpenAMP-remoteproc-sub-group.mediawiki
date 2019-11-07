@@ -26,7 +26,7 @@ This list (needs update) covers topics for the "OpenAMP remoteproc" sub-group to
 == Lifecycle management and Trusted & Embedded Base Boot Requirement (T/E-BBR) – Etsam ==
 == Lifecycle management with Linux remote – Etsam ==
 == Rpmsg protocol documentation for remote – Etsam ==
-The RPMSG master side protocol sequence is well manifested in Linux upstream and new masters (e.g. OpenAMP) can be written using it as a reference. However, there is no standard Doc/Implementation for remote which often leads to problematic protocol scenarios. For instance, consider the two cases below:
+The RPMSG framework master side protocol is well manifested in Linux upstream and new masters (e.g. OpenAMP) can be written using it as a reference. However, there is no standard Doc/Implementation for remote which often leads to problematic protocol scenarios. For instance, consider the two cases below:
 
 
 * At what point VDEV Resource is initialized by the Master, specially when the vrings are dynamically allocated?
