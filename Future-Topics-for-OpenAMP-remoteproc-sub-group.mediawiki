@@ -136,8 +136,12 @@ It is required to document all such scenarios i.e. all master actions and expect
 
 == 64 bits support - Clément ==
 * 64 bits support in elf file, see https://patchwork.kernel.org/patch/11175161/
+** Elf 64 files are needed for 64 bits processors
 * 64 bits addresses in resources table
+** Currently, addresses are only on 32bits, this is really limitating for 64bits 
 * 64 bits features in vdev declaration
+** Virtio Features are now using 64 bits. Without this support, we are tied to legacy 32bits features.
+** Need to switch to at least 64 bits and provisioned more bits for future evolution
 
 == Misc I/O over VirtIO/RPMSG - Loic, Bill ==
 * Put the "IO" in VirtIO
