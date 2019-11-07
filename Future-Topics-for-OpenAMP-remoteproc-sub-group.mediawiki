@@ -120,3 +120,20 @@ It is required to document all such scenarios i.e. all master actions and expect
 * 64 bits support in elf file, see https://patchwork.kernel.org/patch/11175161/
 * 64 bits addresses in resources table
 * 64 bits features in vdev declaration
+
+== Misc I/O over VirtIO/RPMSG ==
+* Put the "IO" in VirtIO
+* Virtual UART
+** ST has patches
+** should this be full UART control (baud rate, HW flow control, RI/DCE/DTE/CTS/RTS) or just a communication channel
+** Is Linux the device or the user?
+** example: MCU wants to send console messages to Linux for logging
+** example: MCU owns a physical UART but wants Linux to use it.
+* Virtual I2C
+** exmaple: MCU owns phy I2C with multiple devices, presents virtual I2C for to Linux so it can use some but not all of the devices
+* Virtual SPI
+* Virtual GPIO
+* Virtual register bank
+** via: regmap
+** Can be used on its own or as the base level of some of the above (GPIO seems obvious)
+* Should these be over RPMSG, direct over virtio, or both?
