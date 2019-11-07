@@ -41,6 +41,14 @@ The sections below should include an short abstract and links to prior discussio
 
 == Remoteproc/rpmsg regression test – Loic ==
 == Secure coprocessor support – Loic ==
+Add a generic rproc driver to support secure and isolated coprocessor thanks to some trusted services based on OPTEE or other Trusted OS.
+Standard flow will be to load coprocessor firmware and its associated signature somewhere in secure/non-secure shared memory and then to request secure world to load, authenticate coprocessor image and then start coprocessor
+Some tasks:
+* Define a standard file format for firmware to authenticate (is ELF still relevant or should we rely on PKCS11 header like to integrate signature ?)
+* Define TA API to control secure coprocessor (load, start, stop...)
+* How to manage resource table in that case? Should we rely on some secure services or should we consider it as input for communication link (aka rpmsg) configuration between coprocessor and Linux kernel (and in that case could stay non-secure)
+* Q: Can we make this generic enough to be used when coproessor is to be owned/trusted by a hypervisor instead of the secure world
+
 == Early coprocessor boot – late attach - Loic ==
 == Lifecycle management and Trusted & Embedded Base Boot Requirement (T/E-BBR) – Etsam ==
 == Lifecycle management with Linux remote – Etsam ==
