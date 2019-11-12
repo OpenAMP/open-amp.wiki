@@ -173,8 +173,13 @@ Tracks to explore:
 * How to avoid clashing with external JTAG debugger (RPMSG only mode may help here)
 
 = Past presentations and TODO lists =
-* TI presentation on TODO list from 2017: https://github.com/OpenAMP/openamp.github.io/blob/master/docs/linaro-2017/OpenAMP-TI-Roadmap.pdf
-* ST presentation from 2018 on short term TODO list: https://github.com/OpenAMP/openamp.github.io/blob/master/docs/linaro-2018hkg/OpenAMP-short-term-topcis-st.pdf
-* Xilinx presentation from 2017 on Intro: https://github.com/OpenAMP/openamp.github.io/blob/master/docs/linaro-2017/OpenAMP-Intro-Feb-2017.pdf
-* TI presentation from 2018 on Big Data and robustness, IPC only and life cycle: https://github.com/OpenAMP/openamp.github.io/blob/master/docs/linaro-2018hkg/OpenAMP-Buffer-Exchange.pdf
-* TI presentation from 2017 on coprocessor memory types and howto handle: https://github.com/OpenAMP/openamp.github.io/blob/master/docs/linaro-2017/OpenAMP-memory-types.pdf
+* TI presentation on TODO list from 2017
+** https://github.com/OpenAMP/openamp.github.io/blob/master/docs/linaro-2017/OpenAMP-TI-Roadmap.pdf
+* ST presentation from 2018 on short term TODO list
+** https://github.com/OpenAMP/openamp.github.io/blob/master/docs/linaro-2018hkg/OpenAMP-short-term-topcis-st.pdf
+* Xilinx presentation from 2017 on Intro
+** https://github.com/OpenAMP/openamp.github.io/blob/master/docs/linaro-2017/OpenAMP-Intro-Feb-2017.pdf
+* TI presentation from 2018 on Big Data and robustness, IPC only and life cycle 
+** https://github.com/OpenAMP/openamp.github.io/blob/master/docs/linaro-2018hkg/OpenAMP-Buffer-Exchange.pdf
+* TI presentation from 2017 on coprocessor memory types and howto handle
+** https://github.com/OpenAMP/openamp.github.io/blob/master/docs/linaro-2017/OpenAMP-memory-types.pdf
