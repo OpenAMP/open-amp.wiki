@@ -161,6 +161,7 @@ It is required to document all such scenarios i.e. all master actions and expect
 ** via: regmap
 ** Can be used on its own or as the base level of some of the above (GPIO seems obvious)
 * Should these be over RPMSG, direct over virtio, or both?
+Reference: [[https://elinux.org/images/6/63/ELC_EU19_rpmsg.pdf|ST Presentation at ELC-E 2019]]
 
 == Improve Coprocessor debug capabilities - Loic ==
 Today rproc framework offers access to a virtual trace file (circular buffer filed by coprocessor) which limit coprocessor debug capabilities.
