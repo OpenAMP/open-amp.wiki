@@ -90,13 +90,16 @@ Bill Mills (TI), Arnaud Pouliquen(ST), Ed Mooring(Xilinx), Loic Pallardy(ST), Ma
 *	Etsam:
 **	P1: Protocol documentation for rpmsg
 **	P2: rpmsg only on Linux side 
-**	p3: Big Data: zero-copy
+**	P3: Big Data: zero-copy
 **	P4: Late-attach & resiliency
 
 == Summary / Wrap-up ==
-Bill: Looking at P's, lots of core code cleanup.  Makes sense to do together w/ regression testing.  Lots of interest in Big Data. Mathieu will help on the reviews, but team needs to be proactive as well in patch review.  CI loop will help in this, but still need participation
+Bill: Looking at P's, lots of core code cleanup.  Makes sense to do together w/ regression testing.  Lots of interest in Big Data. 
+Loic: Need active review on mailing list or nothing will happen.
+Bill: Yes, Mathieu will help on the reviews, but team needs to be proactive as well in patch review.  CI loop will help in this, but still need participation
+Ed: (Gave update to CI loop edit in above)
 
-Mathieu:  Introduction and role overview provided.  Ramping up different implementations.
+Mathieu:  Introduction and role overview provided.  Ramping up on different implementations.
 
 Bill encouraged team to test out Ed's docker work when he posts it.  Also start collecting carried patch info so we can start sharing.
 
