@@ -58,6 +58,7 @@ Create a CI environment that can build both RTOS and Linux side and test existin
 * V1: Add build flow for easy developer mode
 * Expand to board farm as second phase
 * Nice to have: use upstream QEMU
+There is a Docker container (work in process), that runs an instance of Xilinx QEMU that supports up to 4 A-53 cores and 2 R5 cores. This boots Linux, loads the firmware into the R5 via remoteproc, and can run the OpenAMP rpmsg echo test. https://hub.docker.com/repository/docker/edmooring/qemu
 
 == Secure coprocessor support – Loic ==
 Add a generic rproc driver to support secure and isolated coprocessor thanks to some trusted services based on OPTEE or other Trusted OS.
