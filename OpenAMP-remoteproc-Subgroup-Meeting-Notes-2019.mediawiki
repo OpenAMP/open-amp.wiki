@@ -8,75 +8,99 @@ Bill Mills (TI), Arnaud Pouliquen(ST), Ed Mooring(Xilinx), Loic Pallardy(ST), Ma
 
 
 == Review Action Items /  highlights ==
-**	https://github.com/OpenAMP/open-amp/wiki/Future-Topics-for-OpenAMP-remoteproc-sub-group
+* Topic list edits
+** https://github.com/OpenAMP/open-amp/wiki/Future-Topics-for-OpenAMP-remoteproc-sub-group
+** Lots of good edits, Loic's e-mail, Mark checked over MCU area and added more
 *	Status of CI loop documentation published
 **	Ed: Hasn't gotten there yet. Still in progress. 
 **	Target date: two more weeks would be good.
-** [later] Ed: there is a docker image, I will update the topics page on the wiki with the link
+** (later in the call) Ed: Update on CI loop - a docker container that will fire up a linux and r5 remote proc instance w/ QEMU on dockerhub.  Need feedback on next steps.  Needs some configuration / scripting to wrap around it.  Will add link to wiki under CI loop
 
-== Review of Topics list to ask remianing questions ==
-*	Etsam: has two issues. all else was ok.
-*	Bill: Since whole system device tree subgroup, limited focus here? 
-**	Tomas: Yes, with move focus there, Work here can remain action related. 
-*	Loic: Remoteproc drivers contain h/w dedicated features. Some issues in this area. Need to decouple the drivers. Work in progress of patch cleanup. Just changes subnode support.  One co-processor w/ multiple virtio links is important use case. 
-*	Etsam: Lifecycle mgt.  
-**	Specific issues w/ two subsystems talking Linux?  
+== Review of Topics list to ask remaining questions ==
+* Clement: What is the meaning of the spec doc topic
+** Etsam: We had at least two issues while making an independent implementation. Right now somethings are just define via behavior of the current code.  Linux kernel behavior changed a while back and broke our system
+** Bill: Yes it would be good to document the protocol in pure form so we are not relying on the lore in the code
+* Bill: Since whole system device tree subgroup, limited focus here? 
+** Tomas: Yes, will move focus there
+** Ed: There will be interactions
+** Tomas: yes, some things to standardize on, will tackle here as they come up
+* Loic: Remoteproc drivers contain too many different functions. Some issues in this area. Need to decouple the drivers and handle the virtio part seperatly. Just changes subnode support.  One of the problems in 32/64 support. Goal would be to better match other virtio drivers. Work in progress of patch cleanup.  
+** Ed: Is this submitted or work in progress
+** Loic: yes, WIP but shown to Bjorn and he was happy.
+** Bill: This is just internal to the kernel right?
+** Loic: yes, that would be the case, you would be able to support multiple virtio links to one processor
+** Bill: One co-processor w/ multiple virtio links is an important use case. 
+** Loic: Example, I was challenged why we aren't using virtio console, this would enable that.
+* Etsam: Lifecycle mgt. 
 **	Etsam clarified this is the same use case as Bill's RPMsg only mode
+**	Bill: I thought your topic was about two Linux instances?
+**      Etsam, no R5 is the system master, Linux just has to work with RPMsg and we need to do something to replace the Remoteproc layer.
 **	Bill to merge sections based on this.
 *	Bill: In virtio spec, added virtnet, virtcon, virtblock, etc.  Should these be a separate topic(s)?
-**	Loic: Need to look at each, why are we doing these?
+**	Loic: Need to look at each, why are we doing these?  Why use virtblk instead of 9pfs. Why use virtnet just for socket communication?
+**      Clement: Yes we share an ethernet port with an MCU over virtio-net
 **	Bill: virtionet support would not be used just to get socket-based communication.  MCU owns or simulates a ethernet peripheral and we want the Linux network stack to use it as such.
 **	Loic: Makes sense.  Should be 3 topics.  
-**	Clement: Have some patches that could be merged.
-*	Clement: Currently, on 64bit only; support 32 bit so work to do on that.
+**	Clement: Have some patches that could be merged for libopenamp.
+*	Clement: Currently, we have a gap on 64bit; only support 32 bit so work to do on that.
 **	Loic: Do need to consider more than 64 bit topics.
-**	Loic: Turn 64 bit into two topics makes sense, resource table expansion w/ back compatability should be its own topic
-
-== Top 3 priorities from the team: ==
+**	Loic: Turn 64 bit into two topics makes sense, resource table expansion w/ back compatibility should be its own topic, Suman for example has added vendor specific resource entries
+** Clement: yes makes sense
 *	Loic: Can we share what's available from members so that don't overlap efforts?
 **	Bill: Staging tree is already a defined topic. Added this morning.  Agree this is important to avoid re-inventing things, but not a blocker (yet).  Hoping this comes up as we go thru the details on each topic
 **	Envisioned the staging tree populated through pull requests
+
+== Top 3 priorities from the team: ==
 * Loic:  ST
-**	Secure coprocessor
-**	Definition of virtio devices
-**	patch for early coprocessor boot. Then attach w/ rpcmsg
-***	Bill: Unclear how the variable gets loaded in the patch.  Loic: SM32 Coprocessor driver patches on uboot mail list.  
+**	P1: Secure coprocessor
+**	P2: Definition of virtio devices
+**	P3: patch for early coprocessor boot. Then attach w/ rpcmsg
+***	Bill: Unclear how the variable gets loaded in the patch.  
+***     Loic: STM32 Coprocessor driver patches on uboot mail list.  Using coprocesssor registers to point to resource table.
+***     Bill: late-attach means you can keep to firmware or replace it or stop it.  Is this what your doing?
+***     Loic: yes, plus crash dump yes/no and restart after crash yes/no
+***     Bill: the TI use case for preloaded would be Linux is forbiden to control the remoteproc.
+***     Loic: Suman has already sent patches for that,  These two things can be used together
+
 * Bill: TI
 **	TI Priority reduce patch count
 **	P1: Get CI Loop functional
 **	P2: Get big data worked out in several use cases. Not worried about cache maintenance yet.
-**      P3: IPC only mode - coupled w/ robustness for Linux to recover from coproc reboot and visa vers.
+**      P3: IPC only mode - coupled w/ robustness for Linux to recover from coproc reboot and vis-versa.
+
 * Tomas:
 **	P1: CI Loop
-**	P2: Ease of use.  Docs, porting, etc. Customers noting it's hard. (needs added)
+**	P2: Ease of use.  Docs, porting, etc. Customers noting it's hard.
+***     Need to add this as a topic
 **	P3: Big Data.  One solution is nice, but other use cases need added.
 ***	Determine if Big Data is a topic for this subgroup or another?
-***     Loic thought it should be in Higher Layer, Bill & Tomas that that pulumbing should be here are libraries and higer level use cases should be in the other group.
+***     Loic thought it should be in Higher Layer, Bill & Tomas that that plumbing should be here and libraries and higher level use cases should be in the other group.
 **	Tomas: Since ME's will work on their own stuff, how do we prioritize?  
 **      Bill: Yes, you are asking what is the point of this exercise.
 ***	Bill: Linaro resources are coming on board and we need to provide some guidance.  Also good to get an understanding from each member so we can better see group commonality etc.
+*** Bill: Yes, this is *not* a TODO list for Ed :)
+
 *	Clement:
-**	64bit support
-**	H/W description - removing from this subgroup(?). Yes
-**	Virtio spec
-***	Have use case of multiple channels. Need multiple devices between linux and ????.  
-**	Big Data
+**	P1: 64bit support
+**	(P2): H/W description - removing from this subgroup(?). Yes
+**	P2: Virtio spec
+***	Have use case of multiple channels. Need multiple communication paths to the same accelerator. (Multi-queue virtio net).  Maybe also interested in packed descriptors / vrings.  
+**	P3: Big Data
+
 *	Etsam:
 **	P1: Protocol documentation for rpmsg
-**	P2: rpmsg on remote side
-**	p3: Big Data
-**	P4: ???
+**	P2: rpmsg only on Linux side 
+**	p3: Big Data: zero-copy
+**	P4: Late-attach & resiliency
 
 == Summary / Wrap-up ==
 Bill: Looking at P's, lots of core code cleanup.  Makes sense to do together w/ regression testing.  Lots of interest in Big Data. Mathieu will help on the reviews, but team needs to be proactive as well in patch review.  CI loop will help in this, but still need participation
-
-Ed: Update on CI loop - a docker container that will fire up a linux and r5 remote proc instance w/ QEMU on dockerhub.  Need feedback on next steps.  Needs some configuration / scripting to wrap around it.  Will add link to wiki under CI loop
 
 Mathieu:  Introduction and role overview provided.  Ramping up different implementations.
 
 Bill encouraged team to test out Ed's docker work when he posts it.  Also start collecting carried patch info so we can start sharing.
 
-Next call should be 2019/11/21.  [Bill will be on the road but will join from the car while someone else drives.  Should have a backup plan in case there is a wireless deadzone etc]
+Next call should be 2019/11/21.  (Bill will be on the road but will join from the car while someone else drives.  Should have a backup plan in case there is a wireless deadzone etc)
 
 = 2019-10-24 First sub-group call =
 == Attended ==
