@@ -100,6 +100,8 @@ Bill: Yes, Mathieu will help on the reviews, but team needs to be proactive as w
 Ed: (Gave update to CI loop edit in above)
 
 Mathieu:  Introduction and role overview provided.  Ramping up on different implementations.
+* Will offload Bjorn as half of this work
+* Also want to implement some of things that multiple members want
 
 Bill encouraged team to test out Ed's docker work when he posts it.  Also start collecting carried patch info so we can start sharing.
 
