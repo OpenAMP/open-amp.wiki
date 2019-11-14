@@ -1,0 +1,51 @@
+= Using the OpenAMP CI =
+
+The OpenAMP CI solution is just in it's infancy at the moment and this doc is a work-in-progress.  Please keep it up to date and don't keep historical information (thats is what wiki history is for).
+
+= Running the Xilinx QEMU in Docker =
+
+== Get Docker on you machine ==
+You will need docker on your machine.  Google for howto setup on your machine.  
+
+Example for Ubuntu 18.04:
+
+$ sudo apt update; sudo apt install docker.io docker-doc
+
+Your life will be easier if you are not behind a corporate firewall.  If you are checkout:
+https://www.serverlab.ca/tutorials/containers/docker/how-to-set-the-proxy-for-docker-on-ubuntu/
+
+== run QEMU inside docker ==
+
+$ docker run -it --name oaci edmooring/qemu:xilinx-qemu
+
+This will:
+* pull the image from docker hub
+* start the container
+* attach your interactive terminal to the container
+* run a script that will launch the QEMU session
+* your terminal will become the simulated SOC's serial console
+* you will see the kernel boot messages
+* you will see the remoteproc driver for the zyncmp R5 core probe
+* you will get a login prompt
+* hit enter once to get a new login prompt (why?)
+* login with user of root and password also of root
+* you will have a minimal but pretty standard image based on PetaLinux 2019.02
+* you can install more software with:  (if not behind a firewall)
+** $ dnf install tar less mc
+
+== look around the container ==
+
+In another terminal do:
+
+$ docker ps
+$ docker exec -it oaci /bin/bash
+
+You will now be root in the container.  The container is a very minimal debian 9 system but it does have dpkg and apt.  If you are not behind a firewall you can:
+
+$ apt update; apt install less tar mc
+$ find /opt/arm
+$ find /usr/local
+$ cat /usr/local/bin/start-qemu
+$ find /var/lib/qemu
+
+
