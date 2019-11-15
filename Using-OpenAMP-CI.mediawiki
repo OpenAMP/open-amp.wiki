@@ -4,7 +4,7 @@ The OpenAMP CI solution is just in it's infancy at the moment and this doc is a 
 
 = Running the Xilinx QEMU in Docker =
 
-== Get Docker on you machine ==
+== Get Docker on your machine ==
 You will need docker on your machine.  Google for howto setup on your machine.  
 
 Example for Ubuntu 18.04:
