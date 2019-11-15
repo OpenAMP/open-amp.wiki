@@ -178,6 +178,7 @@ In order to reuse the same name, we need to stop the container and remove it. Yo
 ** Need test sequences in scripts to cause load / unload, ping via rpmsg_char etc
 ** Look for test scripts from host, use some defaults if not
 ** SOC rootfs should run test scripts at startup
+* Should publish the dockerfile that builds this docker image
 
 == Nice to have items ==
 * The SOC rootfs runs dropbox but use of user mode networking at QEMU level leaves it inaccessible
@@ -191,3 +192,7 @@ In order to reuse the same name, we need to stop the container and remove it. Yo
 ** could be an option if we don't want it by default
 * Can we run both R5s?
 ** would be good to run MCU to MCU use cases
+* Document how to rebuild other items
+** PMU firmware, AT-F bl1, linux-loader, sw dtbs
+** QEMU 
+*** install path should be /opt/xilinx right??
