@@ -147,3 +147,32 @@ In any case you can checkout the important parts of the container
  /var/lib/qemu/images/pmu_rom_qemu_sha3.elf
  /var/lib/qemu/images/pmufw.elf
 
+== kill and cleanup ==
+
+In order to reuse the same name, we need to stop the container and remove it.
+ $ docker kill oaci || true
+ $ docker rm oaci || true
+
+== Items for improvement ==
+* SOC rootfs is an initramfs built into the kernel image, this is not convenient
+** load initramfs.cpio.gz as a separate file if the qemu loader can handle it
+** Else, make a sdcard image or mtd image that qemu can handle
+* Need to be able to rebuild kernel image and inject it into docker
+** Should be pretty easy,  config and tag and gcc version are visible in running image
+** use -v option in docker command line to get files from host into container
+** in qemu start up, look for Image from host and use it if present
+* Need to be able to rebuild R5 images
+** need info on how to rebuild
+** inject & use via as with kernel image above
+* Need test scripts
+** Is R5 image really running? or is driver just probed?
+** Need test sequences in scripts to cause load / unload, ping via rpmsg_char etc
+** Look for test scripts from host, use some defaults if not
+** SOC rootfs should run test scripts are startup
+
+== Nice to have items ==
+* The SOC rootfs runs dropbox but use of user mode networking at QEMU level leaves it inaccessible
+** This makes it hard to get files into or out of the system
+** Use bridge networking in QEMU
+* A corporate firewall makes it harder to use
+** Can we push or inherit proxy info from host -> container and container -> SOC rootfs
