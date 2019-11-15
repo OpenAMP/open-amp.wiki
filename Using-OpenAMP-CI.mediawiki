@@ -153,7 +153,8 @@ In order to reuse the same name, we need to stop the container and remove it.
  $ docker kill oaci || true
  $ docker rm oaci || true
 
-== Items for improvement ==
+= Items for improvement =
+== Priority Items ==
 * SOC rootfs is an initramfs built into the kernel image, this is not convenient
 ** load initramfs.cpio.gz as a separate file if the qemu loader can handle it
 ** Else, make a sdcard image or mtd image that qemu can handle
