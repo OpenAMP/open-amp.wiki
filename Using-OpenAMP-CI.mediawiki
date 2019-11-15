@@ -1,6 +1,6 @@
 = Using the OpenAMP CI =
 
-The OpenAMP CI solution is just in it's infancy at the moment and this doc is a work-in-progress.  Please keep it up to date and don't keep historical information (thats is what wiki history is for).
+The OpenAMP CI solution is just in it's infancy at the moment and this doc is a work-in-progress.  Please keep it up to date and don't keep historical information (that is what wiki history is for).
 
 = Running the Xilinx QEMU in Docker =
 
@@ -35,8 +35,9 @@ This will:
 * login with user of root and password also of root
 * you will have a minimal but pretty standard image based on PetaLinux 2019.02
 * you can install more software with:  (if not behind a firewall)
-** <code># dnf install tar less mc</code>
+ # dnf install tar less mc
 
+Explore the system
  $ uname -a
  $ zcat /proc/config.gz
 
@@ -155,25 +156,33 @@ In order to reuse the same name, we need to stop the container and remove it.
 
 = Items for improvement =
 == Priority Items ==
-* SOC rootfs is an initramfs built into the kernel image, this is not convenient
+* The SOC rootfs is an initramfs built into the kernel image, this is not convenient
 ** load initramfs.cpio.gz as a separate file if the qemu loader can handle it
-** Else, make a sdcard image or mtd image that qemu can handle
+** Else, make an sdcard image or an mtd image that qemu can handle
 * Need to be able to rebuild kernel image and inject it into docker
 ** Should be pretty easy,  config and tag and gcc version are visible in running image
 ** use -v option in docker command line to get files from host into container
 ** in qemu start up, look for Image from host and use it if present
 * Need to be able to rebuild R5 images
 ** need info on how to rebuild
-** inject & use via as with kernel image above
+** inject & use as with kernel image above
 * Need test scripts
 ** Is R5 image really running? or is driver just probed?
 ** Need test sequences in scripts to cause load / unload, ping via rpmsg_char etc
 ** Look for test scripts from host, use some defaults if not
-** SOC rootfs should run test scripts are startup
+** SOC rootfs should run test scripts at startup
 
 == Nice to have items ==
 * The SOC rootfs runs dropbox but use of user mode networking at QEMU level leaves it inaccessible
 ** This makes it hard to get files into or out of the system
 ** Use bridge networking in QEMU
+** Inside Docker, forward SOC port 22 to host port 2222 and expose
 * A corporate firewall makes it harder to use
 ** Can we push or inherit proxy info from host -> container and container -> SOC rootfs
+* run qemu in screen or tmux?
+** if you detach from the console after create it is hard to get access to the SOC serial console again
+** could be an option if we don't want it by default
+* Can we use 2nd serial port direct from R5?
+** screen or tmux could show both serial ports at the same time
+* Can we run both R5s?
+** would be good to run MCU to MCU use cases
