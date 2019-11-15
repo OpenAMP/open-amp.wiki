@@ -150,6 +150,9 @@ In any case you can checkout the important parts of the container
 
 == reattach to qemu serial console ==
 
+ # echo I am still root in the container
+ # exit
+ $ echo I am now back to the host
  $ docker attach oaci
  # echo now I am in QEMU system
  ^P ^Q
