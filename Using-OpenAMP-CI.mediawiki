@@ -41,16 +41,16 @@ Explore the system
  $ uname -a
  $ zcat /proc/config.gz
 
-== look around the container ==
+Detach from the container with the key sequence ^P ^Q
 
-In another terminal do:
+== look around the container ==
 
  $ docker ps
  $ docker exec -it oaci /bin/bash
 
 You will now be root in the container.  The container is a very minimal Debian 9 system but it does have dpkg and apt.  If you are not behind a firewall you can:
 
- # apt update; apt install less tar mc
+ # apt update; apt install less tar procps mc
 
 In any case you can checkout the important parts of the container
  # find /opt/arm
@@ -148,9 +148,16 @@ In any case you can checkout the important parts of the container
  /var/lib/qemu/images/pmu_rom_qemu_sha3.elf
  /var/lib/qemu/images/pmufw.elf
 
+== reattach to qemu serial console ==
+
+ $ docker attach oaci
+ # echo now I am in QEMU system
+ ^P ^Q
+ $ echo back at host prompt
+
 == kill and cleanup ==
 
-In order to reuse the same name, we need to stop the container and remove it.
+In order to reuse the same name, we need to stop the container and remove it. You can use 'stop' instead of 'kill' for a graceful stop
  $ docker kill oaci || true
  $ docker rm oaci || true
 
@@ -179,10 +186,8 @@ In order to reuse the same name, we need to stop the container and remove it.
 ** Inside Docker, forward SOC port 22 to host port 2222 and expose
 * A corporate firewall makes it harder to use
 ** Can we push or inherit proxy info from host -> container and container -> SOC rootfs
-* run qemu in screen or tmux?
-** if you detach from the console after create it is hard to get access to the SOC serial console again
-** could be an option if we don't want it by default
 * Can we use 2nd serial port direct from R5?
 ** screen or tmux could show both serial ports at the same time
+** could be an option if we don't want it by default
 * Can we run both R5s?
 ** would be good to run MCU to MCU use cases
