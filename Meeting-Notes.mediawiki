@@ -7,6 +7,8 @@
 
 [[System-DT-Meeting-Notes-2019|System Device Tree Meeting Notes for 2019]]
 
+[[OpenAMP-Application-Services-Subgroup-Meeting-Notes-2019 | OpenAMP Application Services Sub-group Meeting Notes 2019]]
+
 == 2018 ==
 [[Meeting-Notes-2018|Meeting Notes from 2018]]
 
