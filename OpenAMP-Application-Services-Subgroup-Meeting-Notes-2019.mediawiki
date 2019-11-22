@@ -21,6 +21,7 @@ Brainstorm on potential topics and discuss value and priority.  To prime the pu
 
 == Action items ==
 * All interested: Subscribe yourself to the app-services mailing list if you're interested in this topic (https://lists.openampproject.org/mailman/listinfo/app-services)
+* Maarten: Send out the slides
 * Maarten: Schedule next call for 1 month later, same timeslot, if it looks like there's enough activity to warrant a call.
 * Loic: (give a little time for ppl to subscribe to the mailing list) Send pointer to example: small driver on top of rpmsg & very small piece of code.
 * Bill & Etsam:  (give a little time for ppl to subscribe to the mailing list) Continue discussion on list: virtio-net & socket layer
