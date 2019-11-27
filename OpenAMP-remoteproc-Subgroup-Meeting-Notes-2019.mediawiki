@@ -2,6 +2,19 @@
 This sub-group covers areas such as remoteproc, rpmessage, virtio, big buffers, etc.
 The proposed meeting cadence is every 2 weeks.
 
+= 2019-12-05 PLACEHOLDER = 
+Bill M. to post notes & action items
+
+= 2019-11-25 PLACEHOLDER =
+'''Bill M. to post notes & action items'''
+
+== Agenda ==
+* Brainstorm on carried patches and if we should create a collective staging tree
+* Discuss CI loop next steps & [https://github.com/OpenAMP/open-amp/wiki/Using-OpenAMP-CI Bill's feedback]
+
+== Attendees ==
+Suman (TI), Bill (TI), Mathieu (Linaro), Nathalie (Xilinx), Stefano (Xilinx), Ed (Xilinx), Tomas (Xilinx), Bruce (Xilinx), Arnaud (ST), Dan Milea, Don Harbin, Kumar (Linaro), Loic (ST), Grant (Arm), Etsam (MGC)
+
 = 2019-11-07 =
 == Attendees: ==
 Bill Mills (TI), Arnaud Pouliquen(ST), Ed Mooring(Xilinx), Loic Pallardy(ST), Mark Grosen(TI), Mathieu Poirer(Linaro), Don Harbin(Linaro), Tomas Evenson(Xilinx), Grant Likely(Arm), Etsam Anjum(MGC), Clement Leger(Kalray), Bruce Ashfield
