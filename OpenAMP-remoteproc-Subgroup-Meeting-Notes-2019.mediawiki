@@ -5,20 +5,135 @@ The proposed meeting cadence is every 2 weeks.
 = 2019-12-05 PLACEHOLDER = 
 Bill M. to post notes & action items
 
-= 2019-11-25 PLACEHOLDER =
-'''Bill M. to post notes & action items'''
+= 2019-11-25 =
 
 == Agenda ==
-* Brainstorm on carried patches and if we should create a collective staging tree
-* Discuss CI loop next steps & [https://github.com/OpenAMP/open-amp/wiki/Using-OpenAMP-CI Bill's feedback]
+* Brainstorm on carried patches and if we should create a collective staging tree ~ 30 min
+* Discuss CI loop next steps & [https://github.com/OpenAMP/open-amp/wiki/Using-OpenAMP-CI Bill's feedback] ~ 30 min
 
 == Attendees ==
 Suman (TI), Bill (TI), Mathieu (Linaro), Nathalie (Xilinx), Stefano (Xilinx), Ed (Xilinx), Tomas (Xilinx), Bruce (Xilinx), Arnaud (ST), Dan Milea, Don Harbin, Kumar (Linaro), Loic (ST), Grant (Arm), Etsam (MGC)
 
+== Notes on Carried patches ==
+* Want to talk about the patches that all the participants are carrying & making more visible to group
+* Idea of creating a staging tree to get it all in one place, don't have to merge together.  Unified repo with topic branches.
+* Collect via PR on Github
+* So everyone can see what everyone else has done
+** Tomas: Linux codebase, or other parts?
+** Bill: Is anyone carrying patches for libopenamp?
+** Arnaud: 
+*** Could create branch in the projects. More for services on top of OpenAMP libraries where we would have to have separate Github project.
+*** Rpmessage in kernel part & user.
+*** Which version of kernel should we fork from?  Latest, stable?
+* Bill: 
+**    If the goal is just to publish so we can all look, it doesn't really matter.  Certainly, you don't want a combined history branch w/ remoteproc changes all intermixed.  Hopefully a rebase type branch
+** You raise a good point on the user land apps
+** We could do some of this with wiki pages as well.  We do need a wiki page, putting things in context.  I can take the lead & create a landing page for this process & post the TI stuff as an example.
+** Should we punt the app stuff to application services group?
+* Mathieu: 
+** We should have a reference somewhere so we are not missing a piece of the puzzle
+** If it's too difficult to have branches in the same repo, an alternate would be to post reference most up-to-date
+* Arnaud: Could be nice to have everything in same Github
+* Mathieu: That would be solution #1 & ideal. But if not possible, could post reference in the wiki.
+* Bill: Does anyone have issue to publish content to Github?
+**  At TI, I will have to jump through hoops, but will do it
+**        Dan: Will have to go through legal, but that's the only
+**        Ed: No issue on Xilinx side
+* Suman: 
+** Are we talking rpmessage & remoteproc core?  I picked up couple of Loic's patches from earlier from upstream that are slightly different from what I might be using.
+** Are we talking all patches, including the drivers?  Or, start with rpmessage & remoteproc?
+* Bill: We're not trying to merge them all into a branch.  We're just trying to publish branches with our work.  Strategy could be different for different companies.
+**   I will work with Ed on creating repo & will just be upstream Linux for the moment & we'll work on creating branches.
+**   Does anyone else volunteer to stage patches?
+* Ed: There's a PR from Xilinx that's been sitting for about a year.  Xiaomi have patches that they have been carrying for a while.  Will reply to them on the OpenAMP mailing list & suggest they join this effort.
+* Manju: We eventually want to push to upstream Linux, right?
+** Bill: Right. This is not a product. This is why I’m avoiding merging this together.  This is to collect up what we're carrying in the vendor trees.  It doesn't change the submission process of sending patches to mailing list.  This just keeps things visible.
+* Manju: OK, I'm in sync w/ you there.  
+* Arnaud: There are also some patches that are sitting several months/year around zero copy & dynamic services.  Would be interesting to discuss here.
+* Ed: That's an area of interest for me too.
+* Arnaud: I can take the point to merge the Xiaomi patches to this new branch.
+* Bill: Let's circle back to libopenamp
+**    If you are carrying anything, send a PR, even if you think it's not ready to be merged yet.  Like RFC.
+* Mathieu: Would be interesting to create branch names same on lib as on kernel side, so we can correlate what goes with what.
+** Ed: Would be interesting, but being a manual process, a bit error prone
+** Kumar: Both repos would be in Github, so you could make references in the comments of the PR
+** Bill: Let's start each branch name with the vendor proposing it, to keep things simple.  Certainly for carried patches, that makes sense.  If they're proposals for upstream, you can debate that.
+** Mathieu: Vendor name in there is mandatory.  Vendor may have multiple branches & not map directly between library & kernel
+** Arnaud: If we have branch in Github origin w/ name correlating to your feature, so you have company & feature.  Both are OK for me.
+** Bill: We can connect dots on wiki if it's not obvious.  We'll start there & Mathieu, speak up when you start seeing a problem.  Then we can address it with an example in mind.
+** Mathieu: Certainly will.  Solution may become obvious when problems do arise.
+* Stefano: Do we want to align on baseline Linux version (e.g. 5.4), or is it free for all?
+** Bill: I think most will prefer 5.4 at this point. But if it takes you 6 months to make it work for 5.4. I'd rather see what you have now & have TO DO item to get it on 5.4
+** Stefano: Sounds good to me. We can make judgement call.
+** Bill: I'll put that on top-level wiki page.
+
+== Notes on CI Loop ==
+* Bill
+**   Ed & Manju published a docker file
+**   I played with it
+* Ed: I am working with ___ at Linaro to get it into their LAVA framework right now. There's going to be some evolution.  I'd appreciate your feedback.
+* Bill: see the write up I made and referenced in meetings notes and email list
+**   Manju: If you don't do LAVA, what approach should we be taking as a group?
+**   Bill shared desktop with his notes in OpenAMP wiki on CI.  Includes items he'd like to see improved.  
+* Bill: Want to look at loading initramfs image separately if QEMU loader supports, or have SD or SPI flash image and use that.  To be able to build a kernel & get it tested a lot easier.
+** Ed: About halfway done with SD card image support.  Need to figure out how to pass that in on command line.
+** Bill: -v and mount par tof the user's home dir into the container & then container looks for certainf iles when it starts up & uses those instead of the ones built into the container.
+** Ed: Also need to work around constraints in LAVA.  Will try to get it out soon, but not this week.
+** Manju: SD image for QEMU - traditionally, we had used wic.  Need to look into NFS.
+** Bill: I want to be able to put my kernel somewhere & pick up my kernel & we don't touch the userspace very much.  Certainly w/ CPIO images, most of userspace is baked in & have dir w/ extra things & CPIO that & tag it onto the other one.  Want to make it easy to inject into CI.
+** Manju: Good to know, will play important factor in how we evolve
+** Kumar: When we have something where we test Linux & library or userspace, are we going to have the test as kernel module, or how does that get built & packaged up?
+** Bill: Hadn't thought about kernel modules
+* Bill: My understanding of docker image is that it binds the driver, but doesn't start the R5
+** Ed: Correct, you start the R5 via remoteproc & that's just a matter of how the QEMU is configured b/c that was easiest way for me to test
+** Bill: I didn't see any kernel module to insert to start the test or userspace test application
+** Ed: There is a test application called echo_test. It's a matter of saying echo <name of image> to the right sysfs place. Hm, my README didn't get into the docker image…
+** Ed TODO: Add the README & publish it to the list
+* Bill: The next big hurdle is how to build the R5 firmware image
+** Ed: 
+*** I'm working on toolkit for that right now.  It's 90% there in implementation & need documentation.  Uses Xilinx toolchain to build it, but can download all the pieces from the Internet & don't need anything from inside Xilinx network.  Tested in a VM not connected to Xilinx network.  
+** You could add another dir & build firmware, or extend existing application
+** Targeting before end of year.  This week is shot.
+** Bill: I'm not available next week, but if there's anything I could do working with you, I'm happy to
+** Ed: Not until early December
+* Stefano: Should keep on roadmap to have a way to start R5 kernel at boot time with QEMU.  Sounds like would make it easier to test different R5 kernels while keeping fixed everything else.  Complementary testcase to what you were saying about Linux kernel.
+** Bill: My idea is to inject file for Docker to check what tester is providing & use those.  So, work for Linux or others.
+** Kumar: U-Boot?  There's presumption that remoteproc is functioning & working.  
+* Bill: That touches on another piece of my feedback - can we run 2 R5s in simulator with/without Linux
+** Ed: I believe this can be done, I just need to get the configuration right.  Iw as trying to get a QEMU config out there & figure out what peole need
+** Kumar: Can do 2 cortex M but no cortex A, so that would at least get us library to library case
+** Bill: Kumar, is there a wiki page?
+** Kumar: Not yet.  Need to finish some other work 1st & touch base w/ Bill to figure out where to put on OPenAMP wiki
+* Bill: We need another repo in openAMP for CI
+** Want to keep big binaries out of that
+** Maybe put prebuilds into a seperate repo (ex name OpenAMP-CI-prebuilt) using lfs git extension 
+* Kumar: In Docker image you'd have some OE layer & vendors would provide their BSPs & have that be buildable instead of rootfs images & Docker image could go grab those
+** Bill: There is already a meta-openamp & wonder if expand that
+** Kumar: Sounds like a good place to start
+
+== Notes other items ==
+* Bill: Suman published a write-up on the socket interface that we have for rpmessage.  Probably a little too hot off the press to talk about today. Suggest as background reading for next time
+** Suman: Would like to know what other vendors are using, since everyone has different fork of this. Want to know how many variants are out there.
+** Bill: Loic said ST has a version they are carrying.
+** Bill: This came up in app-services call: Interest in socket-based interface.  I'll put your write-up on the wiki & cross-post it to both lists.
+* Manju: Ed had posted some RFC about __ and zero copy to OpenAMP Google Groups mailing list.  There is architecture document & patch set.  Did anyone have feedback on how we should proceed?
+** Bill: Can you re-post to the openamp-rp list?
+** Ed: openamp-rp didn't exist when those patches were posted.
+** Ed TODO: Re-post to openamp-rp list.  Work with Ben.
+* Arnaud: Release of OpenAMP - do you have status, Ed?
+** Ed: It's been caught up in lots of things.  Little bit of controversy with the Xiaomi patches.  Not sure if will make it before end of year…
+** Arnaud: So you want to integrate Xiaomi patches?
+** Ed: There are patches I would really like to see in, but I don't know how to test.  They are C++ patches.  With all the movement & new mailing list & new structure, hard to keep moving forward.
+** Ed: Xiaomi wants to reinstate zero copy & have some reservations.  Not sure how to test C++ patches & haven't heard from anyone.
+** Arnaud: Send to both lists to see if anyone can test.
+* Bill: Think the google group should be dead b/c had issues with the google group list, so don't expect opposition
+**    Nathalie: Should send message out to TSC to discuss transition
+**   Arnaud: Should also inform the google group members to transition over to the other lists
+**   Bill: Will send a message today to TSC about this
+
 = 2019-11-07 =
 == Attendees: ==
 Bill Mills (TI), Arnaud Pouliquen(ST), Ed Mooring(Xilinx), Loic Pallardy(ST), Mark Grosen(TI), Mathieu Poirer(Linaro), Don Harbin(Linaro), Tomas Evenson(Xilinx), Grant Likely(Arm), Etsam Anjum(MGC), Clement Leger(Kalray), Bruce Ashfield
-
 
 == Review Action Items /  highlights ==
 * Topic list edits
