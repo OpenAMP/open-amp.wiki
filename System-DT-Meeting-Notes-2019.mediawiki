@@ -1,3 +1,218 @@
+= 2019-Dec-11 =
+
+== Agenda ==
+* Discuss Rob's feedback, including the naming scheme for cpus, cluster nodes, for indirect-bus nodes
+* How we can make address-map shorter and more convenient to write.
+* Feedback from others on the latest examples
+* Discuss next steps for the proposal.
+
+== Attended ==
+* Jeremy G (Qualcomm), 
+* Krzysztof Kepa (GE Research), 
+* Rob Herring (Arm), 
+* Stefano Stabellini (Xilinx), 
+* Benjamin Gaignard (ST), 
+* Dan Milea (Windriver), 
+* Mathieu Poirier(Linaro), 
+* Tomas Evensen (Xilinx), 
+* Tony McDowell (Xilinx), 
+* Dan Driscoll (Mentor), 
+* Steve McIntyre (Arm/Linaro), 
+* Etsam Anjum (MGC), 
+* Pierre Guironnet de Massas (Kalray), 
+* Bill Mills (TI),
+* Arvind (Mentor),
+* Bruce Ashfield (Xilinx), 
+* Ed Mooring (Xilinx), 
+* Nathalie Chan King Choy (Xilinx)
+
+== Action items ==
+* Rob: Reply to Stefano's latest response on list
+* All: Give a look at Stefano's example.  Reply on the list about what doesn't work for your use case
+* Stefano: Bring access field back into the proposal for discussion sooner than later
+* Stefano: Include chosen node proposal in example to list so we have whole view of what we are trying to achieve. Target early 2020.  Looking for intent & what it's doing. Can get into syntax later.
+* Stefano: Note open question: What about top level memory node & reserved memory b/c that's connected?
+* Stefano: Start a thread on CPUs, chosen, memory, reserved memory nodes on list & we can discuss each of them & cases we might have missed
+* Bruce: Send out info on how to prune System DT into DTs.  Target early 2020.
+* Nathalie: Confirm if Rob can make Jan 8th at 9am PST timeslot
+	
+	
+== Notes ==
+* Stefano: Recap of where we are
+** We are here to discuss set of changes to device tree spec to describe full heterogeneous platform. 2 subsets:
+***  Describe HW as is
+***  To configure what SW running on each CPU cluster (out of scope b/c haven't written clearly defined bindings yet
+** Describing HW as is
+***  Have sent out to list how want to describe
+***  Example with Cortex-A, Cortex-R, Cortex-M
+***  Differences in address mapping
+***  Visibility of interrupt controller to correct CPU cluster
+***  3 new bindings
+**** CPU cluster binding to advertise presence of another CPU cluster. Need b/c otherwise just default CPU node (1 cluster)
+**** address-map
+**** Indirect-bus: similar to simple-bus. Key difference is it doesn't automatically map into parent address space.  Need to explicitly map w/ address-map.
+* Discuss Rob's feedback:
+** Rob: 
+***  Keep details of specific binding on the list for discussion
+***  Rob owes Stefano a reply
+***  Think we should discuss high level issues in the call
+***  Previously we had said to solve things 1-by-1, but got burned on a lot of bindings in the past. Seemed complete & then had to add more soon after.
+** Stefano: Agree. All, please give it a look & give it a try.  Does it work for your use case?  Please reply on the list if you think it would work.
+** Rob: Want to get to point where we think this is how we should do bus for multiple clusters & then move on.  Need to give option to go back to revisit topic.  Because not yet ready to commit this to the spec.  Maybe could have separate branch.
+** Stefano: Agree
+** Tomas: Agree.
+***  Mentor has done something similar before. Dan, would be good to get your feedback
+** Benjamin: 
+***  We have not done like this for ST, more static bindings. 
+***  Noticed you have removed access field from your proposal. This is where I have concern on how to program the firmware. Think this needs to be covered.
+***  Or, do you just want to focus on bus mapping & memory mapping & leave rest for another mapping?
+** Stefano: Why I removed: 
+***  I still have intention to send them out.  I don't plan to drop from proposal.  Still important & want to do it.
+***  I didn't feel too comfortable about that part & very unstable
+***  This first initial set (not to program HW), should be able to stand on its own without the domain descriptions & access list.
+***  I still have a full detailed example internally w/ access list.  If you want, I can send & discuss it.
+** Benjamin:
+***  In ST, we have completely different proposal for access part
+** Stefano:
+***  We can start discussing those sooner than later & trying to make them work for both our use cases
+***  Think access part will change more than other bindings. Open to change.
+***  What should be done by the access list & what here?  Separation clear: This set of changes is to describe what HW is there & what they can see on bus.
+** Benjamin:
+***  Agree
+** Rob: 
+***  While you can solve each of these separately, they do have different views.  Think the CPU clusters need ID b/c could be useful in other places, whether access controls.  
+***  Interrupts has major open issue: How do decide which entry you're selecting? You need to associate each interrupt controller w/ CPU cluster. You can do mapping to map each device to multiple parents, but how do you select which parent you're using? Maybe can extend interrupt parent to indicate which CPU you're on…
+** Stefano:
+***  This problem didn't occur to me before.  
+***  Not to say this isn't a problem.  Had expected selection of interrupt would be once you configure "OpenAMP" domains. Domains decide what goes where. Once you decide device goes to cluster, then selection comes naturally from there
+** Rob:
+***  Are domains or CPU clusters 1 set of numbers or 2?
+***  We need to figure that out. Maybe it can be one
+** Stefano:
+***  OK
+** Benjamin:
+***  For me, 1
+** Tomas:
+***  Xilinx: Dual core R5 can be lockstep (1 domain) or they can be separate (each running a different OS) -> Don't want to change the HW description
+***  For Hypervisor virtual domain, seems like you can configure for each cluster if it's 1 or multiple domains on some HW
+** Stefano:
+***  I can't think of case where domain would span multiple clusters
+***  Can think of case where 1 cluster can have multiple domains.  R5 lockstep/non-lockstep is an example. Still part of same cluster in HW description, but treated as different SW domains from firewall view & more.
+**** Suppose we have chosen node w/ boot parameter. If there are multiple clusters and multiple domains, which domain is affected by the parameters? And how can others have their boot parameters too?
+**** VM is a second example. Need to handle both physical & virtual domains. 
+** Tomas:
+***  Also, TrustZone, OP-TEE -> Different operating environments on same CPU
+** Benjamin:
+***  Similar to what we have in the pin control
+***  Configuration pair context that you may want for each CPU
+** Tomas:
+***  It's hard to discuss without the chosen node proposals
+***  You define the domain & say you want to use this part of the CPU cluster. I want to run it in trusted or EL*.
+** Stefano:
+***  I took out this info from example to list b/c thought it was confusing
+***  Next time I will include it so we have whole view of what we are trying to achieve
+** Dan Driscoll
+***  Will system DT always be processed?
+***  Can it be used as-is without Lopper?  
+** Rob
+***  That is a goal
+***  I think we should consider what it would look like if it's not a goal, to see if it's worth it
+** Dan D
+***  Can see case where it is more complex
+***  Show HW description as is, but OS perspective could be much simpler
+** Tomas
+***  That's how we started, then worked on it with Grant
+***  Grant is big proponent of being able to use it without processing
+***  Changed so you have a default & backwards compatibility
+***  Nice to have default domain
+**** We have programmable HW & add-on boards
+**** If it's gong w/ big OS then don't have to do anything
+**** Could be solved other ways
+** Stefano:
+***  Don't have to think of it as just compatible & not compatible. Could have some state in between.
+***  Last example I sent, I think would be completely compatible for Linux. Coherent & OK.
+***  With Rob's last email suggestion: Would still be fully compatible w/ spec, but Linux not able to boot.  With some limited changes to Linux, could boot.
+** Rob:
+***  If minor changes to Linux could make defining System DT more uniform/cleaner, then perhaps we should consider doing those changes.
+** Stefano:
+***  Like the idea b/c pragmatic
+***  Give us clean spec + we are not really breaking compatibility.  These are very small details that can be easily retrofitted
+***  Initial proposal was not compatible but now the deviations are not as significant & pieces fit together better
+* Stefano: Questions about indirect bus for Rob.  Because it doesn't really map automatically into address map of parent, how would you do indirect bus #?
+** Rob: 
+***  Good Q. Don't have an answer yet.
+***  Think it would be good to go through all the common top level nodes & define how those are going to work with multiple domains.
+**** CPUs (discussing already)
+**** Chosen
+**** Memory nodes
+**** Reserved memory node
+***  We assume there's only 1 except memory node
+** Stefano: Memory node is a good topic.  If there is difference in mapping of memory, then we would need 2 memory nodes (not common but possible) and one of them would need to be under an indirect-bus.
+** Rob: It's possible to have 1 node per bank of memory. It's associated to the top level address space.
+***  Stefano: In that case indirect-bus wouldn't work unless you put 2nd memory node under an indirect bus
+***  Rob: Could have with multiple nodes in I it.  Is memory only used by the "default" processor. Is it divided up across domains? Across CPU clusters?  Lots of cases to work out there
+** Stefano: From CPU cluster perspective, there are interesting addressing problems.  TCM bus in example is a little memory region. Splitting up a single memory region is like firewall config we were discussing.  differences in addressing would only work at controller or whole memory level.  So maybe don't need to take care of at indirect bus address map.
+***  Rob: May depend on whether there's a different address for different views
+***  Stefano: Right. Let's say you have memory controller & memory range could show up at different address for different cluster.  e.g. carve out top GB from 1 bank, I don't expect it is possible to have different addressing of the carve-out at the different clusters.
+***  Rob: There's configuration of dividing it up vs. HW where view is different
+**** Or, maybe you don't use memory node at all, and you run from TCM or some other on-chip RAM
+***  Stefano: Need to figure out how to make memory node not accessible.  Putting it under indirect bus seems unsatisfactory, but it's only way we have today to do it.  This is an open question: What about top level memory node & reserved memory b/c that's connected?
+** Stefano: Chosen is interesting too
+***  e.g. bootargs on Linux command line or stdout argument (removed from example, Which is UART you should be using?)
+***  Probably need 1 domain rather than 1 global
+***  Or 1 global & each domain could override it with their copy of it
+** Stefano: Rob can you go over top level nodes we should think about?
+***  Rob: CPUs, chosen, memory, reserved memory
+***  Stefano to start a thread on that on list & we can discuss each of them & cases we might have missed
+***  Rob: Sounds good
+* Benjamin: How many properties do you want to change?  Do you have list of impact you have in mind?
+** Rob: Not really. Today, we look for cpus & /cpus.  Maybe that changes to look in if they are /cpus then look in /cpus/cluster with 0 cluster being the default or something.  Think minor changes where you add place to go look.
+** Benjamin: That should be limited to cluster node?
+** Rob: That's just 1 example that's the most fleshed out so far. We haven't thought about list of other top level nodes.
+* (Rob had to leave here)
+* Tomas: Next steps
+** Get the proposal on the chosen node so we can discuss in context of other issues
+***  Target early next year
+***  Stefano: We are not looking for detailed/final writing of binding. Can give reference w/ more context & explanation for review & testing.
+***  Tomas: Looking for intent & what it's doing. Then can go into syntax later.
+** When can Bruce send out info on how to prune System DT into DTs
+***  Bruce: Can send out in early new year
+* Dan Driscoll: CPU topology binding - is it used?  Is that going to be part of standard usage & how what we are discussing here fits?
+** Stefano: 
+***  Rob would know more on this topic but will try to answer
+***  You're referring to set of bindings to describe NUMA system.  Some may access at different speeds.  Linux runs on all of them. 
+***  CPU clusters we are defining are completely heterogeneous w/ different instruction sets & different everything.
+***  Could use CPU topology inside CPU cluster if any has NUMA properties
+** Dan D: Terminology a little confusing
+** Stefano:  Yes.  Did have to do a bit of dance w/ words to avoid misunderstanding.  Cluster & nodes used in a lot of contexts & difficult to explain.
+* Dan D: Virtual __ support
+** What I've seen so far don't have a lot of context related to virtualization. Will that be ignored or push to later?  
+** Will have to think of a lot more attributes to enable hypervisor.  Is it beyond scope for now?
+** Our system definition tree is used for both OpenAMP & hypervisor
+** Stefano: 
+***  We have set of bindings that are Xen specific & would like to avoid 2 more sets of bindings
+***  There are questions related to hypervisor that are complex
+***  I am maintaining an example with open questions for hypervisor
+***  I do expect the 3 properties defined under OpenAMP (cpu, access, memory) to also be able to use for virtualization.  Expect this minimal core to stay the same
+***  Virtualization: have to add more & don't have answers yet, but will build on top of initial set of OpenAMP properties
+***  Expect virtualization case will need more info
+* Dan D: Chosen node bindings: Is intent to have bindings w/ direct access?  How hard/solid will these bindings be, or vendor specific?
+** Tomas: Intent is to minimze vendor extensions.  Preferred place is if it happens in devicetree.org, but doesn't have to be. We are trying to unify what's happening with Xen & that didn't go into devicetree.org 
+** Dan D: Chosen node being used b/c it's an open thing w/ no HW specific usage of it instead of new bindings for these new domains. Chosen is bit of wild west.  Even in Linux, there's lots of different possibilities of what is supported/not depending on version of kernel.  How cleanly would bindings in chosen node be followed?
+** Tomas: Agree, we need to define it well, just TBD where [i.e. in which project]
+** Dan D: Understand drive to make it usable for Linux, but from proprietary solution standpoint it creates complexity
+** Tomas: Reason for picking chosen node: 
+***  DTs are really meant for defining the HW not configuration. The chosen node was the place to put configuration in.  
+***  Not because it's wild west.  
+***  We have to get back to that as we're standardizing.
+** Tomas: Linaro has Device Tree Evolution (DTE) project. Discussing things like where do we put DT & how Linux-centric should it be?  
+** Dan: Know @ Linaro conference there was discussion on separate repo for DT. Is that moving forward?
+** Steve: Still open Q. Has had pushback from some maintainers. Some on board with it, some not. Someone working on prototype for the workflow.  
+* Nathalie: When to have next call? When are ppl back from Holidays? 8th or 22nd Jan or Feb? (Assuming we use same slot in alternating week when DTE call is not on)
+** Tomas: Definitely want something in Jan
+** Bill M: Linaro core members meetings conflict w/ 22nd
+** Steve: Looks like Rob's calendar is open for 8th, but you should confirm with him
+
 = 2019-10-31 =
 == Attended ==
 Grant L. (Arm), Tomas E. (X), Benjamin G. (ST), Dan M. (WR), Don H. (L), Etsam A. (MGC), Loic P. (ST), Mark G. (TI), Mathieu P. (L), Rob H. (Arm), Steve McI. (L), Stefano S. (X), Poonam A. (NXP), Vincent G. (L), Joakim B. (L), Ed M. (X), Manju HM (X), Nathalie CKC (X)
