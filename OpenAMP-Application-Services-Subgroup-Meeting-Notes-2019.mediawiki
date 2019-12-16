@@ -2,6 +2,9 @@
 This sub-group covers the application space that sits on top of OpenAMP.
 The proposed meeting cadence is roughly monthly.
 
+= 2019-12-16 =
+PLACEHOLDER FOR DAN TO POST NOTES
+
 = 2019-11-18 Kick-off meeting =
 
 == Attendees ==
