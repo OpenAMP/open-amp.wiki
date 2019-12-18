@@ -3,6 +3,9 @@
 == Formation of OpenAMP project ==
 * Launched as a [https://www.openampproject.org/news/openamp-project-joins-the-linaro-community-projects-division/ Linaro Community Project at Linaro Connect SAN19]
 
+== OpenAMP remoteproc ==
+* [https://github.com/OpenAMP/open-amp/wiki/OpenAMP-remoteproc OpenAMP remoteproc landing page]
+
 == System Device Trees ==
 * [https://github.com/OpenAMP/open-amp/wiki/System-Device-Trees System DT landing page]
 
