@@ -33,22 +33,34 @@ Enhancements:  enable loadable extensions in isled for OS adaptation, protocol c
 == Q&A ==
 
 Mathieu P.: How much Linux kernel code has been modified for Isled?
+
 Maarten K.: None. Isled is a userspace application
 
+
 Stefano S. had a question about data passing in isled transports
+
 Dan M.: memcpy for now, looking into using the large buffer RPMsg payloads
 
+
 Arnaud P.: What about systems where RPMsg and VIRTIO devices are defined in the kernel, not in userspace (i.e. systems w/o any dependencies on the userspace OpenAMP library)
+
 Maarten K.: This is a transport-specific implementation issue and should be an isled plugin. In theory it should be doable, not investigated so far.
 
+
 Q: What isled client runtimes are people interested in? Bare-metal vs Zephyr vs FreeRTOS?
+
 A: Zephyr would be a good starting point, since OpenAMP is already included. FreeRTOS next.
 
+
 Stefano S.: What is the performance of isled in high bandwidth communication?
+
 A: Not really measured so far.
 
+
 Stefano S.: How is the safety OS handling isled failures and are there any libraries which handle this?
+
 A: No special libraries. Also, Safety OSs should not rely on isled or data from the rich OS sharing its resources (e.g. Linux)
+
 
 Comments: Isled might be an enabler for a downstream audience
 
