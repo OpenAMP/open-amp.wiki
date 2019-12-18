@@ -6,7 +6,10 @@ The proposed meeting cadence is every 2 weeks.
 == Agenda ==
 * >>>>Please Add Agenda items here<<<<
 * 64 bit support in Resource Tables
+** https://lists.openampproject.org/pipermail/openamp-rp/2019-December/000016.html
 * Discuss Ben's patches?
+** https://lists.openampproject.org/pipermail/openamp-rp/2019-December/000010.html
+* Wish Bill a Happy 0x39th Birthday
 
 = 2019-12-05 = 
 == Attendees: ==  
