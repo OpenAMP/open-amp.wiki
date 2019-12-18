@@ -1,5 +1,6 @@
 = Introduction =
-'''Bill to populate summary about this group'''
+'''Bill to revise summary about this group'''
+The OpenAMP remoteproc sub-group (A.K.A. "OpenAMP Classic") works on the original parts of OpenAMP, focusing on open-amp, libmetal, remoteproc, rpmsg, virtio.
 
 = Communications =
 
@@ -12,6 +13,8 @@ Check out the meeting notes for the OpenAMP Remoteproc meetings on the [https://
 = Documentation =
 == Placeholder for Bill to populate ==
 Placeholder for other documentation here
+== OpenAMP Introduction from Linaro Connect HKG18 ==
+[http://connect.linaro.org.s3.amazonaws.com/hkg18/presentations/hkg18-411.pdf Slides]
 
 = Future work =
 Check out the future work list for the OpenAMP Remoteproc sub-group in the [https://github.com/OpenAMP/open-amp/wiki#Future_topics OpenAMP Future Topics section of the OpenAMP wiki]
