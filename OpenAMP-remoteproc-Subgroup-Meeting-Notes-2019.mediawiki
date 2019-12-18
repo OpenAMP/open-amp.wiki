@@ -2,10 +2,11 @@
 This sub-group covers areas such as remoteproc, rpmessage, virtio, big buffers, etc.
 The proposed meeting cadence is every 2 weeks.
 
-= 2019-12-05 PLACEHOLDER = 
-Attendees:  Suman Anna, Bill Mills, Mathieu P(Linaro), Don(Linaro), Clement Legar (Kalray), Nathalie C., Etsam Anjum (MGC), Tomas Evensen (Xilinx), Loic Pallardy(ST), Ed Mooring, 
+= 2019-12-05 = 
+== Attendees: ==  
+Suman Anna, Bill Mills, Mathieu P(Linaro), Don(Linaro), Clement Legar (Kalray), Nathalie C., Etsam Anjum (MGC), Tomas Evensen (Xilinx), Loic Pallardy(ST), Ed Mooring, 
 
-Minutes:
+== Minutes: ==
 *	Suman posted write up on TI Socket i/f and it's limitations
 **	In App Services call, there was interest in Socket I/F
 **	Bill: Not convinced it's needed
