@@ -3,7 +3,65 @@ This sub-group covers areas such as remoteproc, rpmessage, virtio, big buffers, 
 The proposed meeting cadence is every 2 weeks.
 
 = 2019-12-05 PLACEHOLDER = 
-Bill M. to post notes & action items
+Attendees:  Suman Anna, Bill Mills, Mathieu P(Linaro), Don(Linaro), Clement Legar (Kalray), Nathalie C., Etsam Anjum (MGC), Tomas Evensen (Xilinx), Loic Pallardy(ST), Ed Mooring, 
+
+Minutes:
+*	Suman posted write up on TI Socket i/f and it's limitations
+**	In App Services call, there was interest in Socket I/F
+**	Bill: Not convinced it's needed
+*	Loic: Sent patches to list.  Good reviews from Mathieu, awaiting Bjorn feedback.
+**	More comments / acks appreciated.
+**	Mathieu:  This work is precursor to some of the wiki future work.  Adds robustness to rpmsg and late attach/ detach.  Lots of work, but good start.
+***	Loic: Have another patch series still under internal review that helps w/ attach/detach but needs Bjorn review
+**	Bill: TI internally brought up remote I2C/SPI and regmap over rpmsg.  An internally developed patchset to add framework on top of rpmsg to do virtual devices over remoteproc.  Not convinced of need but use case is interesting.  Need to configure switch/registers/etc. So regmap i/f would fit nicely. Also another use case is to have a control plane with shared registers.  Might be worth exchanging ideas in these use cases
+*	Loic carrying patches for I2C and SPI as well? 
+***	Yes: Working to support virtual ???.  Have something working internally.  Mid January could have something to share.: One vdev node for virtio network, another for ???.   Have never run into running out of buffers - must be sized.  Bjorn's suggestion in this are helpful. Main issue is service probing done dynamically, but once probe on top, not real clean.  Need to manage several co-P's to determine which P is managed is helped by Device Tree.  All services based on OpenAMP.
+**	Bill: libopenamp rpmsg callback buffers must be consumed in the callback.  
+***	Loic: Not sure on this, not familiar
+***	Etsam: Bill is correct. Buffer put back into the queue.
+***	Bill wanted an option to hang onto the buffer. Especial for slow I2C use case
+***	Etsum: Currently not there
+***	Today must copy to another buffer
+***	Loic: Agree that should release later.
+***	Ed: Raising an issue in libopenamp repo is the way to handle issues like this.  Need to write down this process, but for now a github issue is best bet.
+***	AI: Bill to raise this issue in github
+*	Loic: for resource mgr, would like to rely on SCMI. A new LBI on running trustzone has been created.  Need to discuss how co-processors request resources. 
+*	Suman: So asking for dynamic peripheral ownership?
+**	Loic: Yes. 
+**	Bill: envisioned remoteproc had own channel.  Need to go back through host?
+**	Loic: Depends on h/w.  If not dedicated co-P, sned request to trustzone. May need to support multiple use cases.
+***	Mathieu: Agree, need to support multiple cases.  Available h/w could determine solution.
+**	Bill: Raise discussion after January release
+**	Etsam: Another use case, don't want to return buffer when callback is done. Want to hold on until app is done.
+***	Ed: Multiplexing w/ asynchronous out of order return buffers.
+**	Etsam: May have to retain added information for this
+**	Bill: Out of order return not currently an issue, but when multiple channels, buffer underrun can be an issue
+**	Math: can impact how queue/dequeue is done and consider bandwidth mgt.
+**	Loic: See Bjorn's bandwidth mgt proposal to prevent deadlock/concurrent access. 
+**	Bill: vring protected w/ mutex's in kernel?
+**	mobile rings can send data at same time
+**	Etsam: Kernel rpmsg bus driver - buffer is returned.  Must consume buffer from within a callback.  This may be same for OpenAMP.
+**	Math: Agree.
+*	Bill: Suman's writeup. Background - on App Services call, it was suggested that providing a socket i/f is good to do.  TI has carried a patch - Suman wrote up the status.  Loic, had used a variant of the patch as a variant in ST. 
+**	Loic: Starting point is the code shared by TI. Loic walked thru the use case 
+**	This was done on 4.4.  ST plan to use it today as well. Has been used on docsys platforms.  
+**	Suman: Shared screen to walk through. Add to notes(?). 
+**	Loic: One end point per socket is a main difference. Up to Co-P to add on additional.
+**	Suman: TI does same thing.  Need to connect all sockets to underlying rpmsg device to handle error conditions - had to rely on private feed(?). Right now in band.  Application sends/rx  on different sockets.
+**	Bill: can have 1 vring w/ rpmsg where one goes to kernel driver and one to socket? 
+**	Suman: 1 virtio ringset.  Can create multiple endpoints. A kernel driver can get one endpoint. 
+**	Suman: In general no limitations - single driver supporting multiple devices. Limitation of three is implementation decision and could be easily resolved
+**	Suman: 4 issue - 
+**	Loic: Need fixed endpoint.  This is one issue.
+**	Bill: May want a library to support this all. 
+**	Bill: Still not sure need a socket i/f.   Sockets nice but a customized socket doesn't seem wise.  Need to evaluate need.  thoughts
+***	Tomas; Had similar discussion in higher level group.  People are familiar w/ sockets, so makes interesting to some.  A thin-layer socket on top of rpmsg could also be interesting.  Should this be in the application services group.
+***	Bill will bring the socket question up in the app services group call.
+***	Bill: Nice to use sockets that people understand, but polling loops may be a better solution.  Need to evaluate both? 
+*	Bill: Next call is Dec 19th.  Should we have it?
+**	Several confirmed presence.
+**	Won't cancel 
+*	Ed: POC patches sent to list by Ben - much appreciated if review and could be an agenda item for next call
 
 = 2019-11-25 =
 
