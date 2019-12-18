@@ -3,7 +3,55 @@ This sub-group covers the application space that sits on top of OpenAMP.
 The proposed meeting cadence is roughly monthly.
 
 = 2019-12-16 =
-PLACEHOLDER FOR DAN TO POST NOTES
+== Attendees ==
+Arnaud Pouliquen (ST), Bruce Ashfield (Xilinx), Dan Milea (WR), Ed Mooring (Xilinx), Grant Likely (Arm), Ioannis Glaropoulos, Loic Pallardy (ST), Maarten Koning (WR), Mathieu Poirier (Linaro), Nathalie Chan King Choy (Xilinx), Stefano Stabellini (Xilinx), Sebastien Le Duc, Wes Skeffington (Xilinx)
+
+== Agenda ==
+Maarten presented (Wind River) Isled - linux daemon which provides access to Linux resources for Safety / RT OSs
+with a plan of open-sourcing it and making it a platform for application services 
+
+Context:
+* multi-OS architectures are becoming the norm, with the safety / RT OS sharing resources from trhe rich OS, which is almost always Linux
+* code which runs on RT / Safety OSs has special constraints, and if Linux can do a job it will do the job
+
+Problem solved by the "isled" concept:
+* non-critical and non-RT services and drivers can be provided by Linux (e.g. internet connectivity, non-critical file systems).
+
+== Isled ==
+* Linux program which waits for a client runtime to connect to it
+* RPC framework built on top of pluggable transports (sockets, shared memory - RPMsg, etc)
+* provides support for: client console, port forwarding, file I/O with acces to the whole file tree, including pseudo filesystems
+* includes optional RPC which can be initiated on Linux
+* each client runtime has its own Linux isled daemon
+
+Roadmap:
+* open-source isled and use it as infrastructure on which application services would build upon
+TODO:
+[WR] - source clean-up and better component separation before open-sourcing it
+Enhancements:  enable loadable extensions in isled for OS adaptation, protocol conversion, multi-transport suport 
+
+== Q&A ==
+
+Mathieu P.: How much Linux kernel code has been modified for Isled?
+Maarten K.: None. Isled is a userspace application
+
+Stefano S. had a question about data passing in isled transports
+Dan M.: memcpy for now, looking into using the large buffer RPMsg payloads
+
+Arnaud P.: What about systems where RPMsg and VIRTIO devices are defined in the kernel, not in userspace (i.e. systems w/o any dependencies on the userspace OpenAMP library)
+Maarten K.: This is a transport-specific implementation issue and should be an isled plugin. In theory it should be doable, not investigated so far.
+
+Q: What isled client runtimes are people interested in? Bare-metal vs Zephyr vs FreeRTOS?
+A: Zephyr would be a good starting point, since OpenAMP is already included. FreeRTOS next.
+
+Stefano S.: What is the performance of isled in high bandwidth communication?
+A: Not really measured so far.
+
+Stefano S.: How is the safety OS handling isled failures and are there any libraries which handle this?
+A: No special libraries. Also, Safety OSs should not rely on isled or data from the rich OS sharing its resources (e.g. Linux)
+
+Comments: Isled might be an enabler for a downstream audience
+
 
 = 2019-11-18 Kick-off meeting =
 
