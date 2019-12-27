@@ -3,6 +3,10 @@
 == OpenAMP Overview ==
 [[OpenAMP-Overview|OpenAMP Overview]]
 
+== OpenAMP links ==
+* The openAMP project home page: https://www.openampproject.org/
+* openAMP mailing lists: https://lists.openampproject.org/mailman/listinfo
+
 == Meeting Notes ==
 [[Meeting-Notes|Meeting Notes]]
 
