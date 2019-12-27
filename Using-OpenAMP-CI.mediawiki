@@ -180,14 +180,12 @@ In order to reuse the same name, we need to stop the container and remove it. Yo
 ** need info on how to rebuild
 ** inject & use as with kernel image above
 * Need test scripts
-** Is R5 image really running? or is driver just probed?
-** Need test sequences in scripts to cause load / unload, ping via rpmsg_char etc
 ** Look for test scripts from host, use some defaults if not
 ** SOC rootfs should run test scripts at startup
 * Should publish the dockerfile that builds this docker image
 
 == Nice to have items ==
-* The SOC rootfs runs dropbox but use of user mode networking at QEMU level leaves it inaccessible
+* The SOC rootfs runs dropbear but use of user mode networking at QEMU level leaves it inaccessible
 ** This makes it hard to get files into or out of the system
 ** Use bridge networking in QEMU
 ** Inside Docker, forward SOC port 22 to host port 2222 and expose
