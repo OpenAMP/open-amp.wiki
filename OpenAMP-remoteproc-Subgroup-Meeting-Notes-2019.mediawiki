@@ -4,13 +4,90 @@ The proposed meeting cadence is every 2 weeks.
 
 = 2019-12-19 = 
 == Agenda ==
-* >>>>Please Add Agenda items here<<<<
 * 64 bit support in Resource Tables
 ** https://lists.openampproject.org/pipermail/openamp-rp/2019-December/000016.html
 * Discuss Ben's patches?
 ** https://lists.openampproject.org/pipermail/openamp-rp/2019-December/000010.html
 * Discuss chair/host for Jan 2 or cancel (Bill is on vacation)
 * Wish Bill a Happy 0x39th Birthday
+Attendees: Don (Linaro), Mathieu Poiier (Linaro), Clement Leger (Kalray), Etsam Anjum (MGC), Maarten Koning (?), Mark Grosen (TI), Bill Mills (TI), Tomas Evensen, Stefano Stabellini, Bruce Ashfield, Arnaud Pouliquen, Ben Levinsky (Xilinx), Ed Mooring, 
+
+== Next Meeting ==
+* Bill: Next meeting date: Scheduled for Jan 2nd, suggest cancelling.  Consensus was reached
+**	Old invite ends in 2019
+**	Action: Bill to set up new meeting slot likely with a new zoom starting on Jan 16th.
+
+== 64bit addresses in Resource table and Resource table evolution ==
+*	See link to Clements writeup
+*	Clement: 32 to 64 bit migration. Lots of 32 bit types. Alignment issues highlighted that could be problematic for other architectures.  Need to find an efficient solution to the problems
+**	Bill: No objections to the proposal. May not need to be as cautious as suggested.
+**	Other pre-meeting reviews?  
+*	Loic: Need support for 64 bit coprocessors. May be good to have two 32 bit for PA High and PA Low if makes sense.  Need to work on a more generic solution.
+**	Clement: So always aligned on 32 bit for compatibility?
+**	Loic: Yes
+**	Clement: generic remoteproc alignment may be problematic
+**	Loic: Need to differentiate from Linux only implementations.  May also be nice to further discuss buffer ring architecture (?). Having all the buffer size defined for V2.  Missing location of VDev. 
+**	Arnaud: Also adding size of host table itself as well. Get size by reading the ?. Also SoC version info?  PRocessor state of remote processors to mge suspend/resume.  Trace improvement w/ read/write offsets. 
+**	Loic: Today hard to understand memory allocations
+*	Tomas: Since more w/ device trees, an optional device tree global to help understand resources and addresses
+**	Loic: Should we keep as is or DTB?
+**	Should be optional, but for advanced use cases could be a verification mechanism. A more compact dtb for verification could be nice.
+*	Suman: Unless changing resource headers don't see need to bump up the Version number.  A magic number if loading from somewhere else.  As long as adding resource types, define an new resource type number or introduce a versioning field.  Been using sub fields in 32 bit value downstream (TI vendor tree). Check if separate type needed for each variant. 
+* Suman: Also, need to incorporate rproc features into resource table itself to see if anything needs communicated to the table. F/W and remoteproc driver alignment/compatibility needs considered (always tricky - since mixing/matching resource types). Likely not possible to assure every resource types added are aligned. Overall size of resource table incorporated into resource table needed.
+*	Bill: There will always be a new resource type to add. Would like to know per resource if resource is required or optional.  Version numbering helps with this, but could also use a resource table identification and if not understood, don't use.
+*	Bill: Suman also suggested ranges for the resource types as opposed to an enum. Keeping kernel source as one place to define resource types. 
+**	Suman: Yes, the range was already added upstream (VX.x?).  But up to end user - remoteproc core should stay agnostic. 
+* Suman: Was interested if need to handle resources before/after loading.  Today handled prior.  If need to do handling after loading
+**	Loic: After loading use case?
+**      Suman: Like having a f/w defined pointer for spinlocks - didn't have ownership and needed to reclaim the locks and keep track of them. Another is variable type resources for f/w expandable items where f/w needs to be loaded first.  
+*	Loic: Was a resource manager developed?
+*	Suman: Resource Mgr is whether can grow or is fixed. A scope to grow with resources. If can grow, the RT size isn't constrained w/ a pointer on both sides.
+**	Bill: RT's during load may be fixed up, but after load should be constant.
+**	Suman: RT's are already read/write somewhat for virtio ready indication(?)
+**	Bill: Not thrilled with the idea, lets not double down on random read-write of resource tables.
+*	Clement: What to do for next round?
+**	Bill: Work on resource table laundry list.
+*	Action Bill: Create a resource table laundry list wiki page and share.  
+* Next time on this topic we should review to decide which should execute now and which can wait. How can we define a table that expands to needs as move forward.  Versioning, required, optional, etc.  May require incrementing the top level version number.
+**	Ed: Should decide what problems to solve first.
+**	Bill: That's the laundry list
+**	Ed: Focus on problem, not solution
+**      Bill: a laundry list is brain stroming, get the ideas out in whatever form people want to share
+**	Tomas: Agree w/ Bill that need a way to determine changed
+**	A feature flag could do this.
+**	Clement: Even Feature Flag can be limited.
+**	Bill: Right now a list of items - please think about it
+*	Stefano: would it make more sense to have ranges as a document in OpenAMP? like ACPI deviceID's for example.  Then a single text document.
+**	Bill: There will be doc, header file, and linux kernel header at very least to keep in sync. One needs to be the master, don't care which.
+**	Stefano: Agree. 
+**	Bill: Etsam has mentioned we don't have a spec and should.
+
+== Ben's patches sent to the list - examples for pass buffers by reference model ==
+*	Bill shared Bens patchset  on the screen (ADD URL to notes?)
+*	Ben: First part to introduce using out of band data rpmsg mode. 
+*	Bill: Same c file on host and client?
+**	No: separate files - will update documentation to reflect that. ACTION?
+**	Mathieu: Would appreciate update. What happens on App Processor having a clear picture of solution vs one side would be helpful
+*	Bill: Is ping a different app or other side?
+**	Ping is client / other side
+**	Could be bare metal.  Did Linux to Bare metal, but could be bare metal to bare metal
+*	Userspace rpmsg in this solution
+*	Buffers coming from out of band.  Carveout is known to both sides.
+**	Ben: A cleanup option is to get info from dev node(?) on Linux side.  On bare metal a separate header file would be nice.
+*	Bill: From V2, squash to clean up patches. Patches should be logical / functional.  More context on how built and run would be good.  Building rpmsg from userspace - is this supported cross distro?
+*	ACTION: Ben document build process.  Uses R5 toolchain presently. Using OpenAMP cmake structure for demos.Booting Linux and loading onto RPU via echo.  Linux build on Yocto Meta-OpenAMP layer. Specifies to build apps via flag. Leverages rpmsg in user space.  
+*	Bill: Meta-OpenAMP - which one being used?
+**	Ed: Xilinx -    Github -    All can be built off Xilinx Github, not OpenAMP github - haven't tested to see if all builds on OpenAMP.  Have instructions to build testbed using QEMU docker images.  
+*	ACTION: Ed share w/ list or create a wiki page on build instructions. for OpenAMP.
+**	Bill: Need to get info on build process before many of us will be able to participate much
+**	Ed: Goal to get OpenAMP github repo / instructions in sync to build complete OpenAMP environment without chasing vendor specific ratholes
+**	Out of bounds: How dependent?
+**	This existing implementation is on top of existing rpmsg framework. Can build separately on top for this demo.
+*	Bill: Got stuck on how do both sides coordinating buffers to use. 
+**	No abstractions for allocating shared memory across this.
+*	Bill: Thanks for the patches Ben.  Helpful in understanding.
+*	ACTION:   Ben: In V2, make more verbose README
+**	Bill: If Ed's build instructions not too far out, could leverage this as well. 
 
 = 2019-12-05 = 
 == Attendees: ==  
