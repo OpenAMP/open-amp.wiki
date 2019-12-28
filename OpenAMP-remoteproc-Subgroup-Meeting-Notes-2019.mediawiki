@@ -18,7 +18,8 @@ Attendees: Don (Linaro), Mathieu Poiier (Linaro), Clement Leger (Kalray), Etsam 
 **	Action: Bill to set up new meeting slot likely with a new zoom starting on Jan 16th.
 
 == 64bit addresses in Resource table and Resource table evolution ==
-*	See link to Clements writeup
+*	Clements writeup:
+** https://lists.openampproject.org/pipermail/openamp-rp/2019-December/000016.html
 *	Clement: 32 to 64 bit migration. Lots of 32 bit types. Alignment issues highlighted that could be problematic for other architectures.  Need to find an efficient solution to the problems
 **	Bill: No objections to the proposal. May not need to be as cautious as suggested.
 **	Other pre-meeting reviews?  
@@ -63,7 +64,8 @@ Attendees: Don (Linaro), Mathieu Poiier (Linaro), Clement Leger (Kalray), Etsam 
 **	Bill: Etsam has mentioned we don't have a spec and should.
 
 == Ben's patches sent to the list - examples for pass buffers by reference model ==
-*	Bill shared Bens patchset  on the screen (ADD URL to notes?)
+*	Bill shared Bens patchset  on the screen: 
+** https://lists.openampproject.org/pipermail/openamp-rp/2019-December/000011.html
 *	Ben: First part to introduce using out of band data rpmsg mode. 
 *	Bill: Same c file on host and client?
 **	No: separate files - will update documentation to reflect that. ACTION?
