@@ -917,3 +917,108 @@ Tomas E. (X), Maarten K. (WR), Mark G. (TI), Wes S. (X), Etsam A. (MGC), Nathali
 * Loic: will send email to Matthieu about leading OpenAMP rpmessage, remoteproc sub-group & CC Tomas and Nathalie
 * Calendar invitation from Ed for Saturday - accident -> Please disregard it. He sent out cancellation.
 
+== 2019-Dec-12 ==
+=== Agenda: ===
+* Vote on the items deferred by board to TSC
+
+=== Attended: ===
+''Note: Invitation list for today's administrative call was reduced to voting members of TSC, 1 per OpenAMP member company.''
+* Tomas (Xilinx) - voting member, Chair
+* Loic Pallardy (ST) - voting member
+* Clement Leger (Kalray) - voting member
+* Bill Mills (TI) - voting member
+* Etsam Anjum (MGC) - voting member
+* Ioannis Glaropoulos (Nordic Semi) - voting member
+* Vicky Janicki -> Kumar Gala (Linaro) - voting member
+* Nathalie Chan King Choy (Xilinx) - project manager
+
+=== Action items ===
+* Action: Tomas & Nathalie to pull additional items from Ed's doc to add to agenda
+* Action: Nathalie to get a TSC-voting list created for the voting TSC members
+* Action: Nathalie to co-ordinate next TSC call date over email
+
+=== Note Summary ===
+* Who can be part of TSC?
+** Distinction was made between voting & general participation
+** Distinction was made between TSC & work group responsibilities:
+*** TSC: Policies (e.g. how we do releases, coding guidelines)
+*** Work groups: Specific technical areas (e.g. how we do big buffers)
+** Bill, Vicky, Etsam: OpenAMP Board member companies should each get a vote
+** OpenAMP Board membership fee (currently $2500) is so low, it's not viewed as a barrier to companies joining if they want a vote
+** Tomas: OpenAMP has historically encouraged inclusive participation - "more the merrier".  Participation helps to build engagement & can be a path to membership.
+** Possibility of nominating non-members with significant prior contribution to OpenAMP to also have a vote
+** Bill & Maarten: Can start with open participation & if have a problem later, can take corrective action then.
+** ''Motion: 1 vote per OpenAMP board member company. Participation is open.''
+*** ''Seconded''
+*** ''No objections''
+* How to select/elect maintainers?
+** Possibilities from other projects: TSC, working group, current maintainers
+** ''Motion: TSC votes on maintainers of the repositories that OpenAMP owns.  TSC should to pay attention to the contributions that the person has made to the project''
+*** ''Seconded''
+*** ''No objections''
+** Loic: Arnaud worked a lot on OpenAMP w/ Wendy & Kumar over the years. Good candidate to be a co-maintainer for libopenamp & libmetal. Virtio, RPmsg, remoteproc, ELF loading. Less the QEMU part, which Ed is working on.  
+** Bill: We should also officially bless Ed as co-maintainer
+** Tomas: Is Kumar currently a maintainer on OpenAMP?
+*** Loic: Think Kumar has write on Github for integration w/ Zephyr. Wendy had delegated him some activities for OpenAMP integrations.
+*** ''Kumar just joined call - perfect timing!''
+*** Kumar: Primary maintainers should be Ed & Arnaud.  I can be in supporting role.
+** ''Motion: Libopenamp & libmetal have Ed & Arnaud as co-maintainers.''
+*** ''Seconded''
+*** ''No objections''
+* Coding style guidelines: 
+** Beginning the discussion today & will defer decision on which to choose until we include the maintainers & other interested parties
+** Style guidelines are a bit more urgent, as people want to commit things & it's a bit all over the place right now.  Then will have to clean up the current code.
+** Should we have common coding standard across OpenAMP, or per repo?
+** Maarten: OS adaptation code: there may be some convention for the OS we are adapting to.  Suggest flexibility there.
+** Etsam: Mostly for applications or thin porting layer in libmetal.  Suggest should not enforce convention on application code or porting layer.
+** Bill: Suggest to look at Zephyr.  Wouldn't apply this to non-C code, e.g. Python should follow Python conventions.  If we adopt eRPC, we should not change.  Apply convention to the ones we create
+** Kumar: Disagree, even if it's OS adaption, should be consistent across a code base.  If someone is creating an API, it's a big burden to know all the different standards. Different if you're importing an entire HAL.
+** Clement: Agree w/ Kumar. e.g. In Linux, arch part must still conform to checkpatch
+** Tomas: Depends how much code it is & who will be maintainer of that code
+** Maarten: Don't expect ppl to change OS-specific code if they can't test it.  They would be familiar with that operating environment & code, so they would not be disoriented.
+** Kumar: Raises a different question of code that you can't test. Libmetal & libopenamp can't accept core code that the maintainer can't test b/c leads to bit rot.  e.g. If WR wants to submit feature, then need to provide some way we can test, otherwise it's not part of this git repo proper.
+** Maarten: Agree. That's why WR has SDK anonymous download that community can use to support
+** Tomas: Should encourage our OS partners to put code in common place + test suite
+** Tomas: I'm hearing adaption code that's part of OpenAMP project, it should follow OpenAMP standard.  If pulling in something whole cloth (e.g. HAL), then we can have exception.
+*** Kumar: That summarizes my take
+*** Maarten: Sounds good
+** ''Motion: We should have a uniform coding standard for all the OpenAMP projects.  Can have discussion for totally new projects that come in.  Exceptions allowed for things that come in whole cloth.''
+*** ''Seconded''
+*** ''No objections''
+* Which coding standard?
+** Tomas: 
+*** Don't want to vote on this today.  
+*** What does Zephyr do?  
+** Kumar: 
+*** There is a standard.  Trying to expand to deal with things like MISRA & JPL rules.  Commercial tools for checking MISRA compliance have hefty license fee.  Asking Xen folks how they do it.
+*** Mark Grosen from TI has been trying to have similar conversation w/ Trusted Firmware project & leverage some of their activities.  
+*** From Bill: https://docs.zephyrproject.org/latest/contribute/index.html
+** Ioannis: 
+*** Coding guidelines that are coming now in process will be agreed by project members based on certifications. These will have to be enforced by static analysis. 
+*** Will be a separate doc & will be public.  
+** Etsam: 
+*** Suggest to decouple coding style from coding guidelines for OpenAMP.  
+*** Coding style easy to enforce & verify (e.g. CI script).  
+*** Coding guidelines for certification w/ static analysis need commercial tools.  
+** Ioannis: What has TF-M done?
+*** Kumar: Think TFM TSC is later today.  Know Mark has been trying to pull what we did w/ Zephyr into TFM.
+*** Tomas: What is OP-TEE using?  Is it part of TF-M?
+*** Kumar: Don't know what OP-TEE is doing.  Mark probably starting with Microcontroller project b/c history w/ certification.
+** Tomas: Should put proposal for next TSC meeting with the broader community to adopt what Zephyr is doing & not vote on this today.  Want their input.
+* Should notes from today's TSC call be public or just sent to voting TSC members?
+** ''Motion: TSC notes should be made available to OA-TSC list (effectively everyone on the old OpenAMP invite meeting list) & keep this list open''
+** ''Seconded''
+** ''No objections''
+* Agenda for next meeting (include maintainters & rest of OA-TSC list):
+** Zephyr coding style, open to suggestions
+** Release frequency
+** Naming convention
+** Release process
+** How we deal with patches
+** Testing
+* Action: Tomas & Nathalie to pull additional items from Ed's doc to add to agenda
+* Action: Nathalie to get a TSC-voting list created for the voting TSC members
+* When should we have the next TSC call?  
+** Target end of Jan 
+** Action: Nathalie to co-ordinate next TSC call date over email
+** Ed should not wait on TSC governance decisions for this upcoming release.  TSC decisions on governance will be for future.  
