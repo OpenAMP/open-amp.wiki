@@ -13,16 +13,19 @@ Discussion of how the add the new capabilities to the resource table while provi
 == Resource table version number ==
 The existing resource table definition has a version number.  This number could be incremented for a new format.
 
-The issue with the method is that it is all or nothing and does not allow new firmware to be used with an old kernel.  
+The issue with the method is that it is all or nothing and does not allow new firmware to be used with an old kernel.
 
 Multiple resource tables of different versions could be included but this is rather bulky and awkward and a new method would need to be defined for marking and locating the various versions.
 
 == Per item version number ==
 Resource table item IDs are currently 32 bits.  It has been suggested that this is a very large range for this purpose.  One idea would be to subdivide the 32 bits into fields and designate some bits to be an item type specific version number.  
 
+clementleger: This is a bit clunky. If we are modifying the resource table, it would be better to add a new field to handled such cases. Actually, all resources have reserved fields. IMHO, these fields should be used for versionning if using a new version (they were currently 0) so they are well suited to be used as a versionning field. But this probably be discussed on the mailing list.
+
 This would allow multiple versions of the same type to be included in the resourse table and the kernel could look for the greatest version that it understands.  The bit fields makes this logic easier than if unrelated 32 bit values were used.
 
 == Per item Priority ==
 Item ID bit fields could also/instead be used to define what a consumer should do it if does not understand the Item ID.  A priority of "optional" means that the consumer can ignore the Item if it does not understand it and a priority of "required" means that the consumer should refuse to load firmware that contains this item ID.  Other priorities might be defined but at least these two would make sense.
+
 
 
