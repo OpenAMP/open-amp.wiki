@@ -1,0 +1,116 @@
+= 2020-01-16 =
+
+== Attended: ==
+* Voting members of TSC: quorum reached
+** Vicky for Linaro
+** Dan Milea for Wind River
+** Tomas for Xilinx
+** Bill Mills for TI 
+** Etsam for MGC
+** Clement for Kalray
+** Ioannis for Nordic Semi
+** Loic for ST
+* Mathieu (Linaro), Tony (Xilinx), Nathalie (Xilinx), Arnaud (ST), Bruce (Xilinx), Mark Grosen (TI), Ed (Xilinx), Stefano (Xilinx)
+	
+== Action items: ==
+* Non-Linaro members: Contact Nathalie, Tomas, or Vicky if you are not a Linaro member and need the OpenAMP discount code to attend Linaro Connect BUD20
+* All: Review the Zephyr guidelines, for discussion next TSC call if we should adopt these for OpenAMP
+* Ed: Check with Wendy if Xilinx had put OpenAMP through MISRA C checking in the past
+
+== Notes ==
+* Re-cap decisions from last Board meeting & TSC meeting for the wider audience
+** Who can be part of TSC? 1 vote per OpenAMP board member company. Participation is open.
+** How to select maintainers? TSC votes on maintainers of the repositories that OpenAMP owns.  TSC should to pay attention to the contributions that the person has made to the project
+** Who are maintainers? Libopenamp & libmetal have Ed & Arnaud as co-maintainers
+** Uniform coding standard for all OpenAMP code. Can discuss for new code bases coming in full cloth
+* Who is attending Linaro Connect BUD20?
+** TI will be there w/ a few ppl
+** ST - Loic should be there
+** WR - Maarten & maybe Dan M.
+** Kalray - Not attending
+** Mentor - Will check w/ Dan D. & Arvind
+** Linaro - will be there
+** Arm - TSC figures Grant will be there
+** Nordic - Maybe
+** Xilinx - will be there
+** Contact Nathalie, Tomas, or Vicky if you are not a Linaro member and need the OpenAMP discount code to attend Linaro Connect BUD20
+* What meetings to have at BUD20?
+** Working groups
+*** System DT
+*** Openamp-rp
+*** Dan: Check if Maarten planning a higher-level services meeting
+*** TSC
+*** Let's discuss in upcoming Board meeting if Board needs to meet f2f
+** Wed will be very few sessions, so is the discussion/hacking day
+** Will plan the times once we know more of the schedule
+* Governance topics: (it’s a long list, we’ll start chipping away at it in this call)
+** Coding standards/style
+*** Considering Zephyr: 
+**** https://docs.zephyrproject.org/latest/contribute/index.html
+**** https://docs.zephyrproject.org/latest/contribute/index.html#coding-style
+*** Mathieu: 
+**** What's the biggest open source environment that we get into?
+**** We should just have 1 coding guideline for OpenAMP
+*** Bill: 
+**** Agree we can only have 1. Disagree that it must be an open source one. We should pick the best to hit a wide range of targets. 
+**** Zephyr is a small percentage of our use cases today.
+*** Etsam: 
+**** Think biggest use is Linux user space.  
+**** Think Zephyr makes a lot of sense. It's pretty much Linux, with some improvements.  A lot of others are also similar to Linux.  Think adopting Zephyr will minimize refactoring.
+*** Stefano: 
+**** Have seen that it helps to take an existing one from open source b/c then can re-use the tools for checking, transforming.  
+**** Another we can consider is BSD.
+*** Tomas: 
+**** Zephyr following Linux style mostly w/ 4 things changed.
+*** Arnaud: 
+**** During OpenAMP restructuring we went with Zephyr & ran the Zephyr checkpatch last week & we are still pretty close.
+*** Bill: 
+**** Zephyr did go through a similar process we are going through now.  
+**** Hopefully they looked at the cases that came up in safety certification, MISRA.  Think some of the other coding guidelines haven't considered these.
+*** Etsam: 
+**** Decoupling the style vs. standard which needs static analysis tool
+**** We internally had run the static analysis & there are a lot of deviations from MISRA C.  
+*** Vicky: 
+**** Zephyr TSC is discussing recommended guidelines.  We have spreadsheet of guidelines & need to decide which to follow.  Then have to write docs to explain why some of the items aren't being followed.  Some are "must" vs "nice".  
+**** Effort will be substantial to meet guidelines for safety & security, but if you're going to do it it's better to do it earlier.
+*** Etsam: 
+**** Linux doesn't restrict goto, but MISRA discourages.  Also, think about reason: Is it for some safety requirements, or for a certification
+*** Tomas: 
+**** Functional safety is not going away. 
+**** OpenAMP is library being used in all sorts of environments, so should do what we can to make it safety certifiable by others.  However, we don't want to be the 1st open source project to do it. 
+**** Zephyr, Xen are working on it.  Rather be following them.  
+*** Stefano: 
+**** Good principle, but need someone to review the code who knows MISRA well to catch violations. Static analysis tool will help a lot.
+**** Problems:
+***** MISRA C spec is not open to public, so hard to discuss rule violation 
+***** Xen purchased the MISRA C licenses for the maintainers
+***** Contributor needs to be explained the violation & maybe doesn't have the license
+***** There are many rules & maintainer might miss in review
+***** Having static analysis tool in CI loop on staging tree would be helpful before push to master
+***** Integrating static analysis tools with CI loop isn't easy. Many tools are web based.  Still trying to find one that would work for a container-based & QEMU-based CI loop.
+***** Most of the MISRA C rules mean well. Usually have a description why.  But, when you translate into the actual implementation, sometimes it makes things worse.  e.g. switch statement: GCC can detect errors & missing labels normally, but not if you do it the MISRA C way.
+**** Having exceptions is very complex - almost like being a lawyer
+*** Etsam: Most important decision is exceptions we want to implement
+**** e.g. OpenAMP analyzed. There was an exception 600 places in the code.  Didn't make sense to change all these, so exception made sense.
+**** Can make OpenAMP cert-ready after some tweaks, but not make it certified
+**** OpenAMP is for many systems (Safety & non-safety) - need thorough bound checking between safe & non-safe side. e.g. can't bring down safe side b/c of accessing invalid memory.  That's runtime & needs to be considered.
+*** Tomas: 
+**** Goal is not to certify OpenAMP right now, but to make it as easy as possible for others who want to certify it, to get there.
+**** Might need to integrate proprietary checkers into the CI loop, so org will have to look at if we need to invest there
+*** Bill: 
+**** We have to draw the line somewhere.  At least, our code base is not that big.  The power of having a group like this is that we're working together & can decide to make a change.
+*** Tomas:
+**** Coding style: Zephyr seems to be the leading candidate.  Let's give everyone a chance to read up on it.  Then we can decide next meeting.
+**** MISRA & other standards: Agree it's easier to get compliant sooner than later.
+**** Etsam said Mentor has done some analysis on OpenAMP, Ed or Stefano - has Xilinx?
+*** Ed: Believe Xilinx's MISRA efforts have not reached OpenAMP
+**** Ed: Ask Wendy if it had been attempted
+*** Tomas: 
+**** Can we find some low hanging fruit & tackle specific rules that are easy to implement early on?
+*** Ed: 
+**** How can you have an open source project with proprietary checking tools?
+**** Stefano: 
+***** Xen: What's important is that the results are public.  Also, discussed submitting special branches for checking fixes to compliance issue for evaluation.  
+** Coding style proposal is Zephyr & will vote next time
+** MISRA: Anyone who's interested can do an analysis & see if there's low hanging fruit.  We'll see what Zephyr & Xen do.
+** Next call: In ~4 weeks
