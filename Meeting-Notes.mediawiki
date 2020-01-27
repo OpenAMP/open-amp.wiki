@@ -1,11 +1,11 @@
 = Meeting Notes =
 
 == 2020 ==
-[[TSC-Meeting-Notes-2020|OpenAMP Technical Steering Committee Meeting Notes for 2020]] (Placeholder for future page)
+[[TSC-Meeting-Notes-2020|OpenAMP Technical Steering Committee Meeting Notes for 2020]] 
 
 [[OpenAMP-remoteproc-Subgroup-Meeting-Notes-2020|OpenAMP remoteproc Sub-group Meeting notes for 2020]]
 
-[[System-DT-Meeting-Notes-2020|System Device Tree Meeting Notes for 2020]] (Placeholder for future page)
+[[System-DT-Meeting-Notes-2020|System Device Tree Meeting Notes for 2020]]
 
 [[OpenAMP-Application-Services-Subgroup-Meeting-Notes-2020 | OpenAMP Application Services Sub-group Meeting Notes 2020]] (Placeholder for future page)
 
