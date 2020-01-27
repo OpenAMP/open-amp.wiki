@@ -5,6 +5,11 @@ This page is to collect all ideas for the evolution of the remoteproc resource t
 
 == 64 bit addresses ==
 
+
+== Parameter passing ==
+
+In order to pass parameters to the remote application, it could be useful to have a new resource type for that.
+
 == Evolutive virtio dev features ==
 
 Currently, field for virtio dev features is 32 bits in rsc table.
