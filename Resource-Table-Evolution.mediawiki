@@ -31,7 +31,8 @@ However, some virtio dev now have bits > 32 bit.
 == Trace evolution ==
 Improve the trace mechanism to increase depth. 
 
-= Enhancement (to determine the need) =
+= Enhancement =
+To confirm a need...
 == Define resource table ownership ==
 The resource table has to be managed by only one core, the master.
 To break the master slave relationship, a field that define the ownership of the resource table, could be added
