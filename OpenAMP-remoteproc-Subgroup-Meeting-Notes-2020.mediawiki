@@ -6,6 +6,91 @@ The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 == Agenda ==
 * Review of Mathieu's pending patch list
 * Is Firmware compatibility across Kernel versions a value statement for OpenAMP?
+== Attendees ==
+
+Bill Mills, Arun, B Levinsky, Ed Mooring, Etsam Anjum, Mattieu Poirier, Nathalie,
+Arnaud Pouliquen, Loic Pallardy
+
+== Notes ==
+
+BM: Topics:
+•	Discuss patches that Mathieu mentioned on the mailing list
+•	Evolution of the resource table. Immediate need is for 64-bit resources and addresses. this brings up a meta topic - how much do we value forward and backward compatibility across kernel versions?
+
+=== Mathieu's patch list review ===
+MP: Mailing list since Nov - have noticed some trends. Would like to discuss those after looking at patches that are worthy of attention. Have a list of 6 patch sets. If there are others please bring to my attention.
+
+OMAP remote proc - has seen a fair amount of revision. Sumant/Andrew Davis have commented on previous version. Now need to Ack or comment further. No action from MP and Bjorn until TI have had a look.  
+BM: I’ll ping them to do that. 
+MP: Would also be good if ST could try on their board and show that they aren’t breaking anything.
+
+MP: Clement provided patch set to notify IDs(?). Consensus that it introduced jeopardy in stability. Need to wait for new resource table. Still open or someone working on this.
+BM: Started a wiki page organised in 2 areas. What do we need and proposals for mechanisms for new resource table. Want to get consensus. If FW requires 64 bit addresses case is black and white. Not all enhancements so black and white.
+MP: Would like to go back in the code and see what the kernel is doing right now. More research to be done on this.
+BM: Likely that we’ll need to come up with a resource table v2. Don’t want to see a succession. Would like to see FW able to publish multiple resource tables. 
+AP: Just added some ST requirements in the wiki page. Split into needs and enhancements. 
+
+MP: Patch set to get MTU size. 
+AP: Allow to get maximum transmission size mainly for virtio support. Would like to have API and then restart around client.
+LP: Proposal was to have tty flow control. Bjorn would like to see some RPmsg flow control to avoid that one client consumes all the buffers. ttyrpmsg client upstream is ongoing in ST. 
+MP: Suggest to do a respin of MTU as it is with Suman’s ack on it. Leave the rpmsg tty driver out of it. Can have the conversation at Connect with Bjorn. Seems to be a good way to proceed.
+BM: Thought we were already fixed 512 byte messages?
+LP: Fixed today but there was a proposal to be able to customize the size of the buffers. Sent a proposal years ago but it was a long discussion. Bjorn would like to not have a fixed size or fixed table of buffers. Not going right direction for zero copy.
+MP: Max buffer size is still 512 in the code. 
+AP: Also a 16 byte header. Client is not aware of it. With this API for the virtio - virtio decides the size.
+MP: Glink for QC does that. 
+
+MP: Patch set from Loic - support for coprocessor loaded and booted before kernel. Think need Suman etc from TI to build consensus. BillM - could you pass the message along. 
+BM: Believe he looked at it and said it was Ok.
+LP: Yes discussed at Connect and did a review with Suman and discussed with Bjorn. Changed the name of the feature to “pre-loaded”. Propose to send a new version with same content  but add ST remoteproc driver to show how it’s used. Will do that as soon as RC1 proposed. All questions from Bjorn were answered on series 1 & 2. 
+MP: Having Suman explicitly ack this will go a long way.
+
+MP: 64-bit ELS support in ELF loader. If in favour of it, please ack it, otherwise propose something else. Believe Clement has achieved good balance. Have asked Clement to respin version for when 5.6 RC1 comes out. 
+BM: Will take the action.
+AP: Tested with coprocessor. Can test latest version.
+LP: Maybe some people from Xilinx can test since they have 64-bit support.
+
+MP: Patchset for post mortem debug support. Some shortcomings with it and work is moving forward on this after some conversations. 
+
+MP: Don’t see any QC-specific patch sets. Believe there are people on Code Aurora that can review them.
+Are there any other patch sets that people want to raise.
+
+AP: Patch set giving something more dynamic for “service name”. Suman also sent a patch related to services. Implements an ops to be able to respond to a service name dynamically. Allows to have some sub-services for instance on a serial virtual link. 
+MP: this is an older patch set?
+AP: Yes
+MP: Respin a new patch set with some of the topics that were agreed on - then start working on it.
+AP: Will reply to it.
+
+BM: Like to have a less than 10 minute discussion - how do we want to keep this (patch set tracking) going. Do it once a quarter? Try to track it weekly? Collect a staging tree? 
+MP: Doing this every couple of months would be a worthy exercise. Don’t want to track it on the wiki. Staging tree - would like to talk to Bjorn about me keeping a tree with patches that we think are ready for mainlining. Would people like to see it.
+BM: Think it’s useful to have one place to go to. Also for all the dumb ideas/hacks.
+MP: Trees exist in TI and ST. Pointing to them in a wiki would suffice.
+BM: They’re consumable but not by a casual user.
+
+EM: Xilinx has a similar tree - it requires some dedicated attention to do something. Trying to get back to making building a tree with reasonable openAMP infrastructure easier. Need it for Linaro work as well.
+BM: Have tried to go through Xilinx tree and it’s not easy to find things (like TI tree).
+EM: Long way to being able to type ‘configure’ or ‘make’ and have a tree with OpenAMP in it.
+
+BM: Forward and backward compatibility. We want old firmware to work with new kernels. 
+MP: Think that’s feasible.
+BM: How real a problem if new firmware may get used with a vendor kernel (new features) and a stable Debian kernel (old features)
+MP: We want to support this?
+EM: How old? Do we want to go Intel/IBM route?
+BM: No, make improvements. Latest tree but also has to work with Debian stable that is 2 years old. Do we use lowest common denominator? Could have 2 resource tables or resource entries. Not sure how practical to support 3.18. Could say we want to support 5.4 and anything newer for the next 6 years.
+MP: Old way of doing things has to be present in the FW as well as the new way. Depends on what we want to do as a community.
+BM: could have lowest common denominator and bring shiny new version.
+AP: If we add new section to resource table for new version. If we name it kernel can load the old or the table with the new section. Means you have to embed both in the FW.
+BM: Think it’s a good mechanism.
+MP: Make it up to people to embed it or not in their firmware as they want. 
+
+AOB
+
+EA: Want to know about the release schedule for OpenAMP
+EM: Arnaud and I are in the process of getting out 2020.01 interim release incorporating safe changes and then get us back to regular .04 and .10 releases. 
+EA: Any date in mind?
+EM: Either today or tomorrow. Going around final details of changes to some of the Xilinx demos. Release tag not yet created.
+AP: Branch associated to the release exists - 2020.01
+BM: Will meet again in 2 weeks.
 
 = 2020-01-16 = 
 == Agenda ==
