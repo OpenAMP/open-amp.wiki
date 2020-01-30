@@ -11,4 +11,45 @@ The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 == Agenda ==
 * Progress on resource tables?
 * Progress on CI?
-* Progress on kernel staging?
+* Status of Release of open-amp and libmetal libraries
+* Progress on kernel staging?, none
+
+== Attendees: ==
+Don Harbin, Mathieu Poirier, Bill Mills, Tomas Evensen, Arun Bala, Clement Legar, Dan Milea, Ed Mooring, Nathalie C. Chan King Choy, 
+
+== Minutes: ==
+*	Arun Bala - Xilinx first time joining.
+*	Progress on staging tree / Resource table
+** None, Bill to create wiki page and others to comment
+*	Ed published readme to rebuild QEMU software, Bill got this to build.  Steps for CI?
+**	Ed: Would like further requirements. Also working with LITE. Want to dive into OpenAMP w/o hardware. Working with Paul Sakalokski on LAVA integration in LITE.
+**  Bill would like to see LITE and OpenAMP efforts in this be a bit more open and colabrative instead of making Ed play man in the middle all the time.
+**	Won't likely get Paul S to join this mail list
+*	Making OpenAMP release
+**	Arno and Ed actively working on this.  Tag teaming.  Agreed on content, tagging strategy, and release notes.  Will put out an RC1 in a couple of weeks.
+**	Just cleaning up and testing, no new major features.
+**	Want a 2020.01 (existing process) that is catch-up.  A lot depends upon SC Group wishes around process changes.
+**	Ed/Arno talking 1:1 - will use old mailing list once RC's begin.
+***	Bill: Plan to retire old list.
+***	Ed: 2020.04 will be using the new process
+**	Can we use the new mail list now?
+***	Ed: Not fast process since entrench in many places. 
+***     Bill and Ed agreed that both lists should be copied for the release process.  Fixing all internal references can wait until 2020.04
+***	Action: Ed to have wiki's point to new mailing list.
+***	Bill: Secondary concern - can we make the process more transparent?  Would like to see conversations occur on the list.
+***	Ed: Sounds ok
+***	Bill: At a minimum, publish release plans to the lists
+***	Action: Ed to publish release plans for RC release to the list (both lists)
+**	Dan M: Notes ... source of release is on github. Instructions were to get the ball rolling on CI. Goal on QEMU is to have a working environment into which code can be written for OpenAMP and run under QEMU.  Code for remote processors can be there too.  Toolchain choices as well (Xilinx and others).
+**	Ed
+***	Build OpenAMP on Linux R5. 
+***	Have a turnkey way to play w/ OpenAMP that's amenable to H/w development.
+***	Bill: First priority - testing OpenAMP Github repo versions.  Simplified build flow. Also need to test w/ upstream kernel w/ minimal patchset that could be rebased for every kernel
+***	Ed agrees.  Mainly want CI loop running.
+***	Bill: Just want to know what's running in the CI loop. Using Xilinx QEMU is ok, but need to test against upstream.  Also need to get to testing on real h/w.
+***	Ed: April-May targeted to get environment set up.
+**	Clement: currently a lot of applications that use ?? and expect Linux ??   
+***	Pre-allocated ID's are defined in stable.  Have mailbox generic description in device tree.  Patch resource table into device tree. A single cluster starts other clusters. Allocate multiple mailboxes ???
+***	Bill: No progress on Wiki page for resource table evolution. Can this be done Clement?  
+***	Action: Yes, Clement will comment on resource table evolution on Wiki once Bill sets up the Wiki
+
