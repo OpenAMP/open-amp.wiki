@@ -71,3 +71,6 @@ Should we add a new resource tied to the vdev one to define a DA and buffer size
 == Traces ==
 The existing tracing mechanism is relying on a circular buffer. The depth of the trace is the size of the buffer as no mechanism exists to extract the traces before overflow. Proposal is to implement trace extraction based on a flip flop buffer with notifications (mailbox notifyID). This would allow the main processor to extract the traces in time to fill its own logs buffer/file.
 The Impact in the resource table would be a new resource structure or the addition of a “trace method” field in existing resource structure. 
+
+== Firmware publishes multiple versions of Resource table ==
+TODO
