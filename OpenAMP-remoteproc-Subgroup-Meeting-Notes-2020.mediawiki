@@ -21,10 +21,12 @@ Don Harbin, Mathieu Poirier, Bill Mills, Tomas Evensen, Arun Bala, Clement Legar
 *	Arun Bala - Xilinx first time joining.
 *	Progress on staging tree / Resource table
 ** None, Bill to create wiki page and others to comment
+=== Progress on CI ===
 *	Ed published readme to rebuild QEMU software, Bill got this to build.  Steps for CI?
 **	Ed: Would like further requirements. Also working with LITE. Want to dive into OpenAMP w/o hardware. Working with Paul Sakalokski on LAVA integration in LITE.
 **  Bill would like to see LITE and OpenAMP efforts in this be a bit more open and colabrative instead of making Ed play man in the middle all the time.
 **	Won't likely get Paul S to join this mail list
+=== Release Status of open-amp and libmetal libraries ===
 *	Making OpenAMP release
 **	Arno and Ed actively working on this.  Tag teaming.  Agreed on content, tagging strategy, and release notes.  Will put out an RC1 in a couple of weeks.
 **	Just cleaning up and testing, no new major features.
@@ -49,9 +51,11 @@ Don Harbin, Mathieu Poirier, Bill Mills, Tomas Evensen, Arun Bala, Clement Legar
 ***	Ed agrees.  Mainly want CI loop running.
 ***	Bill: Just want to know what's running in the CI loop. Using Xilinx QEMU is ok, but need to test against upstream.  Also need to get to testing on real h/w.
 ***	Ed: April-May targeted to get environment set up.
+=== Pre-allocated notify IDs ===
 *	Clement: Pre-allocated notify IDs
 ** currently a lot of applications that use ?? and expect Linux ??   
 **	Pre-allocated ID's are defined in stable.  Have mailbox generic description in device tree.  Patch resource table into device tree. A single cluster starts other clusters. Allocate multiple mailboxes ???
+=== Can we make progress on resource tables? ===
 *	Bill: No progress on Wiki page for resource table evolution. Can this be done Clement?  
 **	Action: Yes, Clement will comment on resource table evolution on Wiki once Bill sets up the Wiki
 
