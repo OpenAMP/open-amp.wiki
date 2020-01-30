@@ -40,7 +40,8 @@ Don Harbin, Mathieu Poirier, Bill Mills, Tomas Evensen, Arun Bala, Clement Legar
 ***	Ed: Sounds ok
 ***	Bill: At a minimum, publish release plans to the lists
 ***	Action: Ed to publish release plans for RC release to the list (both lists)
-**	Dan M: Notes ... source of release is on github. Instructions were to get the ball rolling on CI. Goal on QEMU is to have a working environment into which code can be written for OpenAMP and run under QEMU.  Code for remote processors can be there too.  Toolchain choices as well (Xilinx and others).
+*	Dan M: Questions on Release and CI
+** Notes ... source of release is on github. Instructions were to get the ball rolling on CI. Goal on QEMU is to have a working environment into which code can be written for OpenAMP and run under QEMU.  Code for remote processors can be there too.  Toolchain choices as well (Xilinx and others).
 **	Ed
 ***	Build OpenAMP on Linux R5. 
 ***	Have a turnkey way to play w/ OpenAMP that's amenable to H/w development.
@@ -48,8 +49,9 @@ Don Harbin, Mathieu Poirier, Bill Mills, Tomas Evensen, Arun Bala, Clement Legar
 ***	Ed agrees.  Mainly want CI loop running.
 ***	Bill: Just want to know what's running in the CI loop. Using Xilinx QEMU is ok, but need to test against upstream.  Also need to get to testing on real h/w.
 ***	Ed: April-May targeted to get environment set up.
-**	Clement: currently a lot of applications that use ?? and expect Linux ??   
-***	Pre-allocated ID's are defined in stable.  Have mailbox generic description in device tree.  Patch resource table into device tree. A single cluster starts other clusters. Allocate multiple mailboxes ???
-***	Bill: No progress on Wiki page for resource table evolution. Can this be done Clement?  
-***	Action: Yes, Clement will comment on resource table evolution on Wiki once Bill sets up the Wiki
+*	Clement: Pre-allocated notify IDs
+** currently a lot of applications that use ?? and expect Linux ??   
+**	Pre-allocated ID's are defined in stable.  Have mailbox generic description in device tree.  Patch resource table into device tree. A single cluster starts other clusters. Allocate multiple mailboxes ???
+*	Bill: No progress on Wiki page for resource table evolution. Can this be done Clement?  
+**	Action: Yes, Clement will comment on resource table evolution on Wiki once Bill sets up the Wiki
 
