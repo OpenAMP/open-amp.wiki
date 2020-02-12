@@ -1,0 +1,55 @@
+= 2020-02-11 =
+== Attendees ==
+Arnaud Pouliquen (ST), Clement Leger (Kalray), Ed Mooring (Xilinx), Etsam Anjun (MGC), Grant Likely (Arm), Ioannis Glaropoulos, Mark Grosen (TI), Nathalie Chan King Choy (Xilinx), Sebastien Le Duc, Tomas Evensen (Xilinx), Xiang Xiao (XIaomi),  Maarten Koning (WR), Dan Milea (WR)
+
+Agenda:
+* Design options: native, RPMsg, virtIO drivers
+* Update on isled - in the process of being open-sourced
+* BUD20
+
+== Notes: ==
+
+Biggest app services needs:
+* Remote file access
+* Remote console
+* Proxy ports (e.g. debug)
+* Messaging APIs
+
+'''Topic for discussion:''' instead of implementing these on top of RPMsg, base them on virtIO and [re]use virtIO ethernet devices and drivers
+'''Drawbacks:''' entangling the runtime with an IP stack implementation and virtIO is pretty heavy comparably.
+
+Arnaud P:
+* The number of virtIO devices supported by the h/w would be a limiting factor
+Dan M:
+* RPMsg-based protocol family - AF_RPMSG was a previous effort (circa 2016)
+
+Etsam A:
+* resource constrained systems would benefit from using a proxy implementation instead of virtIO; 
+* the memory footprint would be reduced
+* virtIO introduces a lot of complexity in systems which lack a hypervisor infrastructure
+
+Grant L:
+* virtIO may take a lot of bandwidth on resource constrained h/w
+* proxy makes sense; can use the virtIO protocol as a starting point
+
+Arnaud P:
+* what about systems without shared memory interconnect? 
+* It's possible to have an RPMg implementaiton on top of a serial link
+
+Etsam A:
+* RPMsg is a shim layer which relies heavily on virtIO which is based on shared memory
+* replacing the shared memory transport would require significant effort
+
+Grant L:
+* if RPMsg is used as protocol, it's impossible to detect when/if the other side is restarted
+
+Maarten K:
+* instead of virtio we could create ethernet proxy for isled
+* isled to instantiate a tun/tap driver on Linux and push packets over RPMsg;
+* remote would need a custom driver to process ethernet packets
+
+'''''Identify requirements for RPMsg evolution in the App Services group -> discuss them in the OA remoteproc subgroup'''''
+
+'''BUD20:''' there will be an App services working group at Linaro BUD20 on Wed, March 25, 2020. Schedule to be defined.
+
+
