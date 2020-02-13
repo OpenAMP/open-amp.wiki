@@ -12,15 +12,14 @@ Furthermore, these operating environments can interoperate over a standardized p
 Read more about OpenAMP system considerations [here](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Porting-GuideLine).
 
 To accomplish the above, OpenAMP is divided into the following efforts:
-* A standardization group under the Multicore Association umbrella
+* A standardization group under Linaro Community Projects
   - Standardizing the low-level protocol that allows systems to interact [(more info here)](https://github.com/OpenAMP/open-amp/wiki/RPMsg-Messaging-Protocol)
     - Built on top of [virtio](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-RPMsg-Virtio-Implementation)
   - Standardizing on the user level APIs that allow applications to be portable
     - [RPMSG](https://github.com/OpenAMP/open-amp/wiki/RPMsg-API-Usage)
     - [remoteproc](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Life-Cycle-Management)
   - Standardizing on the low-level [OS/HW abstraction layer](https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Porting-GuideLine) that abstracts the open source implementation from the underlying OS and hardware, simplifying the porting to new environments
-  - Please join the Multicore Association working group (<markus.levy@multicore-association.org>)!
-  - See <http://www.multicore-association.org/workgroup/oamp.php> for more info
+
 * An open source project that implements a clean-room implementation of OpenAMP
   - Runs in multiple environments, see below
   - BSD License
