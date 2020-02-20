@@ -31,6 +31,10 @@
 * Nathalie: Check ahead for quorum for next call
 * All: Send suggestions for next TSC call agenda
 
+== Decisions ==
+* Ed & Arnaud (open-amp & libmetal maintainers) will be the only ones with commit rights to those GitHub repos.  Will continue to use GitHub PR flow for contributions.  Ed & Arnaud should also submit PRs for what they commit.
+* OpenAMP will adopt the Zephyr coding style guidelines
+
 == Notes ==
 * 6 voting members -> Quorum
 ** Ed: Arnaud reported he thinks no one from ST will be able to join
