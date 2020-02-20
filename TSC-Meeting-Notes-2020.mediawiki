@@ -1,3 +1,154 @@
+= 2020-02-20 =
+== Attended ==
+* Bill Mills (TI) - voting member
+* Maarten Koning (WindRiver) - voting member
+* Ioannis Glaropoulos (Nordic) - voting member
+* Etsam Anjum (MGC) - voting member
+* Tomas Evensen (Xilinx) - voting member
+* Grant Likely (Arm) - voting member
+* Ed Mooring (Xilinx)
+* Bruce Ashfield (Xilinx)
+* Nathalie Chan King Choy (Xilinx)
+
+== Proposed Agenda ==
+* Officially voting in a TSC chair
+* Deciding which BUD20 F2F OpenAMP meetings need to be scheduled at a PST-friendly time for call-ins (these will be the last of the day in Budapest)
+* TSC discussion topics for F2F at BUD20 so ppl can decide about travel
+* Should it be TSC or individual work groups who decide & if TSC:
+** Should we use GitHub issues for tracking bugs & upcoming work?
+** Should we use GitHub Pull Requests or mailing list submissions for code contributions?
+* Vote on if we should adopt the Zephyr guidelines for OpenAMP code
+* Remaining time: Continue to go through Ed’s list of governance items that need discussion
+
+== Action Items ==
+* Nathalie: Send out email to ask for TSC chair nominees
+* Ed: Update push access to libmetal & libopenamp to just Ed & Arnaud
+* Ed: Investigate OpenAMP GitHub ownership
+* Nathalie: Ask Bill Fletcher about moving over GitHub repo for website to OpenAMP GitHub instead of OpenAMP Project
+* Nathalie: Put MISRA & functional safety on agenda for next TSC call
+* Bill Mills: write a couple paragraphs on what the policy should be around interface compatibility & send out for review to list
+* Nathalie: schedule next TSC call over email
+* Nathalie: Check ahead for quorum for next call
+* All: Send suggestions for next TSC call agenda
+
+== Notes ==
+* 6 voting members -> Quorum
+** Ed: Arnaud reported he thinks no one from ST will be able to join
+** Nathalie: Vicky answered as Tentative
+* How to select a TSC chair?
+** Tomas OK to continue in acting, but happy if someone else wants to nominate others
+** Do we have any candidates?
+*** Maarten nominates Tomas & multiple seconds
+*** Ioannis: In Zephyr there is some time over email for people to nominate & elect
+*** Tomas proposes we send out email to ask for candidates & either we vote over email or next meeting
+**** Nathalie: Send out email to ask for TSC chair nominees
+* Linaro Connect cancelled.  When to plan F2F?
+** Bill: Maybe backup plan could be to do something around ELC
+** Tomas: That opens up March week for possible System DT sprint
+*** Budapest?
+*** Cambridge?
+** Grant: Hard to have a hacking sprint with another event b/c reduces available time
+** Tomas: Could have other F2Fs (e.g. TSC F2F) co-located with another event since not as much time required
+* Should we use GitHub issues for tracking bugs & upcoming work?  Should we use GitHub Pull Requests or mailing list submissions for code contributions?
+** Ed: 
+*** co-maintainer (Arnaud) is not here
+*** Manju was strongly in favor of email, but is no longer involved in OpenAMP
+*** Would like to pick something & be consistent
+*** We've been continuing to use GitHub PR
+** Tomas: Should it be TSC or individual work groups who decide?
+** Bill: 
+*** Would be good to have it uniform across the different libraries under the same umbrella (kernel still goes by its own rules)
+*** PR model is OK. Even kernel is talking about a more managed methodology, which isn't developed yet.  Could consider using that if/when that is available.
+** Tomas: Should we just continue with GitHub PR then, since Manju not involved?
+** Ed: 8 ppl have push access to Github repositories for libopenamp & libmetal
+*** Arvind, Cyril, Etsam, Wendy, Kumar, Arnaud, Felix R., Ed
+*** So, who has access?  It's not just Ed & Arnaud.
+** Bill: Should just be via maintainers, who also should do PRs
+** Bill: Move to change to have just maintainers having push access & they should use PRs
+** Tomas: Makes sense. Do you think Arnaud will object?
+** Ed: Not likely b/c seems sensible.  Arnaud will be OOO for a week though, starting today.
+** Tomas: 
+*** When we had discussion about maintainers, it was implied that just they would be maintaining & should formalize.
+*** Does anyone object to deciding now?  Can change later if necessary.
+** Bill: Motion: Ed & Arnaud are maintainers of libmetal & libopenamp.  For those 2 repos, they should be the only ones who can commit.  Discipline should be that the maintainers also use PR.
+*** Tomas: Seconded
+*** No objections
+** Ed: Update push access to libmetal & libopenamp to just Ed & Arnaud
+** Bill: Not sure about the other repos besides these 2 & meta-openamp
+** Tomas: System DT is separate
+** Bill: We have OpenAMPProject (just website) and OpenAMP in GitHub
+*** Nathalie: OpenAMPProject created by Kyle for website, so probably should just move to OpenAMP, where everyone else expects OpenAMP stuff.  I get impression Linaro IT is OK with us managing it, since I am able to force merge my PR for website & haven't seen any review of my recent PRs.
+*** Bill: Who "owns" OpenAMP GitHub?  OpenAMP Community Project? Xilinx? Is there a notion of ownership?
+*** Ed: Investigate OpenAMP GitHub ownership
+*** Tomas: If it's owned by Xilinx, makes sense to move ownership over to community project
+** Bill: What about website?
+*** Nathalie: Ask Bill Fletcher about moving over GitHub repo for website to OpenAMP GitHub instead of OpenAMP Project
+* Vote on if we should adopt the Zephyr guidelines for OpenAMP code
+** Bill: How much work would it be to conform?
+** Nathalie: Believe Arnaud reported last call that he ran checkpatch & thought it's not far off
+** Ioannis: checkpatch CI?
+** Ed: He corrected 21 violations
+** Ioannis: Would expect 100s, which should still be OK
+** <nathalie lost connection>
+** Ioannis: Is the result logged somewhere?
+** Bill: Zephyr only has 1 circumstance to use spaces, otherwise tabs
+** Ioannis: Checkpatch enforces.  Use tabs.
+** Ed: Arnaud's PR for correcting the violations hasn't been merged yet
+** Tomas: There was coding style & we decided to separate out MISRA
+** Ioannis: 
+*** Yes, should separate those discussions.  
+*** What's plan to enforce the guidelines?  Run checkpatch in CI?
+** Ed: 
+*** Would like to have checkpatch integrated into GitHub flow
+*** Having PR rejected might be overkill
+** Ioannis:
+*** For new contributors, better if they just get red mark asking to fix, instead of being stopped altogether
+** Ed:
+*** CI not 100% yet for GitHub - OpenAMP long build time
+*** Have OpenAMP being tested in LAVA.  Could put checkpatch in this flow.
+** Tomas: Etsam, you guys were pushing for a common coding style. Zephyr OK with you?
+** Etsam: OK w/ Zephyr coding standard
+** Tomas: Had discussed before & announced plan to vote this week & have quorum, so let's proceed
+** Tomas: Motion to use Zephyr coding standard per Zephyr project.org documentation
+*** Maarten: Seconded
+*** No objections
+* MISRA & functional safety
+** Tomas: Are we ready to have that discussion?  Prefer to have Stefano present b/c he's been looking into that on Xilinx team
+** Bill: Think it's a need for the code base
+** Nathalie: Put this on agenda for next TSC call
+* Looking at Ed's list
+** API Compatibility policy
+*** Ed: When we change the interface, how long must we keep backward compatibility?  Do we give new interface with new name & keep old interface?
+*** Tomas: Good to define the process & not based on what maintainer decides for a given change
+*** Ed: Was not well addressed before this
+*** Tomas: Beyond APIs, e.g. virtio protocol
+*** Ed: Yes
+*** Etsam: We have 2 kinds of API in OpenAMP code base for remoteproc & for rpmessage communication
+**** Rpmessage APIs: Should conform to what is in Linux upstream
+**** Remoteproc: Specific to what was designed in OpenAMP code base
+**** Are you asking about moving from 1 version of OpenAMP to the other, or where driving the standard from?
+*** Ed: Also libmetal
+*** Etsam: libmetal-openamp interface should stay same when migrating from 1 version to another
+*** Tomas: We don't have consistent interfaces to userspace, RTOS & Linux kernel
+*** Ed: There are things where we present an interface, there are proposals to change bits.  What is policy for how we do that?  There are outstanding PRs that just change interface of a function w/ an existing name.  Have gut feeling, but want to spell out formally.
+*** Tomas: Should have a process, e.g. change name & keep old & deprecate for a while
+*** Etsam: If open-amp & libmetal APIs, should have this discussion in openamp-rp subgroup call.  Agree need some criteria.  Need to know what is guiding principle to create API & maintain it.
+*** Tomas: TSC can decide that the relevant working group has to make a decision & not just maintainer.
+*** Bill: Agree TSC should define a policy & can discuss how to handle in openamp-rp
+*** Etsam: Agree
+*** Bill: Even greater need to maintain compatibility @ protocol level.  Where possible, should maintain backward compatibility.
+*** Tomas: Should call it interface compatibility
+*** Bill: Expect protocol compatibility to be more stringent & longer lasting
+*** Etsam: Agree & another dimension.  Rpmessage API try to support what's in Linux upstream.  So have to depend on Linux side.  
+*** Bill: It's a topic for discussion in rp call if that is an important goal for libmetal & openamp library.  It was a good starting point to not invent something new.  It's not a high value goal to keep to kernel way b/c we are doing something different
+*** Tomas: Who wants to write a couple paragraphs on what the policy should be, for everyone to review?
+*** Bill: Volunteering.  Does anyone know a good reference that we could pull from?  Will check Zephyr.
+**** Bill: write a couple paragraphs on what the policy should be around interface compatibility & send out for review to list
+* When to have next TSC meeting?  About 1 month from now.
+** Nathalie: schedule next TSC call over email
+** Nathalie: Check ahead for quorum for next call
+** All: Send suggestions for next TSC call agenda
+		
 = 2020-01-17 =
 
 == Attended: ==
