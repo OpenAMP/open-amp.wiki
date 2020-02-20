@@ -70,9 +70,9 @@
 ** Tomas: 
 *** When we had discussion about maintainers, it was implied that just they would be maintaining & should formalize.
 *** Does anyone object to deciding now?  Can change later if necessary.
-** Bill: Motion: Ed & Arnaud are maintainers of libmetal & libopenamp.  For those 2 repos, they should be the only ones who can commit.  Discipline should be that the maintainers also use PR.
-*** Tomas: Seconded
-*** No objections
+** '''Bill: Motion: Ed & Arnaud are maintainers of libmetal & libopenamp.  For those 2 repos, they should be the only ones who can commit.  Discipline should be that the maintainers also use PR.'''
+*** '''Tomas: Seconded'''
+*** '''No objections'''
 ** Ed: Update push access to libmetal & libopenamp to just Ed & Arnaud
 ** Bill: Not sure about the other repos besides these 2 & meta-openamp
 ** Tomas: System DT is separate
@@ -109,9 +109,9 @@
 ** Tomas: Etsam, you guys were pushing for a common coding style. Zephyr OK with you?
 ** Etsam: OK w/ Zephyr coding standard
 ** Tomas: Had discussed before & announced plan to vote this week & have quorum, so let's proceed
-** Tomas: Motion to use Zephyr coding standard per Zephyr project.org documentation
-*** Maarten: Seconded
-*** No objections
+** '''Tomas: Motion to use Zephyr coding standard per Zephyr project.org documentation'''
+*** '''Maarten: Seconded'''
+*** '''No objections'''
 * MISRA & functional safety
 ** Tomas: Are we ready to have that discussion?  Prefer to have Stefano present b/c he's been looking into that on Xilinx team
 ** Bill: Think it's a need for the code base
