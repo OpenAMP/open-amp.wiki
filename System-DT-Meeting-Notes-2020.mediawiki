@@ -1,3 +1,170 @@
+= 2020-Feb-13 =
+== Attended: ==
+* Loic Pallardy (ST), Mark Dapoz, Rob Herring, Tomas, Stefano Stabellini, Dan Milea, Ed Mooring, Ilias Apalodimas, Joakim Bech, Nathalie Chan King Choy, Pierre (Kalray), Dan Driscoll, Grant Likely (Arm), Dan Milea, krzysztofkepa
+
+== Action items ==
+* Stefano: review memory & reserved memory to make sure it's consistent
+* Tomas/Stefano: We should add FAQ to the System DT write-up
+* Tomas: Ask Bruce to send out Lopper more widely, even if draft, soon
+* Tomas: Drive documenting Xilinx internal discussion on firewalls & share
+* All: Please share your ideas & then we can discuss a proposal
+* Nathalie: Put on next call agenda to continue to discuss configuration lifecycle next meeting
+
+== Notes ==
+* Stefano & Tomas wrote a doc to explain what System DT is about concisely & the use cases & sent to list
+** How does concept of default view benefit the use cases or not?  What is the relation between them?
+** What is missing & can anything be explained better?
+** It's a great way to start b/c lots of scattered concepts in System DT. This is 1st attempt to explain how they come together
+* Rob: Have not had a chance to go through it
+* Stefano: What do you think should be covered in the doc @ high level?
+** We have use cases
+** We have interrupts description
+** We have execution domain explanation
+** How chosen & config properties 
+** How to describe multiple heterogeneous CPU clusters
+** Memory & Reserved memory
+*** Stefano: review memory & reserved memory to make sure it's consistent
+** Tomas/Stefano: We should add FAQ to the System DT write-up
+*** How do we do XYZ?
+*** How do you add a new device?
+*** How do you add protection?
+*** How do you deal w/ interrupt that's only accessible from one?
+** Stefano: We do get some good Qs that come up & good to address them
+* Tomas: Hasn't been clear that System DT can be used in multiple ways
+** Host-only tool & shouldn't have to change anything w/ client & just split it up. Linux doesn't have to worry about it.
+** Grant's point that maybe it should be readable directly from Linux -> Default, which has some other interesting properties & makes it easier to put into description of Device Trees
+** Need to look at these 2 cases separately
+*** Let's start with host-only b/c less impact
+*** Make sure it's backward compatible
+** What do others think?
+** Dan Driscoll: Makes sense to me. Then System DT is available & has some tooling around it & Linux uses what's generated from the System DT?
+** Tomas: Still want to make sure Linux won't choke on a System DT
+** Mark Dapoz: Combined system one is useful for Hypervisor case. Don't have to be backwards compatible with Linux in that case
+** Dan D: Yes, we've done @ Mentor, but it was proprietary. World prefer solution created outside.
+* Mark Dapoz: WR same way & prune it down. In the tooling good if we can do it.  Haven't seen any good UI tooling to do this. Very hard to express in text. Need a graphical visualization.
+** Rob: Are any of these tools public?  
+** Mark: Don't think any tools exist
+** Tomas: Bruce working on Lopper & sent out to some ppl.  Intent is to make it available
+*** Tomas: Ask Bruce to send out Lopper more widely, even if draft, soon
+*** Initially, need to work out the text format before we get to the graphical tooling
+** Stefano: Have way to assign devices thru DT in Xen.  Too difficult for users.
+** Grant had to drop off approx here due to conflict
+** Dan D: 
+*** Agree we need textual definition nailed down B4 tools. We had evolving content internally & the tools had hard time to keep up
+*** Graphical side is very hard.  Partitioning is hard without impact to guests.  Hard to solve even with tool.  SW change often needed to support the tools. 
+** Tomas:
+*** Should make sure even if we have Python-like tool that we have a C/C++ version that we can read with libfdt & can do runtime tooling as well
+*** Lopper is Python on top of dtc & libfdt
+*** Can have different data-driven back-end plug-ins
+**** Have DT back-end that can prune for 1 or multiple domains
+**** Will have RTOS back-end for #defines that can compile in
+**** Will have one for Xilinx firmware
+** Dan D: Will Lopper get open sourced? When?
+** Tomas: Yes.  TBD under what project.  Flexible.  Don't want it to be just a Xilinx thing.  
+** Dan D: We agree with path forward with System DT & held off on our tool development in this area. Maybe there are things we can contribute to help progress Lopper.
+* Loic: Question about access for assigning peripherals to a domain. May be difficult for end user. 
+** Could be shared: GPU banks, some clocks, certain IP
+** e.g. U-Boot, then kernel
+** What about big firewall definitions -> which processor can access or not?
+*** You need a table to configure your firewall for peripheral access & memory firewall
+*** You need a DT node indicating how the peripherals are accessible & secure/non-secure side
+*** If you want to verify access, you can look at this table & not duplicate info in your domain
+** Tomas: In the domain description, you are specifying what memory you are using (might be shared w/ other domains), what devices you're accessing (some might be unique via indirect bus)
+*** List serves 2 purposes & need to differentiate. Started internal discussion & should start external
+*** Access list so Lopper can prune tree & throw away what's not needed for 1 domain.  Doesn't by itself protect any memory or devices.
+*** In our devices, we have HW registers that protect regions & devices from other bus masters
+*** Usually you have a more limited set of those protections
+**** 1:1 mapping
+***** In 1 domain & not shared -> should be protected
+***** We don't have enough HW to protect everything from everything else
+***** But also maybe you want to allow peek/poke
+**** You have a domain that's more robust & maybe you need to safety certify it or need more security
+***** Maybe can add attribute that says if it's not explicitly shared, then set up protection/firewall
+***** Was at high level what we were thinking, but still discussing
+**** At more fine grained level, for things we include in domain, be able to override
+***** Allow access even if not explicitly protected
+**** Domain specification allocation & not spread out for different devices & memories
+***** Would mean config info not all in one place
+** Loic: 
+*** You need all the info for peripherals in 1 place b/c usually have 1 large firewall. Same from memories.
+*** What you describe is only understood by Lopper.  If we come back to Grant's requirement for kernel to be able to understand.  
+** Tomas: If you send unaltered system DT to Linux, it sees everything unless on an indirect bus. My internal model is that Linux is the master & allocates stuff to the other processors.  So, if we add features to Linux in conjunction with remoteproc
+** Loic: Disagree. Linux won't be master for firewall management.  Might be Cortex-A with TF-A/OP-TEE.  Might have dedicated co-processor in charge of security that applies rules & then boot Linux.
+** Stefano: If you have full system DT to platform config processor.  Firmware comes up & configures.  Similarly, hypervisor coming up & Setting up protection for each domain.  If bus firewall already configured & Linux or other OS boots up, maybe not a good idea to pass it a system DT.
+*** Spec POV vs. Use-case POV
+** Rob: You can have both use cases
+*** Secure world has done some partitioning & Linux can do further partitioning or it gets what's partitioned
+** Stefano: Example of how that will work on Xilinx
+*** Firmware configures the whole platform & give System DT to it & it configures bus firewall, etc.
+*** Start cortex-A and Xen will do further partitioning
+*** I don't think it's a great idea to tell Xen everything incl. what it can't access b/c outside its realm
+*** At runtime DT should describe what each part should care about
+*** Last leaf of the tree will only see normal DT by then
+** Rob: So you're arguing there is no host tool?  Secure world gets the whole thing & strips out.
+** Dan Driscoll: You can do either way & define the partitioning up front
+** Rob: The one to worry about is doing it at runtime. If you can do it at runtime you can do it at build time
+** Tomas: Firmware doesn't have RAM or resources. Can read DT, but can do on tools side. Or, if you have more dynamic
+** Rob: Host tool might not at runtime, but if it works at runtime then will work at build time
+** Loic: Think runtime tool will be too heavy to implement in TF-A or small FSBL
+** Rob: But you're suggesting firewall binding, which is runtime
+** Loic: For me, what's described in domain w/ access, can't imagine TF-A to create & setup the firewall
+** Tomas: For us, Lopper to create table for firmware
+** Stefano: Advantage of generating table - description can also work for hypervisors & different privilege levels.  Could cover simply.  If we have a well-written but just bus firewall, then not as flexible.  Maybe could write it so could be read by Lopper or other tools.
+** Stefano: Don’t imagine that we will pass full System DT to little firmware with tiny memory
+** Tomas: Want system to be flexible enough if you have powerful system that can be dynamic, or have tool that helps you do it statically for low-resource processors
+* Dan D: 
+** Shared devices in AMP configuration without hypervisor. Need co-operative understanding between drivers & OS.  
+** This area is problematic to us
+** How to annotate DT node what this means to device driver
+** Rob: Doesn’t the HW have to be designed for sharing, so it's implied
+** Yes & no.  Lots of cases where … [lost audio]
+** Rob: IIC bus with spin lock to arbitrate bus
+** Tomas: Normally, you don't share devices. There should be a way to do it in spec.  It's still a contract between devices. Don't think have to specify at this level.
+** Stefano: This falls into difficult corner cases.
+*** Case where need to show different description if it is/isn't host node
+*** Don't have to start on day 1 with this
+** Mark:
+*** They may get the device but someone else may own the interrupt controller
+*** Do we need a way of describing that
+** Dan D: 
+*** It's a complex problem that comes up for us when no hypervisor available
+*** Curious: If looking into if there a way to address that?
+*** We have to modify the OS to handle as needed & it's painful to do for every use case
+** Mark
+*** Anything outside of regular memory gets complicated fast
+** Tomas
+*** Could have Lopper spit out a warning if a device is shared
+*** If you have that problem, the format itself doesn't preclude sharing
+*** Maybe just need more hints to the driver - add-on
+** Dan D
+*** Need some mechanism to tell end user they are sharing a device & implications
+*** Otherwise end user assumes it will just work when they share a device
+** Tomas
+*** Maybe this is something you address later for end user when you have a GUI
+* Tomas: Back to Loic's firewall Q
+** Tomas: Drive documenting Xilinx internal discussion on firewalls & share
+** All: Please share your ideas & then we can discuss a proposal
+* Loic: Configuration lifecycle
+** System DT will generate 1 time (Lopper)
+** So have series of DTB
+** So if don't have right updates (kernel w/ new DTB not aligned with firmware one) then can have incorrect access set up
+** Maybe can have U-Boot or kernel that is checking configurations are aligned
+** DTE have some discussions around that
+** Consistency of global system configuration is important
+** Stefano: Overall intent is to make DT more & more stable
+*** We all know problem you described still exists
+*** Would like the problem to go away over time as we make more stable
+*** Do we need to add specific version to parts of it to ameliorate the situation?  Hoping DT stability will be good enough so we don't need to do it
+*** Loic: Not DT compatibility issue, but customer not updating it properly on the product b/c of async updates.  
+** Agree it's good policy for update OTA, but can imagine something goes wrong: Firmware updated & old Linux images
+** Should it be Bootloader that updates DT at runtime?
+** Since system DT will generate several configurations, have question regarding lifecycle
+** Stefano: Master for original info is the original DT input to Lopper. Then everything else falls from there.
+** Tomas: But good Q on how you keep things in sync w/ different teams.  Customers will screw up.
+** Loic; Need a way to mention to customer when they update, impact of using partial vs full image
+** Nathalie: Put on next call agenda to continue to discuss configuration lifecycle next meeting
+** Tomas: We've all had issues with DT coming from all over the place & not generated in nice fashion, even when you have the tools available
+
 = 2020-Jan-22 =
 == Attended: ==
 Joakim Bech, Tomas Evensen, Ilias, Rob Herring, Mathieu Poirier, Stefano Stabellini, Ed Mooring, Mark Dapoz, Nathalie Chan King Choy, Bruce Ashfield, Loic Pallardy (ST), Etsam Anjum (MGC), Dan Driscoll, Saravanna Kannan (Google)
