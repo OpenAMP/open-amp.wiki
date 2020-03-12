@@ -10,6 +10,62 @@ The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 * Strawman poll about face 2 face in next 3 to 6 months
 * Other items
 
+
+== Attendees: ==
+Don, Bill(TI), Mathieu(Linaro), Suman Ana(TI), 
+Arnaud Pouliquen(ST),  Clement Leger(Kalray), Loic Pallardy(ST), Prasad Sodagudi(Qualcomm), Etsam Anjum (MGC), 
+
+== Minutes: ==
+=== Linux mail list activity review ===
+*	MP: Review
+*	More than 15 active patchsets on the mailing list. Split into categories (waiting for new revisions, to be reviewed by MP or Bjorn, under discussion).  
+*	MP to be reviewed
+**	Kick method review
+**	Fix memory region support. Arnaud to review and test this 
+**	Bjorn - panic handling, needs Arnaud and MP review.  Suman will look at as well.
+**	New from Qualcomm - protection domain restarts - Bjorn to review this one.
+*	MP Under discussions
+**	Late Attach: MP RFC coming out as soon as today.  Re-branding as "Synchronization between MCU's already running."
+**      MP: Ben L. Xilinx - R5 remote proc support.  Conversations in progress with some rework required to conform to structure used by multiple vendors.  No showstopper, just refactoring.
+**	MP:  Need help reviewing - Wildcard matching for name service.  Can Suman review?  
+*** Suman: Not yet but will review over the next few days.
+**	MP: RFC from Loic - crash processor recovery.  Being discussed in Alex Elder race condition patchset and MP Late attach patchset.  Likely need to find a different way to fix than what Alex is doing. 
+**	Bill: Bjorn's panic handling relate?  MP: No different areas of the code
+***	MP: Bjorn's patchset related to collection of data, Loic's related to sequencing & mechanism to trigger the recovery of a crashed processor.
+**	MP: Assume disable of recovery mode done in platform driver.  Loic: Correct, not done thru debugfs
+**	MP: Lots of people need to review this use case to make sure we cover the use cases.
+*	MP to talk w/ Bjorn to split patchload to review. Need this to be more efficient with the outstanding number of patchsets to review
+*	Arnaud:  Working on VDEV in Resource Table vs DeviceTree.  Continue to test with different memory configurations.  ** MP: This is good so that don't have to embed in device table.   Arnaud: uses bind/unbind of drivers more effectivly. 
+**	Loic: Can Arnaud send out an RFC for review? Need to make sure compliant w/ all hardware. 
+**	MP: Need to support legacy, but sounds ok.
+===	OpenAMP/Libmetal status, Arnuad ===
+*	Arnaud - one update. Support changing the size of rpmsg  status and easier method to configure it. 
+** Today only a readme - need to define a way to add documentation. 
+*  Brings up a good topic for TSC, how should we do documentation related to the library.  A wiki?  Or another way for contributors to update docs. 
+**	Bill: Similar topic on protocol spec.  Best handled w/ markdown .
+*	Arnaud - decided to stay on github. Need to discuss w/ Ed to add checkpatch integration into github pull request. 
+*	Bill: Have a list of things to get in for April 04 release?
+**	Arnaud: zero copy - need validation capabilities for this feature. Will be main contribution. rpmsg size as well.  ** Also a proposal (from Nordic?) to pass some coverity tests - no status on this.  Bill expects this from Zephyr as well
+*	Arnaud: Waiting for a year for Kumar to review some zephyr work.  
+* Arnaud: also work to integrate into the Arduino framework.
+*	Also an NXP patch w/o resource table.  Linux-zephyr communication w/ resource table, RTOS/RTOS communication with out resource table.
+* Estam: Will the rpmsg size configuration be supported on Linux?
+** Arnaud, no this does not address the Linux side.  someone (NXP?) had a patch but have not shared yet.
+** Bill: does your vdev rework help for setting rpmsg size on the Linux side?
+** Arnaud, no, at least not the whole story. No more a solution to help memory regions available for rpmsg. Need to add new API to get device address to physical address.
+*	Etsam: Zero copy source?  Arn: From NXP implementation done a few years ago. just re-enabling it
+*	Etsam: Ed discussed large buffers for rpmsg in user space. Plans?  Arn: No plans.  Arnaud wondering how much we should put into the existing OpenAMP lib repo.  Should we have the big buffer handling (and Linux side) in this same repo or move to a new one?  A discussion that needs to be had in TSC.
+=== Bill: OpenAMP CI - no updates this week. ===
+=== Face to Face meeting Strawman ===	
+* MP: Test water on F2F  in next 3-6 months 
+* Bill: Prohibitions on such are likely going to make this unlikely.  Impractical to plan for a F2F.  Evaluate in the fall.
+* MP, agreed, no desents
+*	ELC in fall or Plumbers in August, but monitor this and revisit this summer.
+=== Other items ===
+*	Prasad: RAM dumps concern. Migrating to remoteproc. Seeing core dump - no synchronization and can fail in low memory situation. Any tools/apps that require this method from remote proce. Arm AP side.    MP: See remoteproc panic patchset.  Prasad: When subsystem crashes, recovery info in vmalloc area.   Arnaud: After getting dump, app can restart.  Prasad: Why no user space app reading this dump?  Arnaud: ST has a demon that ???.  Not triggered by event, but polling.  * Loic: Need an action from User space to restart co-processor.  Missing today.    Prasad to follow up w/ Bjorn. 
+* MP: suggested to look at the rpmsg_char driver as he expects the application would get notified if the underlining reportproc dies.
+**	https://elixir.bootlin.com/linux/latest/source/drivers/rpmsg/rpmsg_char.c
+
 = 2020-02-27 =
 == Attendees ==
 Don, Bill, Mathieu, Nathalie Chan King Choy, Prasad Sodagudi (Qualcomm), Siddharth Gupta(Qualcomm), Clement Legar(Kalray), Ed Mooring,  Stefano Stabellini, Etsam Anjum(MGC), Loic Pallardy(ST), Suman Anna(TI)
