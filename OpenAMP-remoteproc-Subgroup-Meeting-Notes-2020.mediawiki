@@ -7,6 +7,8 @@ The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 * Review Linux kernel activity
 * Review open-amp library and Libmetal activity
 * Review OpenAMP CI status / activity
+* Strawman poll about face 2 face in next 3 to 6 months
+* Other items
 
 = 2020-02-27 =
 == Attendees ==
