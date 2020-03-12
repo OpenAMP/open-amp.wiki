@@ -9,10 +9,10 @@ The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 * Review OpenAMP CI status / activity
 
 = 2020-02-27 =
-Attendees:  
+== Attendees ==
 Don, Bill, Mathieu, Nathalie Chan King Choy, Prasad Sodagudi (Qualcomm), Siddharth Gupta(Qualcomm), Clement Legar(Kalray), Ed Mooring,  Stefano Stabellini, Etsam Anjum(MGC), Loic Pallardy(ST), Suman Anna(TI)
 
-Minutes:
+== Minutes ==
 *	Standing Item: Patch summary status
 **	Coming up is work from Loic.  Work that he and Arnaud doing for Late Attach using conditional statements in platform code.  Leads to same patterns - Bjorn wants that reduced. 
 ***	Last submission to list from Arnaud.  
@@ -52,12 +52,13 @@ Minutes:
 
 = 2020-02-13 = 
 == Agenda ==
-* -->your input here<-- :)
+
 
 = 2020-01-30 = 
 == Agenda ==
 * Review of Mathieu's pending patch list
 * Is Firmware compatibility across Kernel versions a value statement for OpenAMP?
+
 == Attendees ==
 
 Bill Mills, Arun, B Levinsky, Ed Mooring, Etsam Anjum, Mattieu Poirier, Nathalie,
