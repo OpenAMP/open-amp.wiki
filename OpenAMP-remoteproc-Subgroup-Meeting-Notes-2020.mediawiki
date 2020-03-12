@@ -52,7 +52,60 @@ Don, Bill, Mathieu, Nathalie Chan King Choy, Prasad Sodagudi (Qualcomm), Siddhar
 
 = 2020-02-13 = 
 == Agenda ==
+Attendees: Bill Mills, Dan Milea, Loic Pallarday(ST), Nathalie Chan King Choy, Sid, Mathieu Poirier (Linaro), Don Harbin (Linaro), Ed Mooring, Rishabhb(QC), Arnaud Pouliquen, Prasad(QC), Trilok Soni (Qualcomm), Xiang Xiao (Xiaomi), Suman Anna (TI), cleger
 
+== Minutes: ==
+=== Revisiting Resource Table and 64 bit MCU's ===
+*	Matthieu: Idea to update next gen table. Investigated on how this works today - if want to use same names in resource table w/ backward compatibility, then new RT must be added AFTER old RT.  This is constraining. If have to order from oldest to newest not that good.  Option: Spin off RT 2 from RT 1.  Then just add to section header, order independent, and is backward compatible.  
+*	Bill: How does old kernel know to find old table if not first?
+**	MP: Will reuse name for first one - does not change to maintain backward compatibility to old kernels.
+*	Bill: Could have multiple RT's and new kernels could decide which ones to use.
+*	Suman: Supporting multiple different RT's in parallel? RT has a header w/ version - can't just use that?
+**	Bill: Use case to solve is f/w unusable unless know how to process new RT (64 bit).  Old kernels won't know new versions. 
+**	MP: Haven't defined new RT format, just working on new RT introduction.
+**	Bill: Per item version numbers might be overdesigned.  Most cases handled by 2 RT's at most. Old and New.  Then the mechanism could be simple (V1, V2, etc.)
+*	Bill: Likes the idea MP proposed. 
+*	MP: This doesn't modify processes in kernel and tooling is the same, minimum rework.
+*	AP: How to differentiate f/w is a use case to consider. 
+**	MP: If old kernel then won't work. Can only insure b/w compatible by including old tags.
+**	AP: A RT is ??? of f/w.
+**	Bill: going forward could differentiate, but older kernels won't. 
+*	Bill: Any objections on MP's idea?
+**	MP: Contributing code to mail list are best ways forward. This depends on supporting 64 bit MCU's.  Have been exchanging ideas.  Is this higher priority than Late Attach & making rpmsg more robust?  Need to have the priority discussion to determine where MP will contribute.
+**	Bill: rpmsg robustness important.  How big is late attach? 
+**	MP: Late attach part is working ok right now - not controversial.  Still the first step in things to come. Can't do robustness if no late attache - a gateway task to others
+**	LP: Would be nice to test ST patches as well.
+**	MP: Agree, need to get TI approval to move this forward.
+**	Suman to review patches in next 2 weeks. ACTION?
+**	Bill: TI priority - 64 bit important but could handle on own. Getting basic patches and explore robustness are higher priorities.
+**	CL:  Will try to find time to test this out (?)
+**	MP: Good note that CL is already working on 64 bit.   May note be trivial.
+**	Bill:  If have complete 64 bit solution can you point it out CL?  
+**	CL: A github repo but a quick fix. Framework ready to accept 64 bit addresses, backward compatibility is big piece.
+**	MP: Have any addresses using more than 32 bit in size?
+**	CL: Yes.  Went 64 bit. 
+**	Suman: Addresses still in 32 bit for TI.
+**	Bill: QC have 64 bit co-processors coming into play?
+**	QC: No.  Only on app side, don't use remoteproc on the dsp side.  Interest is loading DSP's and managing state side.  Only use remote proc on app side. 
+**	ACTION: Trilok to check on need for 64 bit on device side of remoteproc.  Sounds like "no"
+===	Release update Arnaud / Ed ===
+*	Ed: 20.20.01 is a catch up release. will go to .04 and .10 releases. A number of changes accepted on kernel side that need accepted on openAMP side.  Would like to target .04 if can get test tooling in place. Though Xiaomi would provide samples to test
+*	ACTION Xiang Xiamo to provide test cases in next month.
+*	Arnaud: Also need to clean up pull requests. 
+*	Arnaud: any new development is welcome.
+*	Bill: Any way in github to target a release like .04?
+*	Ed: SC discussion - github flow vs kernel mail list flow?
+	
+===	Kernel Late attach? Trilok ===
+*	Bill: A topic and mailing list patches going around
+*	Mathieu: Conversation heavy on mailing list
+*	Trilok wants to discuss use case
+*	Trilok: Talkng w/ Bjorn, and have in house solution.  Been using for all DSP's.  See need to boot DSP early on. Certification requirements as well.  Other use cases like charging.  Currently 2 subsystems.  Want to align from internal solution to community.
+*	MP: Even if no patches right away, reviewing current solutions and feeding back what won't work will go a long way.  Use remote proc mailing list.  Late attaches being proposed right now.
+*	ACTION: QC Prasad to review remote proc late attach patches and provide feedback in the next week.
+*	Late attach next steps
+===	Robustness ===
+??
 
 = 2020-01-30 = 
 == Agenda ==
