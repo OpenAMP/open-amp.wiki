@@ -15,38 +15,41 @@ The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 Don, Bill, Mathieu, Nathalie Chan King Choy, Prasad Sodagudi (Qualcomm), Siddharth Gupta(Qualcomm), Clement Legar(Kalray), Ed Mooring,  Stefano Stabellini, Etsam Anjum(MGC), Loic Pallardy(ST), Suman Anna(TI)
 
 == Minutes ==
-*	Standing Item: Patch summary status
-**	Coming up is work from Loic.  Work that he and Arnaud doing for Late Attach using conditional statements in platform code.  Leads to same patterns - Bjorn wants that reduced. 
-***	Last submission to list from Arnaud.  
-***	Found this to be unmanageable due to coding standards related to other architectures.  Came up with a proposal to keep such items manageable.  Will have ready in a couple weeks
-**	OMAP support - yet to look at it, TI folks have commented. Will require "reviewed-by" from TI devs
-**	Siddharth 2 patchset submital - Can't move forward since requires other "reviewed-by"s from other QC devs.  Platform specific code.
-**	Ben (Xilinx) to support Zinc R5 platform - yet to review
-**	Misc patches 
-***	Suman - fix memory leak.  Also fix some warnings.
-**	Another patchset from QC needs reviewed
-**	Mathieu sent out rpmsg bus patch.  Suman and Arnaugh had solutions.  Would like Suman to review.
-***	Could Clement review this?  Yes
-**	Bill: Status of 64 bit ELF support and version resource tables - like Clement's approach. Awaiting next patchset from Clement?
-***	Agreed
-***	V5 - making some fixes - send tomorrow.
-*	Standing: OpenAMP and libmetal
-**	Ed: Not much on libmetal.  OpenAMP - Xilinx example code updates related to interrupts and some bug fixes.  One patch that Arnaud needs to review.  Then get into pull request backlog. Currently 10 pull requests backlogged.   
-**	"x" next to pull request == CI failed on github. May not be merging or took too long to build.
-**	List of these targeted for V4 release?
-***	Want to discuss w/ Arnaud but off for a few weeks.  He is out, but don't wait
-**	CI Status:  Only builds Xilinx.  want to make more accessible. Want to bypass having Yocto in process and be able to write OpenAMP apps quickly.  Ed would welcome feedback.  Want to get the CI loop where OpenAMP repo vs Xilinx version is used.  Making a little progress here.  On QEMU but should work w/ Xilinx hardware too.  Then must determine how fits into LAVA.
+== Standing Item: Patch summary status ==
+*	Coming up is work from Loic.  Work that he and Arnaud doing for Late Attach using conditional statements in platform code.  Leads to same patterns - Bjorn wants that reduced. 
+**	Last submission to list from Arnaud.  
+**	Found this to be unmanageable due to coding standards related to other architectures.  Came up with a proposal to keep such items manageable.  Will have ready in a couple weeks
+*	OMAP support - yet to look at it, TI folks have commented. Will require "reviewed-by" from TI devs
+*	Siddharth 2 patchset submital - Can't move forward since requires other "reviewed-by"s from other QC devs.  Platform specific code.
+*	Ben (Xilinx) to support Zinc R5 platform - yet to review
+*	Misc patches 
+**	Suman - fix memory leak.  Also fix some warnings.
+*	Another patchset from QC needs reviewed
+*	Mathieu sent out rpmsg bus patch.  Suman and Arnaugh had solutions.  Would like Suman to review.
+**	Could Clement review this?  Yes
+*	Bill: Status of 64 bit ELF support and version resource tables - like Clement's approach. Awaiting next patchset from Clement?
+**	Agreed
+**	V5 - making some fixes - send tomorrow.
+=== Standing: OpenAMP and libmetal ===
+*	Ed: Not much on libmetal.  OpenAMP - Xilinx example code updates related to interrupts and some bug fixes.  One patch that Arnaud needs to review.  Then get into pull request backlog. Currently 10 pull requests backlogged.   
+*	"x" next to pull request == CI failed on github. May not be merging or took too long to build.
+*	List of these targeted for V4 release?
+**	Want to discuss w/ Arnaud but off for a few weeks.  He is out, but don't wait
+*	CI Status:  Only builds Xilinx.  want to make more accessible. Want to bypass having Yocto in process and be able to write OpenAMP apps quickly.  Ed would welcome feedback.  Want to get the CI loop where OpenAMP repo vs Xilinx version is used.  Making a little progress here.  On QEMU but should work w/ Xilinx hardware too.  Then must determine how fits into LAVA.
+=== Face to Face meeting? ===
 *	Mathieu: Connect BUD20 cancelled. So F2F meetings won't happen. If required, may need to discuss a Sprint.
 **	ELC NA Austin may be a good venue for this.  ELC Europe could be a target too. Plumbers in August a 3rd option
+=== Collecting Carried Patch count info ===
 *	Bill: Wiki page with pointers to patches, etc.  Bill to create initial draft.  Then may move it.  
 **	Could Loic share with Bill ST vendor tree link.  Kernel, uboot, and all f/w for boards for Cortex M4 are in public github
 **	Ed: The right person for Xilinx - will share Linux repos w/ Bill - share which ones to document.  
 **	Qualcomm: Anything to include as a pointer?  
 ***	Yes, currently on CodeAurora.  But will hold off a bit to share.
-**	Clement: Full Linux tree - could add that includes remoteproc driver.
+**	Clement: Full Linux tree - could add that includes remoteproc driver.  
+*** Clement shared link https://github.com/kalray/linux_coolidge
 **	Mentor: For OpenAMP, using main github repo. Forked it but no patches to add currently.  On Linux side, all in private repos, enable stand-alone rpmsg.  Not much different than vendor trees.
 **	Bill to add TI links
-*	Etsam: re: early boot, any pending items? 
+===	Etsam: re: early boot, any pending items? ===
 **	Loic: early boot already there. added resource tbl mgt. and Late attach.  Want to clean up crashed P that is still running and be able to recover from crashed state.
 **	Share with Mathieu?  Mathieu suggests waiting.  
 **	Loic: Send request for comment to Maillist.  Will send two sets for discussions.  Make sure applies to mainline.   Will send mid-next week
