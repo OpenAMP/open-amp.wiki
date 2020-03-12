@@ -15,7 +15,7 @@ The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 Don, Bill, Mathieu, Nathalie Chan King Choy, Prasad Sodagudi (Qualcomm), Siddharth Gupta(Qualcomm), Clement Legar(Kalray), Ed Mooring,  Stefano Stabellini, Etsam Anjum(MGC), Loic Pallardy(ST), Suman Anna(TI)
 
 == Minutes ==
-== Standing Item: Patch summary status ==
+=== Standing Item: Patch summary status ===
 *	Coming up is work from Loic.  Work that he and Arnaud doing for Late Attach using conditional statements in platform code.  Leads to same patterns - Bjorn wants that reduced. 
 **	Last submission to list from Arnaud.  
 **	Found this to be unmanageable due to coding standards related to other architectures.  Came up with a proposal to keep such items manageable.  Will have ready in a couple weeks
@@ -56,8 +56,8 @@ Don, Bill, Mathieu, Nathalie Chan King Choy, Prasad Sodagudi (Qualcomm), Siddhar
 *	Loic: Will there be a bug tracker?  With priorities?
 
 = 2020-02-13 = 
-== Agenda ==
-Attendees: Bill Mills, Dan Milea, Loic Pallarday(ST), Nathalie Chan King Choy, Sid, Mathieu Poirier (Linaro), Don Harbin (Linaro), Ed Mooring, Rishabhb(QC), Arnaud Pouliquen, Prasad(QC), Trilok Soni (Qualcomm), Xiang Xiao (Xiaomi), Suman Anna (TI), cleger
+== Attendees: ==
+Bill Mills, Dan Milea, Loic Pallarday(ST), Nathalie Chan King Choy, Sid, Mathieu Poirier (Linaro), Don Harbin (Linaro), Ed Mooring, Rishabhb(QC), Arnaud Pouliquen, Prasad(QC), Trilok Soni (Qualcomm), Xiang Xiao (Xiaomi), Suman Anna (TI), cleger
 
 == Minutes: ==
 === Revisiting Resource Table and 64 bit MCU's ===
