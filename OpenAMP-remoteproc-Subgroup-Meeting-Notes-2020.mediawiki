@@ -41,16 +41,17 @@ Arnaud Pouliquen(ST),  Clement Leger(Kalray), Loic Pallardy(ST), Prasad Sodagudi
 
 ===	OpenAMP/Libmetal status, Arnuad ===
 *	Arnaud - one update. Support changing the size of rpmsg  status and easier method to configure it. 
-** 
+** https://github.com/OpenAMP/open-amp/pull/195
 ** Today only a readme - need to define a way to add documentation. 
 *  Brings up a good topic for TSC, how should we do documentation related to the library.  A wiki?  Or another way for contributors to update docs. 
-**	Bill: Similar topic on protocol spec.  Best handled w/ markdown .
+**	Bill: Similar topic on protocol spec.  Best handled w/ markdown and sphinx.
 *	Arnaud - decided to stay on github. Need to discuss w/ Ed to add checkpatch integration into github pull request. 
 ** https://github.com/OpenAMP/open-amp/pull/187
 *	Bill: Have a list of things to get in for April 04 release?
-**	Arnaud: zero copy - need validation capabilities for this feature. Will be main contribution. rpmsg size as well.  
+*	Arnaud: zero copy - need validation capabilities for this feature. Will be main contribution.
 ** https://github.com/OpenAMP/open-amp/pull/162
 ** Plus the rpmsg size and check-patch items discussed above
+** And hopefully an initial version of the CI loop
 ** Also a proposal (from Nordic?) to pass some coverity tests - no status on this.  Bill expects this from Zephyr as well
 *	Arnaud: Waiting for a year for Kumar to review some zephyr work.  
 * Arnaud: also work to integrate into the Arduino framework.
