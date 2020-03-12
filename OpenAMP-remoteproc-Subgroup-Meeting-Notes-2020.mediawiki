@@ -69,7 +69,13 @@ Arnaud Pouliquen(ST),  Clement Leger(Kalray), Loic Pallardy(ST), Prasad Sodagudi
 * MP, agreed, no desents
 *	ELC in fall or Plumbers in August, but monitor this and revisit this summer.
 === Other items ===
-*	Prasad: RAM dumps concern. Migrating to remoteproc. Seeing core dump - no synchronization and can fail in low memory situation. Any tools/apps that require this method from remote proce. Arm AP side.    MP: See remoteproc panic patchset.  Prasad: When subsystem crashes, recovery info in vmalloc area.   Arnaud: After getting dump, app can restart.  Prasad: Why no user space app reading this dump?  Arnaud: ST has a demon that ???.  Not triggered by event, but polling.  * Loic: Need an action from User space to restart co-processor.  Missing today.    Prasad to follow up w/ Bjorn. 
+* Prasad: RAM dumps concern. Migrating to remoteproc. Seeing core dump - no synchronization and can fail in low memory situation. Any tools/apps that require this method from remote proce. Arm AP side.
+* MP: See remoteproc panic patchset.  Prasad: When subsystem crashes, recovery info in vmalloc area.   
+* Arnaud: After getting dump, app can restart.  
+* Prasad: Why no user space app reading this dump?  
+* Arnaud: ST has a demon that.  Not triggered by event, but polling.
+* Loic: Need an action from User space to restart co-processor.  Missing today.
+* Prasad to follow up w/ Bjorn. 
 * MP: suggested to look at the rpmsg_char driver as he expects the application would get notified if the underlining reportproc dies.
 **	https://elixir.bootlin.com/linux/latest/source/drivers/rpmsg/rpmsg_char.c
 
