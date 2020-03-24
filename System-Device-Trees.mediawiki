@@ -18,5 +18,10 @@ Check out the meeting notes for the System Device Tree meetings on the [https://
 == Placeholder for Stefano to populate ==
 Placeholder for other documentation here
 
+== Lopper ==
+Lopper is a device tree manipulation tool has been created to provide data driven manipulation and transformation of System Device Trees into any number of output formats, with an emphasis on conversion to standard device trees.
+
+The source code and information can be found at: TBD
+
 = Future work =
 Check out the future work list for the System Device Tree sub-group in the [https://github.com/OpenAMP/open-amp/wiki#Future_topics OpenAMP Future Topics section of the OpenAMP wiki]
