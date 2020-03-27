@@ -17,7 +17,7 @@ We have a Mailman list for app-services discussions. You can find info about it,
 Check out the meeting notes for the Application Services meetings on the [https://github.com/OpenAMP/open-amp/wiki/Meeting-Notes OpenAMP Meeting Notes page]
 
 = Documentation =
-== Placeholder for Maarten/Danut to populate ==
+== Placeholder ==
 Placeholder for other documentation here
 
 = Future work =
