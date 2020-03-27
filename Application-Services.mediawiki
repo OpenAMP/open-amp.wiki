@@ -1,5 +1,12 @@
 = Introduction =
-'''Placeholder for Maarten/Dan to populate.'''
+This sub-group covers the application space that sits on top of OpenAMP and describes higher level services for:
+* file sharing
+* proxy and/or forwarding of IP ports
+* debug proxy
+* high level IPC APIs for send-receive-reply / byte streams / message-based connections / pub/sub
+* IPC server registration and client binding
+* application partitioning using RPCs, C & non-C languages, canonical format
+* bare metal APIs (using RPC) for stdio, socket IO, other APIs
 
 = Communications =
 
