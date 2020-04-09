@@ -2,6 +2,62 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 
+= 2020-03-26 =
+== Minutes: ==
+=== Linux patch activity ===
+*	MP: Fair amount of patch activity. Suman has published ~3K lines.  Will take some time to go through.
+*	MP: Some other updates from Bjorn. 
+*	MP: Many patches still under discussion.  Suman's updates... (audio breaking up).
+*	MP: Have reviewed Ben's R5 remoteproc patchset.  Have not heard back.
+**	EM: Ben is consumed, will take some time from his end.
+*	BM:  Report Bjorn
+**	MP: Bjorn is splitting platform driver work with MP.  Bjorn will focus on QC Platform driver, MP on other drivers.  Both will review Core Code.
+=== Open-amp & Libmetal activity ===
+*	AP: New pull request coming from Zephyr.  Last was 3.17.  Starting review.  Zero copy getting integrated.
+*	EM: A question has arisen:  The proposed patches are using user space rpmsg ahead of kernel space.  So zero copy, variable size messages, etc.  - do we want 100% compatibility between user and kernel spaces?  Or should User Space OpenAMP be allowed to go faster?
+*	AP: what can we do to keep Linux compatibility? Can also use OpenAMP(?)    to keep compatibility between Xen and Linux Co-processor
+*	BM: How will be P  know if compatible/capable
+*	AP: Will depend if service on top has impacts. If like zero copy with no impact on remote libraries, then must look at each use case
+*	EM: Changing rpmsg buffer size is important.  Not possible in kernel.  Would like to keep default compatible.  A patch pending to get maximum MTU? AP: Yes, also to be able to get on Linux side; on Xen could be in resource table, then getMTU can get it.  Not a perfect solution. 
+*	EM: So want to maintain default compatibility w/ remoteproc implementation, but would be good to extend user space implementation so that both ends can reliable know what both sides support (An arch goal).   AP: Want something dynamic thru the resource table - must be static as first step.  
+*	EM: Want to highlight this - need group to weight in.
+*	BM:  Perhaps a protocol document that's independent to resolve these types of items from wire protocol perspective. IF common API model, then user discoverability would be in there.
+*	EM: Been reviewing documentation, agree need a protocol spec.
+*	BM: Should OpenAMP not add features teh kernel doesn't support?  Think not
+*	MP: How would that work?  
+*	BM: MCU to MCU example - gets used without kernel at all.
+*	MP: In that case, then kernel shouldn't stop progress, but when talking to kernel, message sizes must be aligned. 
+*	BM: Volunteers to document the Protocol Documentation?
+*	What is the scope?
+*	BM: Take a doc project from another project and create skeleton.
+*	EM: Internally on the hook, so will take a first cut (ACTION).  Need to discuss user/kernel space consistency.  A docs gap analysis is an activity ongoing as well to make this all easier to use.  Target first cut in next few days.  Will be good to get tech writer eyes on this at some point as well...for example, Yocto pays for Tech writer.  
+*	EM: Would appreciate any contributions from all on any existing content to Ed.
+*	EP: ST Wiki has some content.
+*	AP: https://wiki.st.com 
+*	etsam: https://github.com/OpenAMP/open-amp/wiki/RPMsg-Messaging-Protocol a proposed baseline but misses some of the use cases. Good starting point	
+=== OpenAMP CI activity? ===
+*	EM: No recent updates.
+=== Other Topics: ===
+*	Deeper discussion of Mathieu's "MCU" sync patch set?
+**	MP: No feedback yet, but Loic and Arnaud plan to review.  Requested NXP feedback, but haven't gotten back. QC may have use case as well.
+**	Suman: Will have some time to review and test.
+**	MP: API to allocate remoteproc may need some tuning - a work in progress.
+*	BM: From App Services call - some impact OpenAMP library and kernel implementation.  Any thoughts?
+**	BM: Topic: Adding a name service.  rpmsg already has one. Would like to see enhancements to existing vs a new implementation.
+**	MP: Haven't been involved, but enhancing what we have is preferred direction.
+**	AP: regarding MP's patch from a couple months back...could be used for name services. 
+**	MP: so tty patchset w/ rpmsg has reached limitation, and MP newer patchset to extend this service would be a good place to start these discussions.  Also note that Suman just reviewed - will review Suman's comments.
+**	AP: Bjorn also suggested reusing rpmsg driver to extend name service.  Could be a good example to start discussions around name services.
+**	ACTION:  MP to prioritize reviewing this. 
+**	Suman: will be needed for message char driver as well.
+**	Service name exposed in sysfs.  ...idea to get reference using device name.  
+**	BM: What is MTU of service?  vid or pid? more info we need about end points?   Would like to add request-response model to be able to use this with endpoints. Is standard request-response model supported?  
+***	MP: things like this could be part of rpmsg char driver, but might be too generic.  Discovery services may need to be part of message exchange protocol Can't see doing this in a way that is flexible enough.
+***	AP: Since name service endpoint, could create something similar for config to announce what is supported. 
+***	Suman: Additional end point messages could be additional command messages on that endpoint.    
+***	BM: if additional messages, how are ones not understood handled?  Would wildcarding require additional messages?   Suman:  Yes would be good from compatibility pov.  Additional fields / features - one option is a new version of name service endpoint and not break compatibility. 
+***	BM: Additional content in the announcement followed by query-response model.  Want kernel space drivers to know end points support request-response model.  Don't have to code into every driver...
+
 = 2020-03-12 =
 == Agenda ==
 * Review Linux kernel activity
