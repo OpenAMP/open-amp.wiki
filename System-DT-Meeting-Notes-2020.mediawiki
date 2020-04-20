@@ -1,3 +1,128 @@
+= 2020-Apr-06 =
+== Attended ==
+* Grant Likely
+* Tomas Evensen
+* Arnd Bergmann
+* Benjamin Gaignard (ST)
+* Loic Pallardy (ST)
+* Dan Milea
+* Etsam Anjum
+* Frank Rowand
+* Joakim Bech
+* Bill Fletcher
+* Ed Mooring
+* Francois Ozog
+* Mark Dapoz
+* Mpujol
+* Rob Herring
+* Stefano Stabellini
+* Nathalie Chan King Choy
+* Bruce Ashfield
+* Kevin Chappuis
+
+== Agenda ==
+* Follow up from the System DT FAQ talk during Linaro Tech Days
+* Firewall
+* Lopper
+* Continue to discuss configuration lifecycle 
+
+== Action items ==
+* Stefano: Will think through if can provide what you need in execution domains for runtime.  This example more focused on boot time.
+* Bruce: Send out info on Lopper once it's posted on GitHub
+
+== Notes ==
+* Linaro Tech Days System DT Presentation
+** Who attended? 8 of the attendees on this call
+** Summarizing what was covered in that talk
+*** What is System DT?
+*** Domains -> More specific: Execution domains
+*** HW description & configuration
+*** Example shows all 3 concepts that we've already seen
+*** Default
+**** We discussed it before, but never summarized it.  
+**** Why? Both convenient & common.  Also turns system DT to a smoother addition to DT spec, less revolutionary & more of an addition than changing. 
+*** Interrupt controllers
+*** Instead of putting under "chosen", put under its own top-level node "domains"
+**** An execution domain might have boot args & need its own chosen node & would be confusing to have nested chosen
+** Grant: Like the way that "domains" is a common container point for all the stuff in the execution domain
+** Rob: Looks like what I was proposing where we move everything down a level. Difference is CPU R5 is a phandle here, which would be at the top level.
+** Stefano: Yes, CPU cluster containing the 2 R5s.
+** Rob: Why have it at top level? Why not in the domain?
+** Stefano: Similar to your proposal b/c your question about chosen reserved memory made me re-examine this.  Want to have distinction between description & configuration - it's in a way static, it's shipped w/ the HW. Execution domain concept is not just where it's running, but what memory, what devices are assigned & how.
+** Tomas: R5: Want to describe physical attributes of the 2 R5s.  Could configure as 2 domains of R5s or lockstep R5.  Want to have distinction between how you specify the HW properties & how they are configured.
+** Rob: Works fine on CPUs b/c they don't have any addressing in the sense of the root of the DT is the view of the address space.  But when you have nodes where there is addressing, then you're back to the same problem where root node has single fundamental view of address space.  E.g. Regular memory nodes have an address
+** Stefano: Idea is to be configured as a range.  Memory attribute under CPU just for memory ranges.  
+** Rob: Say you have a device at address 1000. For A cores, that's 1 device. For R cores that's some other device or memory.  If you want to describe the HW at the root level.  You have 2 things at the same address.
+** Stefano: If we have 2 different devices that are at same address of each CPU.  From the HW perspective they would be described w/ same trick used for the interrupt controllers: Indirect bus & address map.  Refer to the "Interrupts" slide in presentation.  Then at execution domain level, you 1st link to the CPU (one of the 2 R5s or both), then view of the system becomes the view of that CPU cluster & it flows from there which devices are visible at which address.  Lopper should be able to check (in future).
+** Rob: Indirect bus definition is allowed but not valid & hopefully someday we'll check for this.
+** Rob: The root node is 1 view & the only way around that is to add 1 level.
+** Grant: I agree, if bus is not on the root, they can't have reg property & ranges property.  These node names are invalid.  If they were inaccessible buses, could do without addresses attached.
+** Rob: But that gives new problem: How do you have more than one?
+** Grant: So would have to give a specific name instead of a generic name.
+** Stefano: Can we still have sub-node w/ address?
+** Grant: Yes, but you wouldn't have to @address on the bus node.
+** Stefano: It makes sense b/c doesn't automatically translate to parent address node.
+** Grant: I can't recall if you need a ranges property to make it all work. 
+** Rob: You'd need ranges to be translatable
+** Grant: This would be start of translation domain.  You probably don't need ranges… might be handled by indirection from execution domain… That shouldn't be too massive of an impact on what has been done.  Should be fairly straightforward.
+** Tomas: Good feedback
+* Bus Firewalls
+** Stefano: 
+*** We understand the question a little better now. 
+*** Lopper would look at System DT & execution domain config & have plug in to generate config needed by the bus firewall.  The info is all there, just not in the format that the bus firewall needs.
+*** Issue could be too much info
+** Tomas: 
+*** 1 way to do it is to have a way to say: protect this thing from this master & what should not be protected
+*** From usability POV, you want to protect a domain (its memory, devices, registers)
+*** So, the way to specify what should be protected is through domain concept
+*** But then there's problem that Stefano will talk about next
+** Frank: Has decision been to have system DT include config or still cautious?
+** Grant: Want to avoid too much data in DT, but system is only valid if we know how system is used. Collecting info of how it fits together in domain node seems appropriate to me (gut feel, can't really do strict policy here)
+** Frank: We have to be explicit on if we think it's a valid configuration & explicitly justify it
+** Tomas: That's why we're really trying to distinguish the config info & put it all in one place in "domains"
+** Frank: Let's specify that domains
+** Benjamin: Config is owned by device node. We are more in view to do like pin controller configuration b/c main point for us is to change configuration at one time & switch device from Cortex-A to cortex-M.  That's what I've proposed on mailing list.  Been working on firewall bus.  Will send out next week.
+** Frank: Interesting if adding/removing devices from system view when system is up. See that with overlays & FPGA is the main user of FPGAs & they are tiptoeing thru it carefully.  You have to be super careful.
+** Rob: I think intent is to do it at boot time, instead of when running?
+** Benjamin: Let Linux assign frame buffer over to co-processor
+** Tomas: We have similar use case w/ FPGA. We use system DT, but then we convert that into overlays. Bit scary to take away stuff w/ overlays - not very stable. You still have that info in this domain node & then you prepare an overlay & we tell the firmware who owns what.  We don't change the regular device, we just change how the DT looks w/ overlays.
+** Benjamin: For us, we put the info in the device node.  
+** Tomas: You could still use that & then ___, then you could use Lopper.  That becomes an ST-special way at runtime.  We could still specify it as we have on the screen & could be translated to what ST needs.
+** Stefano: Is it Linux itself that makes the change, or do you have separate little CPU to do the system-wide config?
+** Benjamin: Initially it is configured secure & then switch from secure to non-secure co-processor.  There is still HW control of if this operation is allowed or not.
+** Stefano: 
+*** Will think through if can provide what you need in execution domains for runtime.  This example more focused on boot time.  
+*** Would this be enough to cover the boot time part of the problem?  Assuming you had your own plug-in for Lopper to turn it into what you need.
+*** Do we have enough capability in bus firewall itself to protect everything we need to protect?  
+*** There are only so many ranges you can protect & typically you have more ranges you want to protect than what you can protect.  There's no concept of priority or ranking in the domain.
+*** Tomas & I were thinking of adding priority attribute to convey priority of protecting a domain.
+*** Do we need even more granular priority attribute - at range level instead of execution domain level?
+**** e.g. Ethernet controller in access list is more important to protect than MMC controller
+**** Then Lopper back-end could know how many slots are available in bus firewall
+** Tomas: Is this something that should be specified, or is this vendor-dependent?
+** Stefano: Most important to protect resources of 1 domain from another domain.
+*** e.g. everything in Microblaze domain is important to protect, but which resource in this domain is most important to protect if we don't have enough slots?
+** Tomas: Mental model: If you have a domain & you want to protect everything you can address in this domain, and it’s highest priority, it means all the other domains have to be prevented from touching my domain.  We think this is how a user will want to think about it.  But then need to consider if we run out of protection registers.
+** Benjamin: So something with lower priority is not protected?
+** Tomas: So then Lopper should spit out warning that only up to priority N was protected
+** Loic: If we want to protect 1 IP, it should be applied.  We need 2 options at lopper level: Device accessible when protected, or protected from everybody.  Imagine that you want to protect 1 device but we can't b/c lower priority.  E.g. Won't pass POS certification.  Lopper should always generate same output & black/white.
+** Tomas: If it's only in 1 domain, it should not be accessible if you have enough registers. If it's shared, it needs to be in multiple places.  Then, what if not enough registers - in access list, want to prioritize which gets protected.  E.g. if have POS registers, must be protected.  Then can have other things that are nice to have protected.
+** Mark: So to protect memory from other domains, you have to configure other domains so they can't DMA into it.
+** Stefano: It might be possible to do what you describe, but this is not what this is for, in theory.  It's not for configuring SMMU.  1 configuration SoC-wide.  Usually fixed # (e.g. 8-12) of ranges that can be specified.  
+** Tomas: that's more logical way for user to specify & then have tooling to tell the firmware.
+** Mark: SMMU is fine b/c page table based.  Things like RDC aren't.  Could get complicated if you have multiple priorities.  You need to know in a safety system that everything is protected.
+** Tomas: Tooling needs to report what did/didn't get protected.  If do other way, where each thing is specified what needs to be avoided, it's very error-prone.
+** Stefano: We don't mean best effort.  We convey the info in the DT.  If you say everything with priority 9 must be protected & if you can't do that, you get error in Lopper.
+** Tomas; Not something you discover at runtime that it can't be protected.  You have a tool that does the allocation.
+** Mark: Usually it's all or nothing - either you protect everything or it's not enough.
+* Tomas: Lopper
+** Kalray is testing out Lopper
+** Bruce is working on putting it on a more official GitHub
+** Doesn't have the firewall stuff in it yet
+** Transforming System DT -> DT
+** Will send out more info this week
+
+
 = 2020-Feb-13 =
 == Attended: ==
 * Loic Pallardy (ST), Mark Dapoz, Rob Herring, Tomas, Stefano Stabellini, Dan Milea, Ed Mooring, Ilias Apalodimas, Joakim Bech, Nathalie Chan King Choy, Pierre (Kalray), Dan Driscoll, Grant Likely (Arm), Dan Milea, krzysztofkepa
