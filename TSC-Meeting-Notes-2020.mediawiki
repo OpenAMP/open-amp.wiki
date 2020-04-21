@@ -1,3 +1,147 @@
+= 2020-04-17 =
+
+== Attended ==
+* Tomas Evensen (Xilinx) - voting member
+* Bill Mills (TI) - voting member
+* Maarten Koning (WindRiver) - voting member
+* Ioannis Glaropoulos (Nordic) - voting member
+* Loic Pallardy (ST) - voting member
+* Etsam Anjum (MGC) - voting member
+* Clement Leger (Kalray) - voting member
+* Vicky Janicki (Linaro) - voting member
+* Mathieu Poirier (Linaro)
+* Ed Mooring (Xilinx)
+* Bruce Ashfield (Xilinx)
+* Stefano Stabellini (Xilinx)
+* Nathalie Chan King Choy (Xilinx)
+
+== Proposed Agenda ==
+* Officially vote in a TSC chair
+* App-services update & looking for interest in porting PoC to Zephyr
+* Briefly: Start thinking about goals for next 6 months
+* Interface compatibility
+* MISRA & Functional Safety
+* (ran out of time here)
+* update of the OpenAMP GitHub members: https://github.com/orgs/OpenAMP/people
+** To define criteria to be member and who takes the decision of adding/suppress members 
+** List of the new  candidates (I would suggest to add TSC members)
+* Pick additional topics from Ed’s Governance list. Options are:
+*** Selection of new features for development
+*** Testing
+*** Documentation
+*** Branching & tagging strategy
+*** Release process
+
+== Action items ==
+* Nathalie: Put on board meeting agenda
+** We will vote at the next Board meeting to add to the charter at what interval we should re-pick the TSC chair.  Suggestion is 1 year.
+** Make it official at Board meeting that working group proposes someone & TSC approves.  Working group lead should attend TSC calls.
+* Maarten/Dan: document the goals/aspirations for App Services group in Future and Current work pages in OpenAMP Wiki
+* Tomas/Stefano/Bruce: document the goals/aspirations for System DT group in Future and Current work pages in OpenAMP Wiki
+* Bill M: document the goals/aspirations for OpenAMP-rp group in Future and Current work pages in OpenAMP Wiki
+* Bill M to write up the thoughts on API stability policy & point to the Zephyr policy
+* Bill M volunteers to drive the topic of wire protocol stability.
+
+== Decisions ==
+* Tomas Evensen officially voted in as TSC chair
+
+== Notes ==
+* Officially vote in a TSC chair
+** Only 1 nominee: Tomas.  Tomas officially voted in as TSC chair.
+** We should pick an interval for TSC chair election: 
+*** We will vote at the next Board meeting to add to the charter at what interval we should re-pick the TSC chair.  Suggestion is 1 year.
+** How do we change working group lead?
+*** Make it official at Board meeting that working group proposes someone & TSC approves.  Working group lead should attend TSC calls.
+* App-services update & looking for interest in porting PoC to Zephyr
+** Looking at the problem top-down.  Need to have compatibility & meet expectations, instead of going for most optimal interface.
+** Heterogeneous & homogeneous compute
+** What are the application requirements for connectivity?
+*** Being able to deploy natively
+*** Standard APIs
+*** Resource sharing w/ Linux
+** Looking at leveraging a log
+*** Down to other hypervisor
+*** Across to other runtimes over OpenAMP
+*** Across other CPU clusters over shared memory
+*** Sample implementation: VxWorks & WR Linux (Yocto based)
+** Tomas: Would be good to have sample w/ Zephyr, Yocto based to align w/ Open Source runtimes
+*** Looking for a dev who can code w/ us
+*** Might be a nice sprint once the travel restrictions are over. (virtual sprint?)
+** Loic: To consider for roadmap: OpenAMP is compatible w/ Zephyr & standalone. If we want it to be easy to integrate w/ different platforms, do we need porting layer for the different RTOS?  They have networking stack, USB stack, but no inter-processor communication stack.
+*** Maarten: Having a portable implementation that can move to the different runtimes is interesting. Like the idea.  The top down layer that we put on top more portable.
+* Briefly: Start thinking about goals for next 6 months
+** Tomas & Stefano to discuss for System DT: Lopper, Firewalls
+** Bill: OpenAMP-rp: 
+*** #1 aspiration is to reduce the technical debt that everyone is carrying in next 6 months.  Maybe 1 year.
+*** Tomas: CI is getting there.  Can we document the goals/aspirations to help those outside the working group & attract more members?
+** Nathalie: Can document in the Future and Current work pages in OpenAMP Wiki
+*** Maarten/Dan: document the goals/aspirations for App Services group in Future and Current work pages in OpenAMP Wiki
+*** Tomas/Stefano/Bruce: document the goals/aspirations for System DT group in Future and Current work pages in OpenAMP Wiki
+*** Bill M: document the goals/aspirations for OpenAMP-rp group in Future and Current work pages in OpenAMP Wiki
+* Interface compatibility
+** Bill: API stability policy is what I looked into.  Not about making API the same in different __. That would be a different topic.
+*** I've looked at different policies
+*** Zephyr community has done pretty good job to define a policy for API stability.  Suggest we adopt that as a starting point.  
+**** Probably good reason to make some changes.  OpenAMP is a smaller set of things than Zephyr, so don't need as many levels as Zephyr.  Can simplify the model.  
+**** Once an API is deprecated, it has to be supported for 2 releases (= 1 year), but most ppl don't pick up every 6 months.  We should consider what our deprecation period would be.
+**** Bill M to write up the thoughts on API stability policy & point to the Zephyr policy
+*** Tomas: Agree we should have a policy
+**** Backwards compatibility
+**** Version #s
+**** Feature bits
+**** Bill: Policy on wire protocol stability is another topic.  We need to take a harder line on that - 1 year deprecation period is not enough.
+***** Bill M volunteers to drive the topic of wire protocol stability.
+*** Bill M suggests it's a TSC topic, rather than just openamp-rp topic
+*** Etsam: If we have different rpmsg APIs for different implementations, will affect app-services team. e.g. if they use OpenAMP API signature & that doesn't stay for other implementations, won't be able to seamlessly use w/ other implementation.  Will probably need some porting layer there.  Won't be trivial to use same API signature on all implementations - but can be a stretch goal & use Linux as reference.
+**** Bill: Not volunteering for this topic.  Right road is via different implementations & seeing what issues come up.  Single API could lead to inefficient implementations.  Higher-level API is better target for commonality than the implementation-level API.
+*** Etsam: At least if the signature can be same. Don't have to be same implementation.
+*** Tomas: One way to look at is top-down, via app-services.  If we don't have consistent APIs underneath, then there will be an abstraction layer so  you can port to multiple things & maybe that can guide us towards a common API we can push.
+*** Etsam: App-services can give the guidance.  Should consider in the design.
+* MISRA & Functional Safety
+** Tomas: 
+*** Even if we don't go for safety certification, we should make it easier.  We should come up w/ statement around this - are we going to pursue it?  Checking tools cost $$, so it's hard to put them in the CI loop.
+** Vicky: Zephyr is looking into it
+*** Updated coding guidelines presented to Zephyr TSC in 1st round. Got lots of feedback.  A subset was selected.  4 remaining items need agreement on.
+*** Doesn't make sense to be 100% MISRA C compliant.  You have to figure out what makes sense in your environment & then you have to document why you will omit certain ones.  Advisory vs Mandatory items.
+*** Zephyr trying to see if they can get the tools sponsored for the project.  One of the tools offers free if you sponsor it from Marketing standpoint.
+** Stefano: Xen
+*** MISRA C spec is not openly available.  Not super expensive (~100 GBP).  But not all the maintainers had access to the spec.  So, we had to get some Xen project budget to get 1 MISRA C license for each of the maintainers.  We might have to be prepared to pay for a license for a major contributor, so that they can read the spec & fix their code.
+*** Tooling to check MISRA C: We have a free-for-Xen-project-only license that was provided to us by Perforce.  Did analysis
+**** Having tool available but not in CI loop is limited usefulness, so you know if things improve or get worse when a patch comes in. Hard to know by code inspection alone.
+**** That tool is not easy to integrate in CI loop b/c it's web-based & not meant for script integration.
+**** Easy to have a lot (>50%) of false positives, e.g. only check C code, not assembly (e.g. all the bit setting/clearing calls)
+*** Resiltech is sponsoring analysis for us
+**** To reduce false positives
+**** To integrate into CI loop
+**** Using Scitools Understand, and buildspy plug-in
+**** Buildspy helps to reduce false positives: Managed to reduce the ones from assembly
+*** Need to document the exceptions & maintain
+**** It's difficult to understand how an exception can be written.  Kind of like what lawyers do for regulations.  Engineer may find hard to use the correct wording.
+**** Need an expert in certification who is consulting for the project who can tell us what exceptions are acceptable or not
+** Etsam: Is there any requirement from any functional safety standard for which MISRA C rules are supported?
+*** Stefano: Yes there are.  Some items are Mandatory & others Advisory.  As you go up through ASIL (D strictest), more rules are expected to be followed.
+** Tomas: What is Xen, Zephyr strategy to pursue ASIL level?
+*** Stefano: Xen initial drive was for automotive. They cared about ASIL-B.
+*** Vicky: Believe Zephyr pursuing 61508… it's the 1st level.  We aren't pursuing automotive requirements, which are much stricter.  Also, must determine what is the core set of components (kernel + what else) and not try to certify the whole code base.
+*** Etsam: OpenAMP has open-amp and lib-metal.  Will have to consider components separately.  
+** Tomas: We should come up with strategy for where we position OpenAMP. Options for level:
+*** Do nothing
+*** Check in CI loop & try to clean up the code to a certain level & Document
+*** Get through a certification (probably more than what we want to do)
+** Tomas: How important is this to the group?
+*** Vicky: You will get more interest if you are ready to be certified.  Have some docs & meeting some standards.  It's definitely a value-add + gets wrapped into Zephyr.
+*** Sounds like important to MGC
+*** Xilinx: Important, we are going in this direction
+*** TI: Ready for certifiable is the new target for most low level SW
+*** Kalray: We are looking for certification but not sure what parts of our code need to be. Don’t know if we will need OpenAMP to be.
+*** ST: Depends on context where we want to use our product. Ready to certify is added value for code quality.
+*** Nordic: <audio not clear>
+*** WR: There is overhead to this work. But it's hard to retrofit, so having some diligence in our conventions is good, as long as not too onerous. i.e. don't go for highest level b/c would slow the project down too much.
+** Vicky: It's a long process to get going.  We can lay out the first few steps we want to take, while we watch what Zephyr & Xen do.
+*** Tighten coding guidelines?
+*** Which target areas for readiness?
+** Tomas: Can we try to get package deal on tools w/ Zephyr or Xen if they get into negotiations?
+
 = 2020-02-20 =
 == Attended ==
 * Bill Mills (TI) - voting member
