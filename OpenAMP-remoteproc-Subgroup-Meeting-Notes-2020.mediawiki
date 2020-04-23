@@ -2,6 +2,51 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 
+= 2020-04-09 =
+== Attendees: ==
+Don, Bill, Clement Leger (Kalray), David Kauschke, Etsam Anjum (MGC), Mathieu Poirier (Linaro), Suman Anna(TI), Arnaud Pouliquen (ST), Ed Mooring (Xilinx), Siddarth Gupta (QC), Rishab (QC), 
+
+== Minutes: ==
+=== Kernel Patch Status - Mathieu ===
+*	Thought there hadn't been much movement yesterday, but 2 new patchsets this morning.  Will be adding to review list. Both are second revisions. 
+*	TI - 3 patchsets.  K3R5F almost done reviewing. Other two will start reviewing next week, but could take a bit
+*	Conversations over previously reviewed sets.  Have a plan for wildcard handling.  
+*	Loic sent crashed recovery - enough to move forward?
+**	Loic: Enough to work with Arnaud. Proper shutdown of processors still being considered
+**	MP: 2 other patchsets 1) Coredumps handling (Rashab) 2) Application crash handling or remote processes.  Bjorn and MP have reviewed.  Ready for updated patchset.  Loic and Arnaud - would like to chime in for recovering crashed P's.  
+**	MP: Will come out next week with MCU Sync comment updates - most items have been addressed.
+*	Alex has cleanups on MCU sync series.
+*	MP: spin off patchset next Monday to make easier to review.  Asked for MCU comment clarifications.  ACTION: Suman to respond.
+*	remoteproc character device
+**	Arnaud asked Bjorn how to move forward based on comments.  MP knows his own view.  Could reply to list.  
+=== Library / CI Updates - Ed ===
+*	Arnaud and Ed need to sync up on content on the release. Arnaud put up more checkpatch and CI content, Ed working thru this.  Big one for next release is Test Suite and docs for zero copy bits.  
+=== CI update ===
+*	CI is the Travis content in GitHub.  Need figure out where we are on moving to LAVA CI. See the CI patches for libmetal. See https://github.com/OpenAMP/libmetal/pull/111/commits/b9959d79b37ef708382f381f7ec39bfe1e8164e4 
+===	Character Driver for remoteproc - Bill ===
+*	MP: Move forward w/ Clement patchset.  Add rpmsg to tty support.  Bjorn would like that to be integrated w/ current upstreamed rpmsg driver.  Has died since.  MP has come up with another idea. May be best to move onto maillist so that Bjorn can see, but in meantime:
+*	Bill: Still need to understand more. Open bound to boot and closed bound to shutdown seems problematic due to interactions with other components and state mgt. 
+*	Clement: PLE's (???)   I/F not filling the gaps.  Need to tie app to remote processor.  
+*	Bill: remoteproc App could get notified not running anymore as an option
+*	MP: QC use case wanted app sync'd w/ remote processor.
+*	Rishab: QC needs closed to shutdown to sync w/ Application. Need that mapping at a minimum.  Open to boot - could do something else on that side.
+*	Bill: would a message be sufficient to shutdown?
+**	Rishab: Don't have i/f for remoteproc to decide so would be sufficient.
+**	MP: Would have to resync on App Processor.
+*	Bill: Moving boot to ioctl is one hope. How would work with Autoboot?
+**	....other details discussed I didn't catch...
+*	Clement: Single use i/f.  If open, no one else could open. OpenCL framework, when App starts deploy runtime(?) on remoteproc.  Didn't expect access from others - may not be the case. 
+*	MP - A good idea to make platform vs core specific
+**	Bill: platform and core aren't use cases
+*	Exclusivity 
+*	Move boot to ioctl?
+=== other topics ===
+*	Bill: Do companies have sysfs test scripts that could be shared?
+**	Suman: TI only use for stress test. All autoboot and autorecovery, so for most part, Apps not responsible for booting.
+**	Loic ST: Sysfs used for testing, start and stop.  Up to customer - not using autoboot typically. 
+**	QC: First time using remoteproc, so wouldn't likely use sysfs i/f.  So not sure yet. 
+**	Xilinx: Ed - just getting this effort rolling. Not up to speed yet on testing. Basic use cases are start and stop, so sysfs not used (?).  
+
 = 2020-03-26 =
 == Minutes: ==
 === Linux patch activity ===
