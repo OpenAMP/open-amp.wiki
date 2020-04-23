@@ -2,6 +2,52 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 
+= 2020-04-23 =
+== Attendees: == 
+Don, Bill, Mathieu Poirier, Suman, Arnaud Pouliquen, Clement Leger (Kalray), Ed Mooring, Etsam Anjum, Rishabhb(
+QC)
+== Agenda: ==
+=== MP: Kernel patch status updates ===
+*	 MP:  Wang sent patch to invent new remote process monitor, haven't looked at, it's large, Bjorn suggested it should be in user space - not sure how will advance
+*	MP: QC driver submissions - to be handled by Bjorn
+*	MP: Arnaud patchset (decorolate virtio from core) that splits into Core. Allows vdev to be specified in device tree and adding more flexibility. 
+*	AP: Also includes adding some to ? to start before firmware.  
+*	MP: Agree - lots in there. 
+*	AP: Consider rework remoteproc virtio to make it a sub device(?) and how devices are managed.  
+*	MP: Discussion will be good, patch itself are so heavy it may make it hard for reviewers to review.  Suggest cleaning it up and split up patchset to get people to review - have already spent 6 hrs and only up to patch 5.
+*	AP: Lots of correlation - will investigate splitting it up. 
+*	MP: Can't advise - would take 2 weeks to look thru it all - recommend AP does best to break it up as he sees best
+*	MP: Have made some comments, but plan now to move to other patchsets and await AP revisions
+*	AP: Taking into account can probe everything at the same time. Want every subdevice probed for resources - if ok, start firmware. Took the implementation basis from DRM drivers. 
+*	MP: Rishab sent core dump patchset.  Suggest this get reviewed - it impacts how things are done and modifies Core.  Approach hasn't changed much. MP to review in a few days, would like others to review
+*	MP: Sumant prepare/unprepare operations - should merge quickly. Bjorn has merged.
+*	MP: Sumant - restore memory pool.  Back to how it was in first version. Based on all requirements, not a bad compromise.  Please review and comment if concerns. 
+*	AP: This looks ok to me (AP).  Want to have capability to have  large memory region for everything. Considering Audio use cases. 
+*	MP: Ben (Xilinx) - 3rd revision for R5 processor, Bjorn to look at, MP will look at later.   Also some QC platform drivers.  Would like QC to review these to make sure it is working properly.  
+*	MP: Currently looking into 2nd patchset from TI - also want to start addressing QC core dump patches.   
+*	Rishab: Sent character driver patchset.    MP:  Agree and plan to review in coming days.
+*	AP: re Name Service to have extension to the service.  Considering a template, any opinion?
+*	MP: Haven't thought about, but isn't channel name the same as the part?  Have to work on synchronization patchset first
+*	MP: also want to follow thru with Bjorn's ideas, but want to get MCU Sync patchset out, then expect to be more involved in other conversations.
+*	AP: will discuss TTY with Name Service Resolution patchsets later for review.
+*	Suman: Cleanup patchset function rproc is in so can move forward from this.
+	
+=== Library updates ===
+*	Arnaud: Prepare release of the OpenAmp limiter(?) library. Pull requests to update readme submitted. Added some How-To's.  Attempted to update Travis.  
+*	Arnaud: Members of OpenAMP - 
+*	Bill: Agree TSC instructions.
+*	Arnaud - how to follow requests for each release?
+**	Can we track issues across repos?
+**	AP: Yes can do this along with a simple Kan Ban.   Can track project to do list etc.  Might be nice to use.
+*	AP: Check patch integration w/ status is working. Build check on OpenAMP is missing.  Tried Git Lint integration.
+*	Build tests will have to wait?
+**	AP: Yes.    Travis is working on generic Linux.   What is missing is list of reviewers - just Ed and AP today, need more to assure compatibility. 
+=== Other Topics ===
+*	Bill: Note on conferencing. Use Zoom today, aware of policies.  If anyone has concerns, let Bill know. Bill's accounts won't route through China, could add passwords and waiting rooms.  Could also do webex. 
+*	Bill: From TSC. Asking each subgroup to lay out 6 month plan. Shared goal of getting through technical debt backlog.  Not sure will get through it, but that's the focus. A 1 year plan may include additional items.   Like big data or robustness.  Please share thoughts to the list.   Bill would like to work on top down use cases to evaluate what kernel drivers and applications should be able to do.   Attempt to find gaps from this analysis. Character device for remoteproc is a good example.  
+**	MP: We have some bottom up vs top down examples.  Some bottom up may not be implemented optimally, won't know until get down the road, so should expect some rework based on this.   Consider this an acceptable risk.  The top down will likely make some of these issues more apparent. Also agree that removing technical debt is what needs to be the focus. 
+**	Bill: Need to have a way to test patches we're accepting is important. MP: Agree
+
 = 2020-04-09 =
 == Attendees: ==
 Don, Bill, Clement Leger (Kalray), David Kauschke, Etsam Anjum (MGC), Mathieu Poirier (Linaro), Suman Anna(TI), Arnaud Pouliquen (ST), Ed Mooring (Xilinx), Siddarth Gupta (QC), Rishab (QC), 
