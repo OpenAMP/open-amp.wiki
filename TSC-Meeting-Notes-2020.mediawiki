@@ -1,3 +1,114 @@
+= 2020-05-12 =
+== Attended ==
+* Tomas Evensen (Xilinx) - voting member
+* Bill Mills (TI) - voting member
+* Grant Likely (Arm) - voting member
+* Ioannis Glaropoulos (Nordic) - voting member
+* Loic Pallardy (ST) - voting member
+* Jeff Hancock (MGC) - voting member
+* Clement Leger (Kalray) - voting member
+* Vicky Janicki (Linaro) - voting member
+* Mathieu Poirier (Linaro)
+* Ed Mooring (Xilinx)
+* Bruce Ashfield (Xilinx)
+* Stefano Stabellini (Xilinx)
+* Nathalie Chan King Choy (Xilinx)
+
+== Proposed Agenda ==
+* Tomas, Maarten, Bill: Present working group goals/aspirations for next 6 months
+* Bill: API stability & Zephyr policy
+* Pick additional topics from Ed’s Governance list. Options are:
+** Selection of new features for development
+** Testing
+** Documentation
+** Branching & tagging strategy
+** Release process
+
+== Action items ==
+* All: Continue API discussion by email
+* Stefano & Bruce: Document System DT & Lopper goals in OpenAMP Wiki at https://github.com/OpenAMP/open-amp/wiki/Future-Topics-for-System-Device-Tree-sub-group
+* Ed: Update the governance document to reflect what we're actually doing
+* Ed to do gap analysis of OpenAMP documentation & look at using Sphinx
+* Nathalie: Schedule next TSC call for July
+
+== Decisions ==
+* Stefano officially voted in as the new leader of System DT OpenAMP working group
+* Informal: OpenAMP releases to continue at cadence of 2x/year until there is a need to change
+* Informal: Consider Sphinx for documentation instead of exhaustive analysis
+
+== Notes ==
+* Bill: API stability. 
+** Shortly after last call, sent out an email.  (subject "[OA-Tsc] API and Wire protocol stability")
+** Looking at Zephyr API Lifecycle https://docs.zephyrproject.org/latest/development_process/api_lifecycle.html
+*** We don't need all the states before stable
+*** Zephyr only puts in deprecated state for 2 releases.  If you're only occasionally sync-ing up, the API you're using is not guaranteed to be there.  Think OpenAMP should take a longer approach.
+** Arnaud had suggested during openamp-rp call: They'd like to take even more aggressive stance & you only break the API when absolutely necessary & discuss each breakage.
+** Tomas: Different between machine local API & protocol between 2 machines.  Between machines should have long cycle & try to be backwards compatible.  If it's local & could re-compile, could have different.
+** Bill: We shouldn't break wire stability once the 2 projects are in sync upstream.  Should try to make older firmware compatible.  Functionality can evolve w/ different mechanisms.  But, any break of wire protocol needs to be reviewed by TSC.
+** Bill: What lets you evolve more rapidly is to have LTS, but think our project is too small to have resources to support LTS.  Better to have stronger API compatibility statement.
+** Tomas: Agree
+** Bill: We don't have a lot of control over what will change in kernel, just can voice opinion.  Scope of stability is in the projects we're adding that are independent of the kernel.
+** Tomas: Think you captured it well.
+** Vicky: equivalent of 2 years (time or releases) or allow it to slide w/ min/max.  Does one make it easier/harder than the other?
+** Bill: 2 years is easy policy to understand, but the range is if it's simple to keep it compatible then can stay longer, or if big problem to keep old way then can pick the shorter window.
+** Nathalie: Does time work for the seldom updaters?
+** Bill: If care about all the features, they will update often, but for some we are means to an end & they will want transparency.
+** Tomas: Like the idea of minimum time, but then up to maintainers if want to keep for longer period.
+** Stefano: Can ask for volunteer of maintainership for something that will disappear & if none, then remove it.
+** Bill: What timeframe to close the discussion?
+** Grant & Ioannis: Let's continue discussion by email
+** Tomas: Make decision at next TSC call
+* Tomas: Recap decisions from Board call:
+** TSC chair term is 1 year
+** TSC decides on changes of leadership in the sub-groups.
+** Tomas: Motion: Stefano to take over leading System DT
+** Vicky: second
+** No objections
+** Decision: Stefano is new leader of System DT sub-group
+* Stefano: System DT goals for next 6 months
+** Spec: Go into more detail & be more formal for domain configuration (nodes & new bindings that were under chosen & now under domains).  We added clear examples & wording, but would like to get it more precise.
+** Firewalls: We've been working recently on trying to formalize bus firewall configurations in System DT.  We have an initial proposal that will be presented tomorrow.  Will try to get that in.
+** Lopper: Bruce: Just pushed Beta version on devicetree-org & will make it public in a few hours to get issues & pull requests.  Aiming for more generalization & working with libraries.  Easier OOB.  There is a To-do file.  Got lots of good feedback from Kalray.
+*** Clement: Thanks for Lopper. We are just using for subset of DT & seems to work well.
+** Stefano & Bruce to write up the goals in the OpenAMP Wiki.  Nathalie will send link.
+* OpenAMP remoteproc
+** Kernel side: we're trying to play catch-up with what everyone is holding.  Until that is behind us, won't be too prescriptive about what we're trying to do.
+** Ed & Arnaud have some pull-requests to look at in next 6 months.
+** 12-months: Gaps to fill in once we collect all the use cases from what people need to upstream
+* GitHub issues & pull requests
+** Grant: Think PRs should be fine
+** Bill: This doc was written a while ago & not up to date.  Working model is PRs & not what the doc says.  People seem to assume that we're using issues.  Wendy had been using GitHub issues.
+** No one expressed objections
+** Ed: Update the governance document to reflect what we're actually doing
+*** Grant: This process is very developer-centric.  Should everything be covered at TSC?  We have very experienced engineers with how to do this stuff - are we trying to formalize or address a problem?
+*** Bill: Think we're just trying to rubberstamp what maintainers are recommending b/c want all the sub-projects to use the same approach.
+*** Stefano: This is a list of things that, at some point, someone needs to decide to have a working Open Source project.  TSC doesn’t have to decide all of them.
+* OpenAMP releases
+** Vicky: We just had a release: What does that mean?
+** Ed: openamp & libmetal
+** Tomas: Eventually, will have higher level services - should they have same cadence?
+** Bill: At least want to make sure there is a cohesive set that people can use at a given time
+** Tomas: Let's continue with 2x/year until there is a need to change.
+** Vicky: Makes sense
+* Documentation
+** Bill: A lot of projects use Sphinx & Read the docs
+** Vicky: Let’s try to be consistent & set expectations.  Will be important when for being certification-ready.
+** Nathalie: A lot on OpenAMP wiki right now
+** Bill: That's more project management/status, rather than "formal" docs
+** Ed: Release notes went into the GitHub release.
+** Ed: Had an assignment from Manju to look at OpenAMP docs to do a gap analysis.  Not sure what the priority is on that.
+** Tomas: Can you also look into where it should go when you do that?
+** Ed: Makes sense.  Would like assistance from someone who's up to the state of the art in the field.
+** Bill: Zephyr uses Sphinx and ends up with Read the docs
+** Grant: Linux kernel uses Sphinx
+** Stefano: Xen uses Sphinx
+** Clement: Kalray using Sphinx
+** Vicky: I think we can take that as a recommendation.  People will be familiar with use & setup.
+** Ed to do gap analysis of OpenAMP documentation & look at using Sphinx
+** Stefano: Sphinx is tool that lets you turn Markdown into HTML or PDF. Read the docs is an online CI loop for docs, which uses Sphinx to put it on website.
+* Next call: 2 months
+
+
 = 2020-04-17 =
 
 == Attended ==
