@@ -19,15 +19,16 @@
 * Stefano to present proposal for bus-firewall configuration in system device tree
 
 == Action Items ==
-* Nathalie sync up w/ Francois about who should be invited to System DT call (some individuals didn't get this invitation)
+* Nathalie sync up w/ Francois about who should be invited to System DT call (some individuals at DTE call didn't get this invitation)
 * Stefano to go back & discuss w/ Xilinx XMPU expert.
-* Stefano & Tomas to sync-up with Loic & Benjamin. Target for next System DT call to discuss how the 2 proposals combine.
+* Stefano: Revisit wording of IDs
+* Stefano & Tomas to sync-up with Loic & Benjamin. Target for next System DT call to discuss how the 2 proposals combine.  Include description of the use cases you're giving solution for.
 
 == Notes ==
 * '''TO DO: Link to Stefano's slides'''
 * Resource Groups will become more important
 ** Collection of devices accessible by 1 or more domains
-** Chane we made: Use different property name. To avoid confusion & b/c definition diffferent, used "include" instead of "access"
+** Change we made: Use different property name. To avoid confusion & b/c definition different, used "include" instead of "access"
 ** What if you have device you want to share across multiple domains?
 *** Using resource group for sharing, it becomes clear which resources are shared across domains & easier to check 
 ** Also will use for bus firewalls
@@ -65,16 +66,16 @@
 *** Everyone is blocking all stream ID
 *** Domain 0 blocking at higher priority
 *** Domain 1 & Domain 2 are allowing Domain 0 to access
-** Benjamin: Opposite of what I proposed from ST POV. Fitter rules from network firewall when I see that.  ST popose to set firewall depending on node more like pin control configuration. This is quite different POV.  Difficult for me to catch on this.
-*** Tomas: On each node ST says to set each firewall.  For us, we see it more of a SW configuration than a HW description, so you can change it without changing the DT that describes the HW.  So, we put these in different places.  That's a goal for us.  Also, we want to express things as "I have resources here, what do I want to protect from" b/c think that's how SW & Safety folks think.  The other way would be to say each master doesn't affect memory or a device or someone else, but then if you do it in 1 place, you don't have the security or safety around it.  So, if someone adds a new Ethernet controller somewhere, you don't have to rememberto say also this one doesn't mess with my region.
+** Benjamin: ST propose to set firewall depending on node more like pin control configuration. This is quite different POV.  
+*** Tomas: On each node ST says to set each firewall.  For us, we see it more of a SW configuration than a HW description, so you can change it without changing the DT that describes the HW.  So, we put these in different places.  That's a goal for us.  Also, we want to express things as "I have resources here, what do I want to protect from" b/c think that's how SW & Safety folks think.  The other way would be to say each master doesn't affect memory or a device or someone else, but then if you do it in 1 place, you don't have the security or safety around it.  So, if someone adds a new Ethernet controller somewhere, you don't have to remember to say also this one doesn't mess with my region.
 **** Keep HW & SW config separate
-**** Describe what youw ant to protect
-** BenjamiN: We don't have this problem of everything is allowed & need to block everybody or open to some groups.
-*** Loic: Maybe not 100% opposite.  We can verify at runtime that we can access the resource.  So, we know where to look in firewall config so we know where to access it.  If we can't, we can request access via secure monitor, that will open firewall for the SW.  Here, it's more initial firewall config that you wwant to describe.  Now I understand the different domains, but I don't understand the priorities.  For me, you have access or don't.
+**** Describe what you want to protect
+** Benjamin: We don't have this problem of everything is allowed & need to block everybody or open to some groups.
+*** Loic: Maybe not 100% opposite.  We can verify at runtime that we can access the resource.  So, we know where to look in firewall config so we know where to access it.  If we can't, we can request access via secure monitor, that will open firewall for the SW.  Here, it's more initial firewall config that you want to describe.  Now I understand the different domains, but I don't understand the priorities.  For me, you have access or don't.
 *** Stefano: In the firewall, you do/don't have access.  Priority is to simplify the writing of the rules for someone who wants to protect more than they can protect.  If can't protect the priority 9, will throw an error.  So, you can write the rules so it matches what does/doesn't get protected.
 *** Loic: If you put levels of priority, you will add much complexity in tools to protect something.  You may change the firewall config & SW was working fine as priority 6, but then you lose access to the resource b/c you added something w/ priority 7.  We should not jeopardize SW execution.
 *** Stefano: Agree w/ sentiment that priority field would simplify the spec & simplify understanding from SW.  Reason we might have to have it (maybe optional) but the HW firewall on Xilinx board is taking complex configuration.  So, the tool might have to know the priority to play some complex tricks to generate firewall rule & not simple 1:1 translation.
-*** Loic: So, you ahve certain amt of entries & can't protect everything.
+*** Loic: So, you have certain amt of entries & can't protect everything.
 *** Stefano: Additionally, our firewall rules have address masks & need to group together >1 address range.  Because of this, the priority info would be useful for Lopper to be able to generate the complex set of rules in the language the firewall understands.  If you don't want to use priority, just put 9 for everything.  Stefano to go back & discuss w/ Xilinx XMPU expert.
 *** Tomas: Could say block, allow, desirable block
 *** Loic: Yes, something like that.  
@@ -85,34 +86,34 @@
 *** Stefano: The idea is that highest priority must be applied (9 in this example), but like the feedback of block, allow, block-desirable, allow-desirable.  Will go back & try to clarify.
 *** Mark: How would user know if it's protected if it's desirable?  It may change
 *** Stefano: SW will only get description of what it should access.  We are generating a traditional DT out of this.
-*** Loic: Think this is wher eis complementary w/ Benjamin proposal. At runtime, can check b4 accessing peripheral that we have access for it. Important b/c w/ system DT you want to link firewall config w/ DT node enabling & broadcasting info for all the SW running on the platform. But, you know it was working for customer & customer can update kernel & DT with/without changing the firewall.  Where HW is not safe, you will catch & not boot kernel & put message on console.  Benjamin ahs done proposal on list: Before probing drivers check that it's allowed & that way know that firewall is well configured & aligned w/ DT.
-*** Tomas: I'm hearing that 1 view of firewall is high-level initial firewall (what we have here). You guys need lower-level firewall at rungime.
-*** Loic: Yes, this is why both proposals can fit together.  We need way to put together initial firewall. ST has multiple firewalls.  We should, thanks to this list, be able to generate firewalls for DDR, internal RAM, etc.  Today, we don't have generation from 1 to DTS/DTB & customer may update over the air just a part of system.  Need to be able to boot in safew way U-Boot & kernel to check that it's OK.  
-*** Tomas: Runtime verification is really important.  We discussed in a previous call, if you have a description like this, how you describe your fierewall will be vendor specific.  We will have a back-end to Lopper specific to us. ST might want to have a Lopper back-end that adds per-device attributes.
+*** Loic: Think this is where is complementary w/ Benjamin proposal. At runtime, can check b4 accessing peripheral that we have access for it. Important b/c w/ system DT you want to link firewall config w/ DT node enabling & broadcasting info for all the SW running on the platform. But, you know it was working for customer & customer can update kernel & DT with/without changing the firewall.  Where HW is not safe, you will catch & not boot kernel & put message on console.  Benjamin has done proposal on list: Before probing drivers check that it's allowed & that way know that firewall is well configured & aligned w/ DT.
+*** Tomas: I'm hearing that 1 view of firewall is high-level initial firewall (what we have here). You guys need lower-level firewall at runtime.
+*** Loic: Yes, this is why both proposals can fit together.  We need way to put together initial firewall. ST has multiple firewalls.  We should, thanks to this list, be able to generate firewalls for DDR, internal RAM, etc.  Today, we don't have generation from 1 to DTS/DTB & customer may update over the air just a part of system.  Need to be able to boot in safe way U-Boot & kernel to check that it's OK.  
+*** Tomas: Runtime verification is really important.  We discussed in a previous call, if you have a description like this, how you describe your firewall will be vendor specific.  We will have a back-end to Lopper specific to us. ST might want to have a Lopper back-end that adds per-device attributes.
 *** Loic: we put link where to check in HW. It's fixed. Like interrupts, how they are fixed. CAN you know is protected by this part of firewall & so you can check it's well configured there.  Here it's more dynamic for initial config of firewall that we'll generate.  In Lopper, will have different generation of firewall for NXP, Xilinx, ST, etc.
 *** Tomas: Yes. We are trying to see if there is a way at higher level for user who moves from ST, NXP, Xilinx part doesn't have to do it in a different way.
 *** Stefano: Or at least can use same flow to generate firewall rules 
 * Open issue: ID Space 
 ** Stefano: Xilinx firewall takes IDs that are effectively Stream IDs (IO MMU ID). What do you use?
 ** Loic: We can identify all the masters
-** Stefano: I'l lhave to be careful how I word it so each vendor can have its own ID
-** Loic: Example: PCIe master on bus w/ lot of security issues. When we are on open platforms, each CPU on our SoC has own ID, but masters like PCIe can select the ID. If I don't have close & secure platform, I can have CortexA controlling PCIe & PCIe can access what Cortex A can access. If I want to secure the platform & create sandbox for PCIe, I can dynamically change ID fo the PCIe. PCIe will need its own domain, sandbox, memory.  Have this on set-top-box chipset b/c 4K programs & encrypted video, have to close everything to ensure the key will never be sent & can't attack the SoC.  Need to restrict access of PCIe card.
+** Stefano: I'll have to be careful how I word it so each vendor can have its own ID
+** Loic: Example: PCIe master on bus w/ lot of security issues. When we are on open platforms, each CPU on our SoC has own ID, but masters like PCIe can select the ID. If I don't have close & secure platform, I can have Cortex-A controlling PCIe & PCIe can access what Cortex-A can access. If I want to secure the platform & create sandbox for PCIe, I can dynamically change ID of the PCIe. PCIe will need its own domain, sandbox, memory.  Have this on set-top-box chipset b/c 4K programs & encrypted video, have to close everything to ensure the key will never be sent & can't attack the SoC.  Need to restrict access of PCIe card.
 ** Stefano: PCIe is dynamic & more complex
 ** Loic: Can start by doing it static.  If we want to isolate PCIe, can do it from beginning.  Customer may want
 ** Stefano: What is name of property you use?  master ID?
 ** Loic: can call it Master ID
 ** Stefano: Good way
-** Rob: IDs are usually HW-specific.  This is why we have varial # cells, that makes up ID for controller/provider
+** Rob: IDs are usually HW-specific.  
 ** Loic: It's a bus ID, so ID for translations sent by 1 master
 ** Rob: Ultimately, you want ID tied to HW somehow. IOMMU: Stream ID + some other info. Want to avoid making up your own #s.
 ** Stefano Could say they are bus mastering IDs to avoid making up #
-** Rob: Clock IDs are usually just made u, but sometimes correspond to register offsets.  To back up a bit: Where is the descriptoin of the HW in a not DT terms, b/c you're giving me the solution, but it's hard to see the problem.  Can you express it as "request access from OS", "boot time configuration".  Can you enumerate the use cases & requirements.
+** Rob: Clock IDs are usually just made u, but sometimes correspond to register offsets.  To back up a bit: Where is the description of the HW in a not DT terms, b/c you're giving me the solution, but it's hard to see the problem.  Can you express it as "request access from OS", "boot time configuration".  Can you enumerate the use cases & requirements.
 ** Tomas: In our case, the problem statement is firmware during boot. Get master IDs & address ranges to protect.  HW registers to be programmed by the firmware that's running on a special processor.
 ** Rob: I expect most implementations will be firmware based for all the resources. I'm getting patches on list from ST & proposals on this call from Xilinx, and discussion on the call.  Bit of disconnect.  Would be good if you could work together to come up w/ 1 solution, or why there should be 2 solutions.
 ** Tomas: We should get together w/ ST
-** Loic: We need to align on vocabulary & come back on execution domains to see what is an execution domain (not just SW, U-Boot, kernel, Xen) but also master & mode (secure/non-secure). So, we can see wehre ID coming & is it enough or if it needs to be associated to something else.
+** Loic: We need to align on vocabulary & come back on execution domains to see what is an execution domain (not just SW, U-Boot, kernel, Xen) but also master & mode (secure/non-secure). So, we can see where ID coming & is it enough or if it needs to be associated to something else.
 ** Stefano: Can put the 2 proposals side-by-side & see where they are aligned/not
-** Tomas: Assumptin has been that this will be rpe-processed to get to firmware. This info by itself will not be there at runtime, to set up the initial firewalls.
+** Tomas: Assumption has been that this will be pre-processed to get to firmware. This info by itself will not be there at runtime, to set up the initial firewalls.
 
 = 2020-Apr-06 =
 == Attended ==
