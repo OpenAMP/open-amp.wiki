@@ -2,6 +2,57 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 
+= 2020-06-04 =
+==	Library: ==
+*	Ed: Working thru pull request backlog.  An old issue pr 169 - NXP introduced zero copy implementation of rpmsg in 2016.  Xamei wants to re-introduce.  Add ~6 new API's, thus should be made at an expanded level.  Not sure why the API's were removed.
+*	Bill: Done in code size reduction efforts
+*	AP: Agree. The feature is useful.  Does increase footprint to 0.5 KB.  
+*	Ed: It uses reserved fields to carry pointers - makes me nervous.
+*	Bill: If reserved becomes unreserved, problems followed. 
+*	Ed: Skeptical of overall utility since using the same buffer space. Apparently Xaomi has a use case for this implementation.
+*	AP: Could have another solution - not release virtio buffer itself. If use reserve field, then tomorrow it evolves, we would have to adapt the protocol and can propose something else.
+*	Bill: Agree finding solution at VirtIO level is better. Thoughts?
+**	Silence
+***	RFC patch for audio over rpmsg changed buffer numbers and size?
+*	MP: Noticed.  Recommend making this configurable.
+*	Ed: Keeps coming up. 
+*	MP: Two variables.  rpmsg to communicate between host and guest, so can tell them to use whatever size they want if configurable.  Per Eds comment, changing # of buffers between host and ?  which is different.
+*	Ed: Missed the distinction.  Also an issue that comes up periodically - kernel implementation & user space implementation - how closely should these be tied together?  
+**	Kernel or MCU user space?
+**	Ed: Both. Still in realm of rpmsg, but out of scope of kernel rpmsg.   Number of proposed extensions that could be done in kernel or user space.  Need to decide how we want to keep aligned. 
+**	Bill: Answer:  Library and kernel must be interoperable, common features remain interoperable, ?.   Shouldn't hold one up for the other. example - audio use case - rpc breaks use case.  kernel to kernel can do something different. 
+**	Ed: Will add note to docs. Really want to get this out there for approval.
+**	LP: The size of rpmsg is fixed by virtio layer - for QC implementations, they do it differently, we need to get the app level size of buffer.  A patch needs a user to integrate.  Have to be independent from the way we send  rpmsg - must be able to get the size.  Need to be aware at user level. 
+**	Bill: Where are tty/rpmsg patches?
+**	AP: Today, Bjorn wants tty in sha driver. Not aligned atm. Don't want to advance until find common solution. 
+**	Bill: Have  a use case and current solution somewhat of a hack.  Going thru tty system is pure overhead. 
+**	LP: Multiple use case requests from customers. Need to address different flows. 
+**	Bill: Even when using complex s/w w/ pipes, a simple debug console is important.
+**	LP: Yes, and virtio console important(?).
+**	Bill: Don't want disk/rpmsg, but tty needs the extra effort.
+**	Clement: Not doing network control / rpmsg. A side channel on rpmsg instead.  Data over the network.  rpmsg used to send declaration of network devices.  
+**	Bill: Thought tty driver was using get message size and would now also use wildcarding in pinpoint name.  Might be good example
+**	AP: Yep could be. Would be interesting to have simple client that user can get on to status project w/ co-processor. Today it's missing. Linux today doesn't have a way to use it. May have to modify sha driver. Something missing at service level in rpmsg protocol.  tty is one solution, a better one?
+**	Bill: would like driver to be subtracted decode. 
+**	AP: Would be nice to comment on the series.
+**	MP: Last time checked, thought a conversation over maillist w/ Bjorn - was Bjorn reply still need clarification?
+**	AP: Replied to Bjorn, did I miss a message?
+**	MP: Will research and forward Bjorn's answers in the list.   Thought it was closed.
+**	Bill: Bjorn proposed merging rpmsg into character driver, not sure like
+***	LP: Schedule Bjorn call?
+***	MP: Or ask Bjorn to join this call bi-weekly?
+== Kernel Update from Mathieu: ==
+*	MP: Nothing controversial on ML. Patchset sent out were later revisions of existing sets, so a bit easier. 2 patches from Suman, all asks were there.  Bjorn and MP have acknowledged.  Bjorn sent out v6 of loader.  MP +1'd.   Vhost rpmsg API introduced by Gennady - 1st patchset is not controversial - just some refactoring.  He is changing number and size of buffers for guest interaction which will require revision - will let him know what needs to change today. MP sent out new revision for remote P, started by bootloader a consensus reached w/ Bjorn.  Both TI and ST looking to address this.  
+*	Kernel can start remoteproc
+*	Bill: TI wants to prevent kernel from changing remoteproc state
+**	MP: Pushed out to later revision of patchset after easiest use case was handled.  Looking for reviews.  Need solution for core part prior to expanding to other use cases.
+*	MP: Last item: Ben's new spin on Xilinx for r5 processor - will start review today or early next week.  Support for name extension in rpmsg protocol - Bjorn has asked for examples, need Suman's input. AP provided his.
+**	Suman: will do that.
+*	Suman:  System DT.  Rob involved asking about bindings. Do we know where we are with respect to this?
+**	Bill: Ben's response spot on - System DT will take months, so get basic support in and then enhance.
+**	MP: will continue to review and push forward Ben's work vs waiting for System DT.
+**	Ed: Ben, Stefano and others discussed - Ben wrote on advice of those doing the work since he won't be ready externally for several months.  May not be many Linux DT changes anyway.
+
 = 2020-04-23 =
 == Attendees: == 
 Don, Bill, Mathieu Poirier, Suman, Arnaud Pouliquen, Clement Leger (Kalray), Ed Mooring, Etsam Anjum, Rishabhb(
