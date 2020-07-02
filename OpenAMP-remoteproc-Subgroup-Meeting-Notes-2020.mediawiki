@@ -2,6 +2,91 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 
+= 2020-06-18 =
+== Attendees: ==
+Mathieu Poirier (Linaro), Bill Mills (TI), Ed Mooring (Xilinx), Stephano (Xilinx), Suman Anna (TI), Etsam Anjum (Mentor), Poonam (NXP), Arnaud Pouliquen (ST), Clement (Calray), Loic Pallardy (ST)
+== Library: ==
+* AP: no big update today
+== CI ==
+* EM: Working on CI in Linaro LITE this week
+* MP: It would be nice to have CI for kernel side also
+* EM: LKFT may be doing some of that
+* BM: What are you trying to do in your CI
+* EM: Trying to test Xilinx R5 (will generalize to others later), get building first
+* EM: After get working on Xilinx would like to see working on other devices
+* EM: Using LAVA as framework today and Linaro has collection of Xilinx, ST, and NXP (also TI BTW)
+* BM: What would be target platform for NXP
+* P: Currently a layerscape device with multiple Cortex-A but we should be looking at a device with Cortex-A + Coretx-M or Cortex-R
+* EM: It will be a while yet, still working on getting build simplified, currently build uses lots of Xilinx tools & frameworks etc
+* BM: What exactly are you doing?
+* EM: Build on QEMU Xilinx first, then Xilinx HW, Build for R5 baremetal or FreeRTOS, and test against Xilinx vendor kernel
+* EM: Hope to get upstream kernel once the Xilinx R5 driver gets upstream (being worked by Ben)
+* MP: Really good to get even this level as it enables others to get do the work for thier platforms
+* MP: Would be good to have golden images for the RTOS side for kernel testing
+* EM: Want to test Linux userspace open-amp also
+* MP: need some CI due to the patch volume
+* AP: what do you want to test?  We need to test some services.  Need some specific kernel drivers as modules
+* LP: there is already some tests in kernel, maybe not enough but it should be common to all
+* AP: Yes service already exists in Zephyr could be adpated for baremetal and FreeRTOS
+* MP: Yes something simple would be enough for now
+* MP: Example, the endian handling stuff on list, for now need lots of tested-by signoffs but CI would help offload that
+* P: What HW would you like?
+* BM: What is your interest?, A<->A, M/R<->M/R are possible but most common is A<->M/R
+* MP: check with Peng Fang, what is his use case
+* P: We are doing A to A using Linux <-> U-boot
+* MP: Would like Peng's feedback on mcu sync patchset that is on V6
+* P: Maybe we can do presentation next week.  We wanted to talk about rpmsg-lite also
+* P: Looking at LBI-21 in Linaro looking at robustness
+* MP: yes plan on working that but right now we are just working on the first step, rpmsg working with processor preloaded rproc
+
+== Kernel Update from Mathieu: ==
+=== Pre meeting start ===
+* MP: some work on tty and rpmsg with ST
+* BM: I think tty is a great use case to prove rpmsg
+* MP: yeah but ST's version has made it very ST specific, hope to rework that some, may align 
+=== Main meeting agenda ===
+* MP: Bit quite due to kernel merge window
+* MP: Reviewing Audio between hypervisor and guest using rpmsg
+** Author knows that changing message size and number for everyone would break things, just want to get the RFC out, MP has suggested an approuch
+** Endian is being specified as always LE to match virtio spec
+** BM: This is good to get specified and probibly OK as most people are uisng LE today. Is anyone using big endian?? 
+** BM: Is microblaze always LE?
+** EM: No can be both. But don't use rpmsg for microblaze today (at least in main product)
+** BM: Estam do you use mixed endian?
+** EA: no big nedian
+** MP: What about Calray
+* Clem
+** P: NXP P220 would be powerPC BE but not using rpmsg with that config
+** EM: Wondering about PowerPC Xilinx, but would not be up to date kernel
+** AP: Should we define endian for the payload also?
+** EM: should not assuming anything about payload
+** BM: defined messages like name annoucment etc should specify endian
+** AP: so we can't use BE <-> LE?
+** BM: no it can be handled but should be up to the application to define the method, fix it at LE makes sense and should probibly be recommended approuch
+* MP: Working with Ben on Xilinx R5
+* MP: patch from Clement fixing memory leak
+* MP: Suman patches C66 and C71
+** SA: Just waiting for Rob for bindings on C66
+** SA: Need MP review on "helpers", will send e-mail ping on excatly the patch
+* MP: new rev of name extension, should be ready
+* MP: endian "conversion" patch
+** Need tested by from everyone
+* SA: Want to discuss Ingenic driver from Paul
+** first non-ARM platfrom, using MIPS platform that does not use PM runtime
+** got pointed to old patch for prepare/unprepare
+** MCU sync series does not have this and will need rebase
+** MP: surpised that Bjorn picked up patch and the problems it caused
+** MP: you want me to clearly suggest how to proceed
+** SM: Yes, currently we have basiclly two PM states, one in RP and one in PM RT, not great
+** MP: will reread again and suggest way forward
+** SM: have patches to fixup every other platform if we keep current structure
+** SM: We have auto suspend feature that this breaks
+** LP: prepare/unprepare was refused by Bjorn before so we found other ways, a bit funny that he picked it up now.  Original idea was to power the core & memory not start the core.  Can still be useful for crash case etc.  Now we are doing prepare in platform specific load functions.
+
+== Other items ==
+* Mathieu suggested we publish the recordings
+** right now they are private to Bill for use with notes
+
 = 2020-06-04 =
 ==	Library: ==
 *	Ed: Working thru pull request backlog.  An old issue pr 169 - NXP introduced zero copy implementation of rpmsg in 2016.  Xamei wants to re-introduce.  Add ~6 new API's, thus should be made at an expanded level.  Not sure why the API's were removed.
