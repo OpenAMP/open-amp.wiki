@@ -2,6 +2,47 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 
+= 2020-07-02 =
+== Attendees: ==
+Mathieu Poirier (Linaro), Bill Mills (TI), Dan Milea, Ed Mooring (Xilinx), Stephano (Xilinx), Suman Anna (TI), Etsam Anjum (Mentor), Poonam (NXP), Arnaud Pouliquen (ST), Clement (Kalray), Loic Pallardy (ST)
+
+=== People referenced in discussion ===
+GL: guennadi.liakhovetski@linux.intel.com
+
+== CI ==
+* EM: LITE virtual sprint, spent most of my time updating LAVA and docker, still working on simplifing Xilinx build process.
+* BM: what was the context
+* EM: updating debian VM to do this work LAVA & docker, still targeting Xilinx QEMU then Ultra96
+* EM: CI is still priority for me
+* EM: currently doing Yocto build of world
+== Library: ==
+* AP: Not much, some discussion on cmake (would require newer min version)
+* AP/EM: 3.5 suggest
+== Kernel Update from Mathieu ==
+* MP: helper function from Suman, OK now
+* MP: GL has patch that uses host API that makes sure endianness matches host processor
+** AP: Have tested on ST platform, would be good to test on BE
+* MP: 10 new patch sets have shown up
+* Bjorn
+* Rashhab extend 
+* glink & rpmsg
+* vpoc: signal API to rpmsg-char (may be glink specific)
+* vpoc: use signal API 
+* Rashab: enhance coredump, v6
+* Suman: K3 R5F
+* Prepare/unprepare
+** Move what Paul had done to prepare/unprepare
+** SM: Bjorn picked it up, its on rproc-next
+** MP: Now this is done we can move fwd with MCU sync
+* CB mod MFS on qualcomm
+* Kishon, beefy patch set for rpmsg between host over PCIe, vhost NTB PCIe NTB (Non-transparent bridge)
+* LP: A lot of qualcomm patches get merge w/o multi vendor discussion. Need to get more discussion
+* MP: need to align on roadmap
+
+== Other items ==
+* MP: Ed, how is the openamp documenetation?  People are asking me
+* EM: Its on the todo list, user docs are needed
+
 = 2020-06-18 =
 == Attendees: ==
 Mathieu Poirier (Linaro), Bill Mills (TI), Ed Mooring (Xilinx), Stephano (Xilinx), Suman Anna (TI), Etsam Anjum (Mentor), Poonam (NXP), Arnaud Pouliquen (ST), Clement (Calray), Loic Pallardy (ST)
