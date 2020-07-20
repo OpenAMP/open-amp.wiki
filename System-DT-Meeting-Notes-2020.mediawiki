@@ -1,3 +1,116 @@
+= 2020-Jul-20 =
+== Attended ==
+* CVS
+* Dan Milea
+* Eric Finco (ST)
+* Etsam Anjum
+* Bruce Ashfield
+* Ilias
+* Josh Pincus
+* Nicolas Saenz Julienne
+* Loic Pallardy (ST)
+* Grant Likely
+* Tomas
+* Rob Herring
+* Kevin Chappuis
+* Nathalie Chan King Choy
+* Stefano Stabellini
+* Ed Mooring
+
+== Agenda == 
+Stefano to present unified proposal based on ST and Xilinx proposals, along with example
+
+== Action items ==
+* Stefano to share slides
+* Xilinx and ST to discuss interconnect binding, considering that it could be expanded beyond QoS, and review Rob's earlier feedback to Benjamin on pin control
+* Stefano to check if configuration interface assumes that IDs are global
+* Stefano to work with Bruce to prototype something w/ Lopper to generate a bus firewall configuration table
+* Stefano to present openamp-remoteproc binding for System DT at next call
+	
+== Notes ==
+* This proposal describes bus firewalls that includes HW description of firewall controller, as well as configuration part in System DT
+** ST & Xilinx proposals were very complementary
+* Might have multiple Firewall controllers
+* Need a new ID space to say what's blocked & what's allowed
+* Firewall configuration in System DT is older part of proposal
+* Firewall Controllers
+** What to protect who
+** Came from ST proposal (Benjamin's patches to LKML)
+** For Xilinx, firewall-cells will be 0, but it's important b/c some vendor specific info might need to be passed
+** Firewall-0 property: Which controller should be configured to protect this device to prevent accesses. 1, 2 are additional info that you might need to program to protect ctrl0
+** Loic: We can have list of firewalls
+*** e.g. memory controller (serial NOR)
+**** Can have memory map view of serial NOR
+**** May have firewall to protect access to controller, one to protect access to memory map address space
+* Bus Master ID
+** Need to be able to identify the thing you want to block
+** ID of the firewall space
+** Has its own device ID (bus master ID)
+** Txns get marked by bus master ID
+** Doesn't need to be global. Could be per controller. -> controller phandle + number
+** On Xilinx boards, they are global (so all IDs are same), but this gives us the flexibility
+** Rob: We already have the interconnect binding that deals with bus master side of SoC.  This would need to fit into that somehow.
+** Loic: Properties to define bus ID for any master?
+** Rob: Binding called interconnects for describing bus hierarchy on DMA side
+** Loic: e.g. PCIe, Ethernet, USB, which are masters on the bus. We can assign them specific ID. e.g. processor non-secure context will have same ID as CPU, but if need to isolate completely from PCIe controller b/c sharing DDR, can allocate specific bus master. Notion of programming the master ID for 1 master
+** Stefano: CPU can have bus master ID property too
+** Rob: Why wouldn't it be firewall-cell
+** Loic: Could, but we suppose that at one moment we need to know where to get our ID. e.g. at runtime, if need to check access rights, need to know where our ID is programmed
+** Stefano: There's what you need to protect & what you need to protect from.
+** Rob: You could define a single property w/ 3 entries. First two are for bus master side & 3rd for slave side
+** Loic: Might not be in the same controller
+** Rob: Doesn't matter. Device w/ 2 interrupts could go to 2 different interrupt controllers.
+** Stefano: Given that the 2 functionalities are so different, it's easier to understand if they are separate
+** Rob: Convince me that they are that different.  
+** Stefano: Will look up interconnects to understand that binding
+** Rob: If someone hasn't already put interconnects in CPUs, that's coming
+** Stefano: Reason why really different, there are peripherals that are only slaves or only masters or both from firewall perspective. It's really easy to mix them up.  For clarity, it would be very good to clearly marked as separate, whether in multiple or single property.
+** Rob: You're having 2 different properties referencing the provider
+** Stefano: Do you have suggestion to make it follow 1 pattern
+** Rob: Combine it into 1 property. What you've copied from is pin control binding
+** Loic: If need to dynamically change the firewall. Lopper use case if you want to release or not.
+** Rob: Explain why you want to do that & justify it.  
+** Loic: About interconnect src & destination?
+** Rob: It's getting expanded
+** Loic: Indeed, Stefano, we need to look.  Maybe firewall could be described as a bus in that way.  Let's see if can use the same descriptions.
+* Configuration
+** Won't cover details of this b/c discussed it previous call
+** Only change is renaming firewall to firewallconf
+** To provide initial config of firewall
+** New concept: Resource group (e.g. domain@0, domain@1), can group together resources & share them across a domain
+** Firewallconf property
+*** Links to a domain or device
+*** Is it blocked or allowed & with what priority (block, allow, block-desirable to block if you can w/ priority #)
+** Firewallconf-default property
+*** So you can block everything easily
+* Full example
+** HW description same as before. 2 firewall controllers. CPU controllers w/ bus master IDs. 
+** Firewall-id
+** Bus-master-id if bus master
+** Running on cortex A cluster, other on Cortex R cluster
+** For the 2 shared resources, everything is blocked by default, except there is block-desirable 8
+** Lopper can retrieve the bus master IDs to write the config of the system
+* Will work with Bruce to prototype something w/ Lopper to generate a bus firewall configuration table
+** Rob: Are the bus master IDs defined in HW in global # space?
+** Stefano: Vendor specific. Yes for Xilinx.
+** Rob: Configuration interface assumes that they are.
+** Stefano: Idea is that the configuration space shouldn't assume that they are.  Worth double-checking.
+** Loic: Bus master ID is partially fixed for ST. Fixed for CPU. Programmable for other masters. This programming should be done by firmware at boot.
+** e.g. protect can from mmc0. Look at lpd ID. Retrieve the # and put in rules of table.
+* Loic: Summarizing, firewall config default is for System DT and to build config table for each firewall that would be programmed by firmware before you boot.  This property would never appear in U-Boot and kernel device tree.
+** Stefano: Yes, we would use at build time, before boot time
+* Loic: Interconnect is more for QoS & bandwidth. For us, need access right
+** Rob: That could be expanded
+* Ilias: Initial config would go away & not be exposed to kernel. Initial discussion on DTE is basic DT exposed to all the guests & bits of firmware will add what they want to configure
+** Loic: Firewall config will be used by System DT & tools like Lopper to build config table for firewall.  Will have list of all the config to set, entry by entry. Will be able to use firewall phandle or interconnect phandle to check your config if you can access a peripheral or not. You will keep the config table in the firewall node & set for the security only once. Firewall config info here is only needed by the System DT to create these tables.
+** Ilias: OK, sounds fine
+** Stefano: There are many steps before the boot time, this is where it's useful
+** Loic: e.g. Firewall init table not discussed yet w/ Stefano. Imagine 1st basic init w/ TF-A, then full table added & managed by OP-TEE and be able to overwrite properties for 1 existing node
+** Ilias: Let's discuss more on Wednesday
+** Loic: Stefano, can you come back on the domain node. It's mainly for system DT & this won't be used at runtime. More for the tools to know how to create the different layers for DT from boot until kernel one.
+* Stefano: Have been working on openamp-remoteproc binding for System DT. Would like to show at next call
+* Tomas: Once Lopper produces, will start to make easier to see when it's system DT & when it's DT for Linux.
+
 = 2020-May-13 =
 == Attended ==
 * broonie
