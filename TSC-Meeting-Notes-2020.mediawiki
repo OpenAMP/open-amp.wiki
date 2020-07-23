@@ -1,3 +1,103 @@
+= 2020-07-23 =
+== Attended ==
+* Tomas Evensen (Xilinx) - voting member
+* Maarten Koning (Wind River) - voting member
+* Vicky Janicki (Linaro) - voting member
+* Ioannis Glaropoulos (Nordic) - voting member
+* Etsam Anjum - voting member
+* Loic Pallardy (ST) - voting member
+* Poonam Aggrwal (NXP) - voting member
+* Mathieu Poirier
+* Nathalie Chan King Choy
+* Arnaud Pouliquen
+* Ed Mooring
+* Stefano Stabellini
+* Bruce Ashfield
+
+== Proposed agenda ==
+* Nathalie: Welcome to NXP as a new member company
+* Tomas: Update from the OpenAMP board meeting
+* Bill, Maarten, Stefano: working group updates
+* Bruce: Lopper update
+* Remaining governance items for discussion
+* When to reconvene?
+
+== Action items ==
+* All: Please contact Tomas & Nathalie if you are interested in being on the Code of Conduct committee.
+* All: If you have ideas for licenses or other items for our small budget, let the OpenAMP Board members know.
+* All: If you know anyone we should reach out to, who isn't yet active in OpenAMP, but it would make sense for them, please let Tomas & Nathalie know.
+* Stefano to send out example of Xen consensus & conflict resolution process
+* Nathalie: Shoot for 2nd week of September for TSC to schedule next call
+
+== Decisions ==
+* (Informal) openamp-rp call on devicetree bindings for remote procs is a different target audience than system-dt and boot-arch lists, because focusing on how to move forward while system-dt is sorted out.  So, do not need to cast the net that wide for next Thursday's call.
+
+== Notes ==
+* Nathalie: Welcome to NXP as a new member company
+** Poonam will be representing
+* Tomas: Update from the OpenAMP board meeting
+** Working on Code of Conduct. Looking for volunteers for Code of Conduct committee.  
+*** All: Please contact Tomas & Nathalie if you are interested in being on the Code of Conduct committee.
+** Bill will continue to lead OpenAMP-rp group after he leaves TI at the end of July
+** Budget: What we could use the budget on.  Currently, the main cost is infrastructure for website, etc.  Have been considering licensing safety checking software for CI loop.  
+*** All: If you have ideas for licenses or other items for our small budget, let the OpenAMP Board members know.
+** OpenAMP presentation by Stefano & Nathalie at ELC NA to spread the word about OpenAMP.  
+*** All: If you know anyone we should reach out to, who isn't yet active in OpenAMP, but it would make sense for them, please let Tomas & Nathalie know.
+** Etsam & MGC: White paper & Electronic Design News Magazine
+*** Electronic Design News Magazine: How you can use OpenAMP to communicate between domains in mixed criticality system. Added some extra bound checking in virtio & added prevention of interrupt __ attack.  https://www.electronicdesign.com/markets/automotive/article/21135976/using-openamp-to-address-mixed-safetycritical-systems
+*** White paper: Etsam & Jeff authored to introduce OpenAMP.  Focuses on OpenAMP library.  Working on incorporating info on System DT & App Services.  Then we will post on the website.
+* Bill, Maarten, Stefano: working group updates
+** Mathieu for openamp-rp
+*** Working through problems wrt introduction of new SoCs
+*** Rob thinks we should wait for System DT to be in place for new multicore remote processors to be added, but we can't really wait for that to happen.  This will be the topic of the next call.
+*** Character interfaces: Goal to consolidate things, while staying flexible. Challenging b/c vendors have implemented solutions over the years - need to work together to make the designs more generic.
+*** Virtualization: using RPMsg for soc-soc or communication over PCI bus
+*** Please join the call (more context than mailing list): The more people who join the discussion, the better the solution
+** Stefano for System DT
+*** Working on system DT binding for firewalls
+*** OpenAMP remoteproc binding
+** Nathalie: Should we invite the system-dt & boot-arch list to openamp-rp meeting?
+*** Mathieu: Focus will be on how to move forward while System DT work progresses. Rob would like us to be as System DT centric as possible.
+*** Stefano: Don't think System DT folks want to delay remoteproc.
+*** Loic: 2 aspects: Generating configurations for firmware (no link w/ remoteproc), How to describe shared resources (virtio, memories) which is missing generic DT definition for that.  Arnaud posted to openamp-rp list on this.  Non-standard way for how shared memory is defined & how to probe virtio bus.  Decoupling will require good bindings that are generic for everyone & will go in right direction for Rob.  In remoteproc working group need to work on standardization for vdev, RPMsg devices.
+*** Mathieu: Need to also discuss that w/ Rob.
+*** Loic: Maybe can review Arnaud's proposal. Will need to re-work patch proposal to make clearer.  We have some DT examples that can share.  Want to make sure bindings in good shape
+*** Mathieu: No need to cast wider net
+*** Loic: Agree
+** Maarten: App services
+*** Last summer demo on proxy running on Linux w/ RPMsg & services running on top to enable console, socket, file system.  Intent was to open source the proxy & have drivers tied to RPMsg.  It turns out, those drivers already exist.  If we support those drivers, then would be enabling app services in OpenAMP environment without virtualization with virtio drivers.  Putting some ifdefs in kvmtool to use the proxy part for remote OS w/ console, filesystem & vsoc domain unified between the 2 instances. Networking would be a possibility. Remote debug could be enabled.  This saves us from writing new drivers for the remote OS.  Aug 18 meeting
+*** Loic: Could we move to early Sept?  Know Loic & Arnaud will be OOO all of Aug.
+*** Nathalie: Send a question to list to see how many would be OOO in Aug who want to attend
+*** Maarten: May need to 
+* Remaining governance items for discussion
+** Code of conduct
+** Consensus & Conflict resolution
+*** Stefano: This is where Governance gets used most, in Stefano's experience.  Conflict/disagreement occasionally will arise.  It helps to have explicitly written down system to solve the conflict.  In Linux case w/ benevolent dictator, they would decide.  In other types of community, need to figure out how to decide, e.g. if maintainers don't agree.  
+*** Tomas: Any good examples we could use?
+*** Stefano: Xen suggests to try to resolve without vote.  If can't then vote among committers.  Way to express preference level (+1, +2, -1, -2).  Try to avoid -2 for everyone.
+*** Tomas: What if even # of maintainers?
+*** Stefano: Deciding vote becomes the TSC.
+*** Tomas: Anyone else have suggestions for templates we could take a look at?
+*** Stefano: We could just say TSC decides, since OpenAMP has a nicely defined TSC.
+*** Stefano to send out example of Xen consensus & conflict resolution process
+** Coding style guidelines: Checkpatch: Comes from Zephyr
+** New features: also discuss in working group calls
+** Testing: 
+*** Arnaud let us know what is current requirement for testing.
+*** Tomas: Do we have info on how ppl can contribute to CI loop or testing?
+*** Ed: Not yet.  It's still active development.
+** Documentation:
+*** How to move forward on decision wrt Sphinx
+*** Stefano: Think it is the right way to go, but it will take some effort to set up. Converts .rst markdown and creates HTML.  It's the most widespread tool in open source projects.
+*** Ed: Documentation is on radar, but not active yet.
+* Lopper update:
+** Tomas: It's available on devicetree-org GitHub. Being used by quite a few people.  One use is taking System DT & splitting up into traditional DT.  Bruce is adding features: YAML reader/writer, firewalls
+* When to reconvene?
+** Tomas: We have an OpenAMP Project update talk at Linaro Virtual Connect
+** Mathieu has a Linaro Virtual Connect talk about remoteproc & RPMsg in last year, current challenges & where we want to go
+** Nathalie: Shoot for 2nd week of September for TSC to schedule next call
+
+
 = 2020-05-12 =
 == Attended ==
 * Tomas Evensen (Xilinx) - voting member
