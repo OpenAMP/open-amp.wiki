@@ -28,6 +28,7 @@
 * All: If you know anyone we should reach out to, who isn't yet active in OpenAMP, but it would make sense for them, please let Tomas & Nathalie know.
 * Stefano to send out example of Xen consensus & conflict resolution process
 * Nathalie: Shoot for 2nd week of September for TSC to schedule next call
+* Nathalie: Send a question to list about rescheduling app-services call to September
 
 == Decisions ==
 * (Informal) openamp-rp call on devicetree bindings for remote procs is a different target audience than system-dt and boot-arch lists, because focusing on how to move forward while system-dt is sorted out.  So, do not need to cast the net that wide for next Thursday's call.
@@ -67,8 +68,7 @@
 ** Maarten: App services
 *** Last summer demo on proxy running on Linux w/ RPMsg & services running on top to enable console, socket, file system.  Intent was to open source the proxy & have drivers tied to RPMsg.  It turns out, those drivers already exist.  If we support those drivers, then would be enabling app services in OpenAMP environment without virtualization with virtio drivers.  Putting some ifdefs in kvmtool to use the proxy part for remote OS w/ console, filesystem & vsoc domain unified between the 2 instances. Networking would be a possibility. Remote debug could be enabled.  This saves us from writing new drivers for the remote OS.  Aug 18 meeting
 *** Loic: Could we move to early Sept?  Know Loic & Arnaud will be OOO all of Aug.
-*** Nathalie: Send a question to list to see how many would be OOO in Aug who want to attend
-*** Maarten: May need to 
+*** Nathalie: Send a question to list about rescheduling to September
 * Remaining governance items for discussion
 ** Code of conduct
 ** Consensus & Conflict resolution
