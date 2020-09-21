@@ -1,3 +1,37 @@
+= 2020-08-31 =
+
+== Attended ==
+* Krzysztof Kepa – GE
+* Mathieu Poirier – Linaro
+* Etsam Anjum – Mentor
+* Anrnoud Pouliquen – ST
+* Loic Pallardy - ST 
+* Suman Anna - TI
+* Dan Milea – Wind River
+* Mark Dapoz – Wind River
+* Tomas Evensen – Xilinx
+* Stefano Stabellini – Xilinx
+* Bruce Ashfield – Xilinx
+* Ed Mooring – Xilinx
+* Ben Levinsky – Xilinx
+
+== Agenda ==
+* Remote processor bindings
+
+== Action items ==
+* Stefano to send out examples and slides.
+
+== Notes ==
+* Stefano went through slides.
+* Overall idea:
+** 1. Specify remoteproc channels with minimal information in System-DT in a way that is as common as possible for all vendors. In particular, we are avoiding to have to specify the same memory regions in more than one place. A resource group is specially marked to contain most information.
+** 2. Use Lopper to create the vendor specific remoteproc specification.  Generating reserved-memory, etc. information that has duplicate information.
+* Discussion about how TI and ST might generate their specific information from this specification.
+* Stefano to send out examples and slides
+* Ben: Xilinx backend to Lopper is upstreamed and available as an example. Might change as upstreaming continues.
+* Question: How do we configure VirtIO?
+
+
 = 2020-Jul-20 =
 == Attended ==
 * CVS
