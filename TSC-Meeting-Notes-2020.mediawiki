@@ -1,3 +1,120 @@
+= 2020-10-09 = 
+== Attended ==
+* Tomas Evensen (Xilinx) - voting member
+* Maarten Koning (Wind River) - voting member
+* Vicky Janicki (Linaro) - voting member
+* Ioannis Glaropoulos (Nordic) - voting member
+* Etsam Anjum (MGC) - voting member
+* Poonam Aggrwal (NXP) - voting member
+* Grant Likely (Arm) - voting member
+* Jeffrey Hancock (MGC) - alternate voting member
+* Bruce Ashfield
+* Mathieu Poirier
+* Stefano Stabellini
+* Arnaud Pouliquen
+* Ed Mooring
+* Nathalie Chan King Choy
+
+== Proposed agenda ==
+* What are the working groups’ goals for the next 6 months?
+* Do those goals require any budget $? (e.g. tools licenses)
+* Governance: Stefano to present how Xen Project makes decisions and resolves conflicts
+* (as time allows) Governance: Discuss the next open item(s) on https://github.com/OpenAMP/website/blob/master/_pages/governance.md 
+
+== Action items ==
+* Maarten to post his app-services slides
+* Maarten to look into making a public repo of the app-services work so far
+* Stefano to share his slides
+
+== Decisions ==
+* Next call in December
+
+== Notes ==
+
+* Goals for next 6 months
+** OpenAMP RP
+*** continued upstreaming of vendor patches
+*** name service extension finalization
+**** End point announces itself w/ name service announcement
+**** Want to have wild-carding so driver can bind to 
+**** Complication: Name service also being used by vhost side of RPMsg.  
+*** Detach model upstream
+*** Possible protocol changes to support this fully
+**** Right now in 5.9 cycle have capability to attach to remote processor core instead of booting it (application side). This only half of the whole feature.
+**** The other half is when we have attached & want to stop it or that remote processor is crashing. How do we recover the system?  Should the application processor be able to take care of it when it's not lifecycle manager?
+*** CI
+**** Working towards getting something that we can regression test against
+*** rpmsg char create / destroy channels from userspace
+**** Driven by Aurnaud from ST
+**** Aligned approach w/ Bjorn
+**** Some missing functionality from userspace from RPMsg character driver
+**** So that Arnaud can upstream his RPMSg tty driver
+**** Makes userspace more complete. Broadens use cases
+*** rpmsg tty
+**** Driven by Arnaud to generate remote tty device from remote processor
+**** Would like remote processor to create a tty that Linux can see, lightweight on RP side. No new virtio channel.
+*** Next meeting: Oct 22
+** System DT
+*** Finalize: Need to solidify OpenAMP RP  to generate remote processor bindings
+*** Finalize: Bus firewalls w/ ST - getting closer to be finished 
+*** Introduce support for above in Lopper
+*** Next meeting: Oct 22
+** App-services
+*** Goals from original meeting remain: Enable connectivity for network access, console access for higher level applications & middleware to use their expected ways to 
+*** Enable higher level APIs for collaboration & connectivity in AMP environment when no Hypervisor w/ guests running natively.  Daemon still there, based on KVMtool.
+*** Want to align system architecture w/ when there is a Hypervisor
+*** Want to use protocols that exist
+*** Working on network & vsoc to have socket based IPC without network stack
+*** Exploring alignment w/ Stratos project & System DT
+*** Have been using KVMtool git, but haven't pushed changes up yet
+**** Bill: Public repo of fork would be good 1st step
+**** KVMtool is a VMM, but in our case we have a remote machine instead of virtual machine. Could have adapter for KVM & for OpenAMP.
+*** Would like to demo at next app-services meeting
+*** Next meeting: Oct 27
+*** Bill: Is the presentation available from app-services meeting last month? Not yet
+*** Bill for Loic: He would like to see app-services model expanded to include some support of RPMsg.  Maybe not in 1st 6 months, but hopefully in next 6 months.
+**** Maarten: Helpful to have access to that low-level mechanism for configuration. Could try to engage RPMessage community
+**** Bill: There is work underway in audio space
+*** Arnaud: Relationship across groups - RPMSg services, generic DT to represent remoteproc node between SystemDT & RP groups: How to have cross-functional discussions?
+**** Tomas: Identifying at steering committee. Could invite other working group speakers to that working group's meetings.
+**** Stefano: Having system DT under OpenAMP is so we can collaborate
+**** Maarten: Will have to align on sharing config space & sharing interrupts.  Will start joining RP call.
+*** Maarten: Is anyone able to work on having an open source runtime like Zephyr, instead of our proprietary one?  Would help to have a developer collaborator in open code base.
+**** Stefano: In Stratos: Use Zephyr as Dom0 on Xen, then run KVMTool there to provide virtio back-end
+**** Maarten: We're seeing KVMTool as a Linux tool in the system & that the remote OS be Zephyr.  But a system without Linux is interesting.
+**** Stefano: B/c need to be privileged, want to be small, hence looking at Zephyr
+**** Stefano: How can virtio back-end provider run not necessarily privileged (e.g. shared memory)
+**** Tomas: Using Zephyr & open source components as example helps w/ CI
+**** Bill: Getting base CI up first, then adding more use case/test case
+*** Maarten to post his app-services slides
+*** Maarten to look into making a public repo of the app-services work so far
+* Do those goals require any budget $? (e.g. tools licenses)
+** Once CI is up, our virtual hosting costs will go up, even if not in LAVA
+* Governance: Stefano to present how Xen Project makes decisions and resolves conflicts
+** Stefano to share his slides
+** Background: This is informative, to help us see how others solve the problem.  
+** What is decision-making & conflict resolution?
+*** How to make decisions & resolve disagreements?
+*** How to make process clear, documented & avoid bureaucracy
+**** Who are the stakeholders?
+**** How to conclude the discussions?
+**** How to be transparent to community about how new big decision was made?
+** Lazy consensus
+*** Could be useful to add for OpenAMP
+*** Formalizing what typically happens when ppl don't reply
+**** +2: Strongly in favor, +1: In favor
+**** 0 or no reply is neutral
+**** -1: Not in favor, -2: Strongly not in favor
+*** Lightweight
+*** Helps to gauge interest & resolve disagreement.  Everyone is allowed to reply, but the stakeholders are the ones who are counted in the vote (leadership team + lead on topic).
+*** This is used when there is a proposal when a vote is needed & there is no obvious technical best choice (a few times a year)
+** Xen Leadership team decisions
+*** Committers are the leadership team in Xen
+*** We probably don't need for OpenAMP b/c have TSC & TSC voting method documented
+*** This is rarely used (Stefano can't recall thelast time)
+* Next call in December
+
+
 = 2020-07-23 =
 == Attended ==
 * Tomas Evensen (Xilinx) - voting member
