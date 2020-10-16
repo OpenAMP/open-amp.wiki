@@ -91,7 +91,7 @@
 * Do those goals require any budget $? (e.g. tools licenses)
 ** Once CI is up, our virtual hosting costs will go up, even if not in LAVA
 * Governance: Stefano to present how Xen Project makes decisions and resolves conflicts
-** Stefano to share his slides
+** Stefano's slides [http://lists.openampproject.org/pipermail/tsc/attachments/20201009/a133ac79/attachment-0001.pdf here]
 ** Background: This is informative, to help us see how others solve the problem.  
 ** What is decision-making & conflict resolution?
 *** How to make decisions & resolve disagreements?
