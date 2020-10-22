@@ -2,6 +2,83 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 
+= 2020-10-08 (very rough draft) =
+
+== Attendees: ==
+y Mathieu Poirier (Linaro), 
+y Arnaud Pouliquen (ST), 
+y Ed Mooring (Xilinx), 
+y Bill Mills (Linaro), 
+- Dan Milea, 
+- Stefano Sabellini (Xilinx), 
+y Suman Anna (TI), 
+y Etsam Anjum (Mentor), 
+- Poonam (NXP), 
+- Bruce Ashfield (Xilinx)
+y Clement (Kalray), 
+y Loic Pallardy (ST)
+- Nathalie Chan King Choy (Xilinx)
+
+== TSC topics ==
+LP: How are the work groups linked?
+LP: SysDT seems natural
+LP: App Svc is less connected
+    Want to expand to include rpmsg as well, not just bare virtio
+
+== Next 6 months / Next 12 months: ==
+* continued upstreaming of vendor patches
+* name service extension finalization
+* Detach model upstream
+  * Possible protocol changes to support this fully
+* CI
+* rpmsg char create / destroy channels from userspace
+* rpmsg tty
+
+== Next 12 months: ==
+* Robustness
+  * Restart / resync to peer on peer restart
+* Big data demos
+  * via preshared memory
+  * via allocated memory 
+    * CMA/ION
+    * Paged
+
+== Library: ==
+EM: Putting the 2020.10 release, mostly bug fixes
+EM: Zerocopy is not in yet, still pending based on issues:
+EM/AP: adds 30% in size, 5K to 8K, no way to test
+BM: It is fine for you to define the requirements to be merged
+AP: Starting work to deprecate some parts of the API
+AP/EM/BM: 2yrs makes sense
+EM: The full support for C++ is still pending, some fixes 
+
+== CI ==
+
+== Kernel Update from Mathieu ==
+* vhost / 
+  liked Kishon vhost RFC better than Gnoty, MP, AP, Vincent Witchchurch? (virtio contibutor)
+* Mediatek driver
+* Modularization of rpmsg (for better vhost compatability)
+* Detach V1
+  * 
+  * Hope for V2 work
+    * Use DT to dictate policy for rproc stop/restart
+  * RPROC starts itself will reannouce EPs etc
+  * Linux starts but detach so it can outlive Linux
+  * SA: pretty similar to removing rpmsg module and reinserting
+* R5 driver 
+  * SA: Rob came back, still has reservations, ok if Bhorn wants to take it
+  * EM: Agrees that is the state, don't understand the SysDT concerns
+  * EM: TCM is managed very different between Xilinx and TI
+  * SA: In TI TCM is part of R5 SS, In Xilinx TCM is chip level mapped to TCM mailbox
+  *     num mailboxes etc are different
+  * EM: Hoping to follow TI
+  * AP: No pressure to allign to common M4
+  * LP: NXP has M4 w/ bindings very different than ST
+  * LP: The way Rob is pushing it seems he wants a common driver
+  * SA: reset driver, syscon reset, Rob said: different binding but same driver
+  * AP: Thats what we tried to do in with carve out memory
+
 = 2020-07-02 =
 == Attendees: ==
 Mathieu Poirier (Linaro), Bill Mills (TI), Dan Milea, Ed Mooring (Xilinx), Stephano (Xilinx), Suman Anna (TI), Etsam Anjum (Mentor), Poonam (NXP), Arnaud Pouliquen (ST), Clement (Kalray), Loic Pallardy (ST)
