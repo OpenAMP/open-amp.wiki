@@ -1,3 +1,121 @@
+= 2020-10-27 =
+
+== Agenda ==
+* App-services architecture and functionality overview (Dan Milea, 15 min) 
+* MMIO and MSI discussion and demo (Josh Pincus, 30 min)
+* Call for input on open source reference creation and on the meeting format going forward (all, 15 min)
+
+== Attended ==
+* Dan Milea WR
+* Etsam Anjum
+* Joshua Pincus
+* Maarten Koning
+* Stefano Stabellini
+* Tomas Evensen
+* Nathalie Chan King Choy
+
+== Action items ==
+* Dan & Josh to send slides
+* Stefano to start a thread w/ the folks who are working on shared memory & VirtIO
+
+
+== Notes ==
+* [https://xilinx.webex.com/recordingservice/sites/xilinx/recording/playback/814d0000155d4e18a021550b5aca3d31 Recording link] (I am not sure how long before the recordings expire or I will hit my storage limit, so if you need to catch up by watching the recording, please download it in the next couple weeks)
+* Dan
+** Slides:
+** Recap: Why we're interested in doing VirtIO
+*** Enables IP reuse
+*** Ideally solution would scale from homogeneous CPU clusters (e.g. hypervisor based deployments) to heterogeneous clusters (e.g. OpenAMP deployments)
+*** Acknowledge that adding SW increases code size
+*** VirtIO solution is meant to enhance or work alongside RPMsg
+*** No hypervisor w/ OpenAMP
+** Hypervisor-less VirtIO
+*** PMM = Physical memory manager, instead of VMM
+*** VirtIO spec (maybe version 1.2) includes shared memory regions definitions that allow devices & drivers to share memory region. Prepared & shared by device & used by driver.
+**** In POC has virtqueues and buffers, which maps onto regular OpenAMP shared memory configurations
+** Hypervisor-less VirtIO POC
+*** LKVM small code base 
+*** LKVM could be replaced by other base notifications on OpenAMP platform
+*** There's work to do to update to use 1.1 MMIO spec
+*** Virtual devices only: No device pass-through yet
+*** There can be several shared memory regions, but for now, there's one that holds everything that needs to be shared, which maps really well to OpenAMP configurations
+** Next steps
+*** Goal is to map closely to OpenAMP deployment
+*** VMM based notifications -> HW notifications
+*** Homogeneous CPU setup -> Heterogeneous CPU setup
+*** Performance: related to notifications.
+** Works like regular VirtIO
+*** Nothing spectacularly different, so will pass on to Josh for VirtIO MSI investigation ;)
+* Joshua
+** Slides:
+** Goals: Migrate to emulation-free environment
+*** Dan's POC statically defines some of the configuration details
+*** Joshua focused on step 2: improving the interrupt latency of the MMIO transport
+**** Lower performance than PCI counterpart, 3 main reasons why:
+***** 1 interrupt
+***** Largest problem is process for ACK-ing interrupt requires 2 emulated operations (expensive)
+***** Notification of events requires emulated operations
+**** VirtIO on X86 can use PCI or MMIO. Most ppl use PCI b/c better performance. Can ACK w/ APIC directly.
+**** VirtIO on Arm mostly relies on MMIO, so stuck w/ legacy problems above.
+*** Intel developed MMIO + MSI prototype
+**** Intel provided patches to Linux VirtIO MMIO driver & VirtIO, but not to QEMU or LKVM
+**** Demo: Went with 1:1 relationship between vectors & queues
+***** Major improvement was from receiving an MSI and handling it
+**** Test: Netperf TCP_RR (request receive) shows huge improvement
+***** Using VirtIO networking device w/ PCI
+***** VirtIO MMIO w/ MSI on par with PCI: Only the notify requires emulation. -> Ties in to Dan's work
+***** Without MSI, the # of traps leads to 1.2 M traps for the ~30s test.
+**** Demo #1: without MSI support
+***** Linux guest running on top of LKVM, Yocto distribution
+***** Cat /proc/interrupts: #5 is the networking device
+***** Getting ~11K round-trip transfers, ~663,000 interrupts
+**** Demo #2: with MMIO transport w/ our changes
+***** Cat /proc/interrupts shows the MSI on #26-28
+***** Get roughly 80-90% improvement. ~19K round-trip transfers
+***** Interaction w/ guest & emulation was just for configuration
+**** Next: Do HW notify so that guest driver can indicate updated queues to device via HW mechanism, so can get out of the emulator (emulator is expensive)
+** Maarten: We are setting up for LKVM doing shared memory horizontally
+*** LKVM not using KVM or virtualization, With MSI we can achieve same performance as PCI transport horizontally between runtimes
+** Tomas: X86 based -> when would you move over to Arm based, to see how things would improve?  
+*** Joshua: 
+**** Haven't done experiment yet on Arm (in next few weeks).  Want to show VxWorks as a guest.
+**** I think we'll show parity b/c Intel's motivation was Arm
+**** We're showing the improvement on x86 that they got on Arm
+** Tomas: How would this fit into OpenAMP? Would this parallel universe w/ VirtIO, or integration?
+*** Dan:
+**** Simplest use case: 1:1 mapping with OpenAMP
+***** Go w/ performance penalty of single notification source & not using what Josh showed
+***** Use VirtIO with OpenAMP with new sources & increasing the code size
+***** Logical layout is pretty similar
+***** Could even keep the virtio based Rpmsg exchange & have another virtio for enhanced IPC
+***** Or, Could remove either of those, or keep 1 when you 
+*** Maarten: Would be like low level APIs. When get to application level, ___
+**** By spending that extra SW infrastructure & memory, it's OK b/c you have apps written using standard interfaces that are sitting on top
+** Tomas: Do you have a sense of footprint (e.g. socket interface or TCP/IP on top)?
+*** Maarten: Depends on runtime. IP stack in Zephyr < Linux or VxWorks
+*** Tomas: Agree you can pay a certain amt of penalty for this use case, but not Linux-level penalty
+*** Maarten: 
+**** Zephyr-like magnitude
+**** Higher level standard APIs instead of lower level "fake" mappings that requires you to engineer every invocation.  Low level = syntax compatibility, higher level -> semantic compatibility
+** Stefano: Shared memory is not spec-compliant, so recommend to engage w/ VirtIO community
+*** Maarten: There's the spec for 1.1, but then if you compile in GitHub, you get more spec & it's in there. Wonder if that will become 1.2. https://github.com/oasis-tcs/virtio-spec
+*** Stefano: Not aware of those changes.  Aware that there isn't a way to choose a window for memory at the front-end side to be used for VirtIO that is spec-compliant.
+*** Dan & Josh to send slides
+*** Stefano to start a thread w/ the folks who are working on shared memory & VirtIO
+** Stefano: MSI vs interrupts - great that you have #s b/c earlier discussions were very hand-wavy
+*** Maarten: Implementation is smaller than using all the PCI emulation infrastructure
+*** Stefano: VirtIO MMIO is not really going away.  Just Q as to if we need MSI for performance or not.  Was on Xen deployment & wasn't obvious that we need MSI.  Would love to share these #s.
+** Tomas: SystemDT work on defining shared areas. Would be great if aligned.
+*** Maarten: This is a use case that would benefit
+*** Tomas: SystemDT have common way to describe this for everyone & each SoC vendor can do it their way at low-level & just have vendor-specific back-end for Lopper
+*** Maarten: If we consider the VirtIO spec that's on GitHub instead of the PDF, then we're on a path to shared memory configuration
+** Tomas: When could we share on OpenAMP GitHub?
+*** Maarten: 
+**** Have to decide how we want to try to influence LKVM as a PMM, for hypervisor-less configurations.  For hypervisor-less you wouldn't even have to launch KVM.
+**** Could do in separate branch or repo
+**** The maintainers are at Arm.  We haven't reached out to them yet.
+**** Maybe we should do that & circle back with the group.
+		
 = 2020-09-09 =
 
 == Attended: ==
