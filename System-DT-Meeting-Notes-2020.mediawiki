@@ -1,3 +1,146 @@
+= 2020-10-22 =
+
+== Attended: ==
+* Bill Mills - Linaro
+* Poonam - NXP
+* Stefano Stabellini - Xilinx
+* Joakim Bech - Linaro
+* Ben Levinsky - Xilinx
+* Ed Mooring - Xilinx
+* Mathieu Poirier - Linaro
+* Tomas Evensen - Xilinx
+* Nathalie Chan King Choy - Xilinx
+* Bruce Ashfield - Xilinx
+* Arnaud Pouliquen - ST
+* Etsam Anjum - MGC
+* Rob Herring - Arm
+* Suman Anna - TI
+* Krzysztof Kepa - GE Research
+* Loic Pallardy - ST
+* Grant Likely - Arm
+* Frank Rowand - Sony
+
+== Agenda: ==
+* Bus firewalls & interconnects
+* Remote processor bindings
+	
+== Action items: ==
+* Stefano & Loic: send the block diagrams of ST & Xilinx systems
+* Stefano: Kick off discussion on aligning the remote processor bindings
+* Stefano to send out slides & examples (DONE)
+	
+== Notes: ==
+* Recording: (I am not sure how long before the recordings expire or I will hit my storage limit, so if you need to catch up by watching the recording, please download it in the next couple weeks) [https://xilinx.webex.com/xilinx/ldr.php?RCID=6d2f51117d5b48c58dd9b77921441d26 Recording link]
+* Stefano's slides and example: He sent it to the mailing list after the call: [https://lists.openampproject.org/pipermail/system-dt/2020-October/000116.html Message link] 
+* Bus firewall controllers example
+**  Amba_xppu + 4 devices under amba
+**  Ethernet: Bus master ID: ID at each firewall controller 
+***  # is same b/c on Xilinx HW these # are global but might not be same on all platforms
+***  Lpd_xppu can protect ethernet from foreign access
+* Interconnect bindings
+**  Introduce interconnect controller
+**  Interconnects property under sdhci: Linking to the interconnect controller & passing additional info 
+**  Firewall controller is similar to interconnect controller & additional info
+**  Kind of similar
+**  Important differences (not saying it's a bad idea to use interconnect bindings for firewalls)
+**  Interconnect & firewall controllers are 2 different blocks in Xilinx & ST HW
+***  Might want to configure them at different times
+***  Info might come from different DTSI files
+***  For interconnect: QoS info
+***  For firewalls: Blocking or not blocking
+***  Rob: While it's separate controllers, the topology of the system would be the same? You wouldn’t' have distributed interconnect controllers & single firewall controller
+****  Stefano: Possible to have opposite: More firewall controllers than interconnect controllers
+****  Loic: Topology of both could be different. Several interconnects between 1 master & peripheral but only 1 firewall. Agree that we have only 1 view of list of masters & list of slaves + properties we have to assign to each port.
+***  Rob: Concern is that last bullet talks about how we represent master & slave. Slave side is easy b/c device tree is representing the slave side, so if it doesn't show all the steps, it's missing from the tree. Interconnect was supposed to represent the master side.
+****  Stefano: Good to hear b/c that's what we tried to do
+* Mapped firewall controller to interconnect controller
+**  Loic: Agree that DT representation of all slaves that 1 master can access. But, we aren't necessarily talking CPU master. Could be any master, like Ethernet or PCI controller. Can do bus txns like CPU, but they are slaves programmed by CPU. Have slave port for their programming & 1 master port to execute. That's why we need to describe them as both slave & master.
+***  Rob: Good distinction
+**  Stefano presented a hybrid distinction. Note that this is a 1st attempt, but gives you an idea of what could be done.  Abstract from the details & see if solution could be acceptable.
+**  Master side doesn't reuse interconnect as-is without -master part of the name lets us keep QoS & firewall data separate.
+**  Interconnect controller to describe firewall controller
+**  On device side, have both interconnect master & interconnect slave to describe the slave port, like what Loic highlighted
+**  Poonam: Firewalls are isolation units?  We get programmed w/ master ID & slave ID & expect these properties would get used & the HW programmed.
+***  Stefano: Yes. These properties should be able to describe enough that SW or FW could program.
+***  Loic: 2 needs for such properties
+****  System DT description: How to assign peripherals to masters & program right firewall controller w/ right rules (thanks to phandles can know where you have to define access right control).  System DT config generation.
+****  In ST, we propose to keep interconnect slaves in Linux kernel DT to verify that Linux kernel can access the peripherals. Firewall may be accessible in read, not write, for everybody, so can check. Can modify @ runtime the DT. Can avoid crash at kernel when try to access peripherals. Make sure customer can have stable platform & not try to access peripherals not assigned to Linux.
+**  Poonam: Who programs the HW if read only from OS
+***  Loic: Table from firewall is under control of the security master of your system (e.g. OP-TEE)
+**  Poonam: How will it know this configuration?
+***  Stefano: Orthogonal to firewalls. System DT has domains, at build time we will generate the actual config (binary table) of the firewall controller.  Probably will process w/ Lopper plug-in ("lops" = python modules to do additional operations).  Can read in info & generate vendor-specific table for your bus firewall controller.
+**  Poonam: Could be blob?
+***  Stefano: Trying not to have blob so can read & modify domains by hand, without having to look at the binary description.  This way it's very transparent, easy to read, easy to write. Hard part is generated by tool.
+**  Back to HW description of Interconnect Bindings for Bus Firewalls
+***  Using interconnect controllers as bus firewall controllers
+***  Interconnect master & interconnect slave new properties (could pick better name)
+****  Link to controller
+****  Specify info like bus mastering ID
+****  Who are the bus firewall controllers protecting
+**  Stefano: Does this look like reasonable approach?
+***  Rob: Bothers me that we're pointing to the same node multiple times. e.g. Ethernet node pointing to lpd 3 different times.  Seems duplicated.
+***  Loic: ST, you'd have 3 different phandles b/c have own interconnect w/ different
+***  Stefano: This interconnect for QoS would also be pointing to something else. None of the Xilinx bus firewalls do QoS. You can forget the 1st one. Sometimes we will have same on master & slave side.
+***  Rob: What interconnect points to doesn't have to be QoS. Describes a path from device to somewhere else (usually memory) and the cells meaning is up to interconnect controller. Could
+***  Loic: Even if we have 3 on same line after interconnects - how to get the info that the 2nd one is slave & 1st is master definition. B/c they are all optional.  If we can set some names, like GPIO, it's possible.
+***  Rob: Think we have that now
+***  Loic: Was thinking fixing names is more difficult
+***  Stefano: More difficult to parse
+**  Stefano: Revised example, removed 1st line & if we put rest on 1 line.
+***  How to say ethernet is also master & also slave & would need to add another property
+***  Would have to make property standard for all controllers, or how do you know how to identify slave (regardless of HW) - always same cell.
+***  Rob: Interconnects is a bit odd b/c have 2 phandles & cells b/c describing a path. The cells have no meaning to the node they are in. They have meaning to the phandle they point to & that defines # cells. Index has meaning to the local node.
+****  e.g. interrupts: Transmit & receive interrupt for a device. Which is 0 & 1 is meaningful to device but not to interrupt controller. Cells defined has meaning to interrupt controller & not the device.
+***  Stefano: Position?
+***  Rob: There's different indexes in here (interconnects is a little different). Each phandle defines new entry & cell 0, 1, 2 has meaning to provider (lpd_xppu).
+***  Stefano: So, we could we mark clearly which is slave?
+***  Loic: Why only mention lpd_xppu once? Why not mention only the slaves, then definition for master, then elsewhere definition for interconnect - not all in 1 list.
+***  Rob: I only said it's a concern b/c looks like we're duplicating info
+***  Loic: Yes, have same controller, but should allow for several phandles.  If it's same controller, need to specify in your argument, the master properties then the slave properties. 
+****  In ST case would specify twice b/c not same IP for master & slave
+****  If you can specify master & slave in same controller, then __ 
+****  1st put mandatory options, then optional ones
+***  Loic: Could we have list for slave & masters after LPD
+****  Stefano: Problem is that any other would now have to have 4 cells. What if you're only interested in the master properties.
+****  Loic: Are you sure?
+****  Stefano: Each controller can have different # of cells parameter, doesn't depend on device side.
+*****  Example: lpd_xppu can block things & protect regions, so need 4 parameters in both cases
+***  In Xilinx may have 1 slave & multiple masters & ST may have more masters & 1 slave
+**  Loic: For clocks, we're repeating phandles in list.
+**  Rob: Would be helpful to have block diagrams to show what the HW looks like, so can understand the differences between the different SoCs
+***  Loic: ST, Xilinx, TI, NXP have very vendor-specific. That's why looking to offer more open possibilities for System DT to be open to all design.
+**  Rob: Maybe having everything in interconnects doesn’t make sense
+***  Loic: If want to put under interconnect property, need to fix some names w/ fixed meanings. Like default & GPIO for pin control.
+***  Rob: Right
+***  Stefano: Fixed names or different properties w/ different names achieves the goals of separation & clarity
+***  Rob: We can do where it makes sense. If you look @ GPIO & interrupt flags we have standardized b/c after years they're all the same & didn't start out that way & could have one that’s completely different in terms of what cells mean
+**  Stefano: Good to know we have several options that look acceptable
+** Next steps:
+***  Stefano & Loic: send the block diagrams of ST & Xilinx systems
+
+* Remote processor bindings
+** Stefano had slides of the strategy, without the binding details 
+** Would like single place for all the info & minimal info
+** Want to keep current DT bindings & regular lifecycle + single simpler DT description. Just enough info to make it work.  Vendor specific info only one 32-bit field.
+** Long-term, would be good to have more alignment between vendors, but it's not required now
+** Each vendor could have Lopper plug in & use that to generate the traditional bindings.
+** So, we can make changes to the traditional bindings, but we're not forced to do so
+** Acknowledge that the remoterpoc bindings are fragmented & should align long-term
+** Showed example of Xilinx DT binding for remoteproc (Ben is upstreaming & Rob is reviewing)
+***  Moved out the TCM nodes & now much more aligned w/ System DT
+***  Resource group to share resources across domains
+***  Only vendor-specific info: 0x13 gets translated by Lopper & gets translated to 2 lines
+***  Would like to be able to take a single input & one bitfield, generate the traditional remoteproc description that works with Linux to retain compatibility with Linux kernel releases
+** Rob: Concern is that "Lopper will handle it" is hand-wavy.  If you keep adding to it, you will have problem that Lopper plug-ins are too complex.
+***  Stefano: Fair. If remote proc bindings were more aligned, we wouldn't need Lopper plug-ins.  This is to retain compatibility with what we have now.
+***  Ben: Earlier version have complete working implementation of Lopper generating DT that requires only small changes to work with upstream proposal.
+***  Stefano: As upstream
+***  Stefano: LOC?
+***  Ben: Python wrapper can be stripped down to maybe ~100 lines with half being boiler-plate.
+** Rob: Concern: Both TI & Xilinx are defining cortex R5 remote proc interfaces & no alignment besides using remoteproc.  
+***  TCMs is another aspect.  Need a node that could be represented in System DT as you have it here, then translation of address is separate for system DT. Then, how to represent in remoteproc should be same
+***  Stefano: Agree. Can have discussion on aligning the remoteproc bindings.
+
 = 2020-08-31 =
 
 == Attended ==
