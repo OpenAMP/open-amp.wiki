@@ -22,7 +22,7 @@
 == Notes ==
 * [https://xilinx.webex.com/recordingservice/sites/xilinx/recording/playback/814d0000155d4e18a021550b5aca3d31 Recording link] (I am not sure how long before the recordings expire or I will hit my storage limit, so if you need to catch up by watching the recording, please download it in the next couple weeks)
 * Dan
-** Slides:
+** [http://lists.openampproject.org/pipermail/app-services/attachments/20201028/5c149cdc/attachment-0002.pdf Slides]
 ** Recap: Why we're interested in doing VirtIO
 *** Enables IP reuse
 *** Ideally solution would scale from homogeneous CPU clusters (e.g. hypervisor based deployments) to heterogeneous clusters (e.g. OpenAMP deployments)
@@ -47,7 +47,7 @@
 ** Works like regular VirtIO
 *** Nothing spectacularly different, so will pass on to Josh for VirtIO MSI investigation ;)
 * Joshua
-** Slides:
+** [http://lists.openampproject.org/pipermail/app-services/attachments/20201028/5c149cdc/attachment-0003.pdf Slides]
 ** Goals: Migrate to emulation-free environment
 *** Dan's POC statically defines some of the configuration details
 *** Joshua focused on step 2: improving the interrupt latency of the MMIO transport
