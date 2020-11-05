@@ -9,67 +9,63 @@ y Mathieu Poirier (Linaro),
 y Arnaud Pouliquen (ST), 
 y Ed Mooring (Xilinx), 
 y Bill Mills (Linaro), 
-- Dan Milea, 
 y Stefano Sabellini (Xilinx), 
 y Suman Anna (TI), 
 y Etsam Anjum (Mentor), 
-- Poonam (NXP), 
-- Bruce Ashfield (Xilinx)
 y Clement Leger (Kalray), 
 y Loic Pallardy (ST)
-- Nathalie Chan King Choy (Xilinx)
 y Ben Levinsky (Xilinx)
 
 == Other People mentioned ==
-    Peng Fan (NXP)
-    Guennadi Liakhovetski (Intel), virtio audio using rpmsg
-    Bjorn Andersson (Linaro)
-    Alexandre Bailon (Baylibre)
-    Pi-Hsun Shih (chromium.org)
+* Peng Fan (NXP)
+* Guennadi Liakhovetski (Intel), virtio audio using rpmsg
+* Bjorn Andersson (Linaro)
+* Alexandre Bailon (Baylibre)
+* Pi-Hsun Shih (chromium.org)
 
 == Library: ==
-AP: plan to do release this week, 
-    no new features as discussed last time
-    some bug fixes, new cmake required
-    Fixed CI for compliance (checkpatch, etc) & build test 
-        Linux user space, generic ARM, generic ARM FreeRTOS, and Zephyr
-        Zephyr build : NXP espresso, ST MP1 board, should be able to test on real HW
-EM: I did the branch and drafted the release notes should be ready to go tomorrow
+* AP: plan to do release this week, 
+** no new features as discussed last time
+** some bug fixes, new cmake required
+** Fixed CI for compliance (checkpatch, etc) & build test 
+*** Linux user space, generic ARM, generic ARM FreeRTOS, and Zephyr
+*** Zephyr build : NXP espresso, ST MP1 board, should be able to test on real HW
+* EM: I did the branch and drafted the release notes should be ready to go tomorrow
 
 == CI ==
 Nothing new
 
 == Kernel Update ==
-MP: Couple of new patch sets for review this time
-   Alexandre Balon: Mediatek mt8183 APU AI remoteproc, 
+* MP: Couple of new patch sets for review this time
+** Alexandre Balon: Mediatek mt8183 APU AI remoteproc, 
     interesting, needs more followup by Alex
-   Pi-Hsun Shih: Mediatek fix for mt8192 SCP remoteproc
-   Peng Fan (NXP): i.MX8MQ needs follow up from Pang
-   Ben: Xilinx R5, looking for Stefano's OK before MP looks at it.
-   SS: Looks ~ correct, will have some style comments
-MP: Patches for name service modularity
-    OK from AP, Need Guennadi to look at new version
-MP: Detach patch new rev coming, push mechanism config to DT
-    Peng: did review and seems OK from his use case POV
-BM: Any other reviews?  Xilinx?
-MP: 5.9 can attach to running proc, this new work allows you to stop or Detach
-MP: Who becomes the lifecycle owner after the detach?  Now moving this to DT
-MP: Should be pretty small
-MP: V2 should be out by next meeting
-BL: are we looking for convergence in driver level?
-MP: no, but if you could follow the TI R5 pattern that would be great
-BM: Any other openAMP?
-CL: Have not done much recently, what is there is working for our use case
-MP: Are you needing / wanting 64 bit?
-CL: Would be nice but we don't have the priority right Now
-SA: I need to do V2 of 64 bit C7x
-    DT nodes pending, IPC only mode is needs to be done on upstream,
-    debug trace needs 64 bit 
-    ELF64 is already done
-    vdev already supports 64 bit 
-    other resources don't need 64 bit right now because using fixed carve outs
-SA: R5 binding?  Rob has deferred to Borhn, should apply to TI and Xilinx
-SS: Todays call is on another topic but might be able to discus
+** Pi-Hsun Shih: Mediatek fix for mt8192 SCP remoteproc
+** Peng Fan (NXP): i.MX8MQ needs follow up from Pang
+** Ben: Xilinx R5, looking for Stefano's OK before MP looks at it.
+** SS: Looks ~ correct, will have some style comments
+* MP: Patches for name service modularity
+** OK from AP, Need Guennadi to look at new version
+* MP: Detach patch new rev coming, push mechanism config to DT
+** Peng: did review and seems OK from his use case POV
+* BM: Any other reviews?  Xilinx?
+* MP: 5.9 can attach to running proc, this new work allows you to stop or Detach
+* MP: Who becomes the lifecycle owner after the detach?  Now moving this to DT
+* MP: Should be pretty small
+* MP: V2 should be out by next meeting
+* BL: are we looking for convergence in driver level?
+* MP: no, but if you could follow the TI R5 pattern that would be great
+* BM: Any other openAMP?
+* CL: Have not done much recently, what is there is working for our use case
+* MP: Are you needing / wanting 64 bit?
+* CL: Would be nice but we don't have the priority right Now
+* SA: I need to do V2 of 64 bit C7x
+** DT nodes pending, IPC only mode is needs to be done on upstream,
+debug trace needs 64 bit 
+** ELF64 is already done
+** vdev already supports 64 bit 
+** other resources don't need 64 bit right now because using fixed carve outs
+* SA: R5 binding?  Rob has deferred to Borhn, should apply to TI and Xilinx
+* SS: Today's call is on another topic but might be able to discus
 
 == Other items ==
 BM: SystemDT directly after this call
