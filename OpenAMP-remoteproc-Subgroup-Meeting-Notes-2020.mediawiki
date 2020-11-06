@@ -2,6 +2,100 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 
+= 2020-11-19 =
+
+== Agenda Topics ==
+* Roadmap grooming for 6 and 12 months
+* ADD YOUR ITEMS HERE
+
+= 2020-11-05 =
+
+== Attendees: ==
+y Mathieu Poirier (Linaro), 
+y Arnaud Pouliquen (ST), 
+y Ed Mooring (Xilinx), 
+y Bill Mills (Linaro), 
+y Suman Anna (TI), 
+y Etsam Anjum (Mentor), 
+y Loic Pallardy (ST)
+
+== Other People mentioned ==
+* Guennadi Liakhovetski (Intel), virtio audio using rpmsg
+* Bjorn Andersson (Linaro)
+
+== Topics for Today? ==
+* zero copy in open-amp
+* detach bindings in kernel
+* roadmap status
+
+== Library: ==
+* AP: Want to discuss zero copy, w/ a little size increase 200 bytes, 10% increase
+* AP: Looked at Macro to make conditional but it only saved 100 bytes.  Not worth it
+* BM: I thought we closer to 4K
+* AP: I have details here:
+** https://patchwork.kernel.org/project/linux-remoteproc/patch/20201030195713.1366341-14-mathieu.poirier@linaro.org/
+* AP: I'll ask Kumar Gala's opinion
+* EM: No process for API's added
+* AP: Zephyr produces a document at release with Deprecated, Modified, Added APIs
+* AP: Zephyr wants to add RPMSG manager: for ease of use lib and thread context
+* AP: Next release is April '21
+* AP: only other things are bug fixes
+* AP: new option to wait for other side?
+* rpmsg: wait endpoint ready in rpmsg_send 
+** https://github.com/OpenAMP/open-amp/pull/238: 
+* BM: EP announce is not strictly required, user should have to opt into that 
+
+== CI ==
+* no update 
+
+== Kernel Update ==
+* MP: working on two patch sets: 
+** name space modularity 
+*** Guennadi wanted a header file moved and I have done that
+*** should be ready to send the next rev
+** detach 
+*** I believe things are in shape from a functional POV
+*** Probably some discussion is going to happen on bindings and names
+* MP: DT Bindings for detach (& crash)
+** AP: Did not see any bindings in current patch, true?
+** MP: My proposal is in the latest patch
+*** https://patchwork.kernel.org/project/linux-remoteproc/patch/20201030195713.1366341-14-mathieu.poirier@linaro.org/
+** MP: I did binding lookup in core but that can be debated
+** AP: yes, That seems like the right choice
+* MP: R5 from XIlinx, waiting for Ben
+* MP: Qualcomm ?? Bjorn is already handling
+* MP: Name service modularity: Gnotty asked me to move a header and have done that
+* MP: really want feedback on the bindings I have in the patch Services
+
+
+== Other items ==
+* EA: Lots of features were discussed in the past
+* BM: Lets groom the backlog: next 6 months, 6 months after that
+* EA: Very interested in Linux on both sides of the link
+* EA: Interested in Zero-copy 
+** BM: Including Kernel / User space? or just the open-amp lib
+** EA: yes we tried but did not really increase performance due to increased MMU / syscall overhead
+* EA: Proxy work: App Services
+** BM: Agree, the proxy use case work is being addressed by App Services group
+* EA: Use buffer chaining to support larger direct payloads
+** BM: Many of us have been advocating the Pass by reference model w/ pre-allocated large shared memory
+** BM: Guennadi is using larger direct buffers for audio, so would be interesting to get feedback
+** AP: We use shared buffers w/ DMA for audio
+** AP: reference is by offset into per-allocated memory
+** AP: RemoteProc is doing some data tweaks on buffers and kicks off DMA to HW
+** LP: The ST wiki has a lot of detail on what we are doing:
+*** https://wiki.st.com/stm32mpu/wiki/Exchanging_buffers_with_the_coprocessor
+** LP: This is typical for customer requests, want three tiers
+*** super easy: tty, development and control
+*** more complete raw rpmsg from user space, being addressed by Bjorn's work
+*** big data, pass by reference.  Used by kernel or by userspace
+** EA: Are we saying to only use the rpmsg for control messages?  If so then big buffers in rpmsg is out of scope.
+** BM: I think we will evolve to allow configurable buffers sizes and count
+*** Instead of supporting buffer chaining, we could just allow a big buffer pool and a small buffer pool
+*** Much simpler model and does not waste as much space as having all buffers the same size
+** EA: chaining is supported in base virtio and might be used by virtio-net, *-blk Exchanging_buffers_with_the_coprocessor
+** BM: true if we need to expand the library to do chaining for app services then lower barrier to use in rpmsg
+
 = 2020-10-22 (1st draft) =
 
 == Attendees: ==
