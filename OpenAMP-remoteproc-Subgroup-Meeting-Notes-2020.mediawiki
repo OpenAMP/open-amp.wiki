@@ -2,6 +2,73 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 
+= 2020-12-03 =
+
+== Attendees: ==
+y Mathieu Poirier (Linaro), 
+y Arnaud Pouliquen (ST), 
+y Ed Mooring (Xilinx), 
+y Bill Mills (Linaro), 
+y Suman Anna (TI), 
+y Loic Pallardy (ST)
+y Ben Levinsky (Xilinx)
+y Etsam Anjum (Mentor), 
+
+== Topics for Today? ==
+* Kernel & Lib Updates as usual
+* Investigation of Ease of use
+* Documentation
+
+== Kernel Update ==
+* MP: 3 things on my radar
+    * Greg on TI's PRU work (backed by Suman)
+    * Ben's Xilinx R5 work
+    * Detach work, Rob does not like description of binding on MCU sync
+* AP: working on next version of rpmsg control
+    * this version reuses existing rpmsg char device
+    * (discussion AP & MP about staging the functionality to patch series)
+* SA: sent two series
+    * in kernel API to set firmware name
+    * rproc state machine control patch that MP suggests something else
+* SA: upcoming patch series
+    * rproc handle exclusive or not?
+
+== Library: ==
+* AP: zero copy 
+    ** discussion w/ Kumar, he thinks it is OK
+    ** starting to integrate and test
+    ** EM: Ok as long as tests OK
+    ** AP: found some tests gaps and addressing
+* AP: libmetal
+    ** new platform: mediatek i500
+    ** new arch extensa
+    ** proposed tests, can't hand that right now
+* AP: cleaning up some github issues
+    ** related to old implementation
+
+== Ease of Use ==
+* EM: has presentation
+    https://drive.google.com/file/d/1B1XqhknFcgLG4qEprIytLl5E9CAdTHB7/view?usp=sharing
+* AP: libmetal Complexity
+    ** general purpose layer makes it more complex than needed for just openamp
+    ** BL: for Xilinx demos we have showed w/o IRQ
+    ** AP: 
+    ** LP: need to differenciate between 
+* EA: libmetal is difficult to use and heavy
+    ** required for user space but not needed for RTOS & bare metal
+* BM: maybe we should focus libmetal on being good for:
+    * Zephyr:
+    * Linux user space: support w/o burden for RTOS
+    * limp around on bare metal for now to see if there is a stronger standard
+* EA: again it is the dev abstraction level that is causing the problem
+* AP: ST wraps openamp startup with a helper library to make things easier
+    https://github.com/STMicroelectronics/STM32CubeMP1/tree/master/Middlewares/Third_Party/OpenAMP/mw_if/app_if
+
+== Documentation ==
+* Need getting started guide
+* Doxygen comments need to be updated to match the new code
+* architecture & protocol stuff is out of date and hard to find
+
 = 2020-11-19 =
 
 y Mathieu Poirier (Linaro), 
