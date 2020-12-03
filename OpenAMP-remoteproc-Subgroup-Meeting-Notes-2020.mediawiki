@@ -4,10 +4,72 @@ The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 
 = 2020-11-19 =
 
-== Agenda Topics ==
-* Roadmap grooming for 6 and 12 months
-* ADD YOUR ITEMS HERE
+y Mathieu Poirier (Linaro), 
+y Arnaud Pouliquen (ST), 
+y Ed Mooring (Xilinx), 
+y Bill Mills (Linaro), 
+y Suman Anna (TI), 
+y Etsam Anjum (Mentor), 
+y Loic Pallardy (ST)
+y Stefano Stabellini (Xilinx)
+y Ben Levinsky (Xilinx)
 
+== Other People mentioned ==
+* Guennadi Liakhovetski (Intel), virtio audio using rpmsg
+* Bjorn Andersson (Linaro)
+
+== Topics for Today? ==
+
+== Library: ==
+* EM: Pull requests from Xar inc zero copy
+* AP: request KG to review also 
+* EM: Looking at ease of use, target next meeting for presentation
+    Master thesis
+* AP: Push patches to compile, using ARM cc and IAR compiler
+
+== CI ==
+* no update 
+
+== Kernel Update ==
+* MP: Busy 2 weeks
+* MP: Not reviewing everything
+* MP: Alexander fixing DMA problem, Christ Dahl says we are abusing DMA API.
+* AP: To really fix CD's concern we would need to break legacy
+* MP: breaking legacy is not acceptable, but need a way forward
+     kernel device to kernel device DMA parameter passing
+     Does not like inheritance of DMA properties from kernel device to kernel device
+* LP: DT describes the super set of carve out and mailboxes
+* AP: Allow rpmsg node w/o rproc node.
+* MP: Name service modularity is first step in breaking up the big patch series
+* AP: I think I have added reviewed by for outstanding
+* MP: Still working with AP on bindings for detach etc
+* MP: Need ack from Suman on Tony Ling "drop platform native" drop HWMOD
+* MP: Gregor TI PRU
+* MP: Rashab add trace events to rproc core
+* MP: Google is fixing mediatek stuff
+
+== Roadmap ==
+* Detach is done
+   w/ crash recovery and core dump
+* Robustness
+    * apps know when crash and backup
+    * restart via udev or remoteproc chardev or just poll
+    * documentation
+    * example
+    * rproc uevent? does not exist?
+    * rpmsg uevent?  poll?
+    * RP knows when app dies
+* Big Data
+    * using pre-shared mem carves outs buffer sharing
+* QOS?
+    * virtio level?
+    * TOS?
+* Linux as client (vhost)
+    * Ganuti KVM for sound
+    * Etsam two Linux guests under common hypervisor
+    * Smaller core is master / 
+* Documentation
+    
 = 2020-11-05 =
 
 == Attendees: ==
