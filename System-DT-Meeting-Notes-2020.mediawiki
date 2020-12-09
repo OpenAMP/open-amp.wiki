@@ -1,3 +1,49 @@
+= 2020-12-03 =
+
+== Attended ==
+* Grant Likely - Arm
+* Krzysztof Kepa - GE
+* Bill Mills – Linaro
+* Rob Herring – Arm
+* Joakim – Linaro
+* Mathieu Poirier - Linaro
+* Arnaud – ST
+* Loic – ST
+* Sumam Anna - TI
+* Mark Dapoz – Wind River
+* Tomas – Xilinx
+* Stefano – Xilinx
+* Ben – Xilinx
+* Bruce – Xilinx
+* Ed – Xilinx
+* Hannes Tschofenig - Arm
+
+== Agenda ==
+* Stefano, Loic, Rob: Continue discussion on bus firewalls in the context of system block diagrams
+* Stefano: Remote processor bindings
+
+== Action items ==
+* Stefano: Write-up and continue discussion on list
+
+== Notes ==
+* Recording: (I am not sure how long before the recordings expire or I will hit my storage limit, so if you need to catch up by watching the recording, please download it in the next couple weeks) [https://xilinx.webex.com/xilinx/ldr.php?RCID=a7fe293918ac4a23aab282293600f614 Recording link]
+
+* Firewalls: 
+** Stefano showed diagram that show how firewalls are spread all over and are somewhat different than interconnects. We could potentially still use interconnects to describe firewalls.
+** Loic described the ST implementations, which are similar to Xilinx.
+** Stefano showed three ways of describing firewalls:
+*** 1. Original proposal introducing new bindings for firewalls
+*** 2. Initial interconnects proposal, introducing two new interconnect properties
+*** 3. New interconnects proposal adding interconnect-names (might be misusing the interconnects specification)
+** Rob: Is there a 1-1 relationship between interconnects and firewalls?
+*** Stefano, Rob, Loic and Bill discussed what info is really needed. Feeling is that there is still info missing.
+*** There doesn't seem to be a 1-1 relationship between interconnects and firewalls. Firewalls are basically "System MPUs".
+*** The master side is similar to an IOMMU without the translation portion, and could potentially be described using IOMMU bindings. But we have no way to describe the slave side.
+** Discussion with TI on whether the proposed firewall/interconnect bindings could be useful for them too.
+** Certainly in system device tree. At runtime (regular device tree) is more complicated because typically a firmware interface is used to change firewall settings (e.g. SCMI or something else.)
+** Stefano: the firewall description in device tree could still be useful for the firmware itself. However today that class of firmware typically doesn't use device tree at runtime, only at build time like Zephyr.
+* Next: Write-up and continue discussion on list
+
 = 2020-10-22 =
 
 == Attended: ==
