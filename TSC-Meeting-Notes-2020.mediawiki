@@ -1,3 +1,56 @@
+= 2020-12-04 =
+
+== Attended ==
+* Bill Mills (Linaro) - voting member
+* Ioannis Glaropoulos (Nordic) - voting member
+* Loic Pallardy (ST) - voting member
+* Maarten Koning (Wind River) - voting member
+* Poonam Aggrwal (NXP) - voting member
+* Tomas Evensen (Xilinx) - voting member
+* Arnaud Pouliquen
+* Bruce Ashfield
+* Ed Mooring
+* Nathalie Chan King Choy
+
+== Proposed Agenda ==
+* In October, Stefano presented Xen’s consensus & conflict resolution & sent out the slides after. Are we ready to formalize the consensus & conflict resolution for OpenAMP?
+* Areas where it could be beneficial to have a professional tech writer work on OpenAMP documentation
+* In April, regarding coding guidelines, we had said we’d wait & see what Zephyr and Xen do regarding MISRA.  Is this a topic to start discussing this call, prep for next call, or do we want to revisit mid-2021?
+
+== Action items ==
+* Ed can reach out to former documentation lead at Docker to see if she knows anyone
+* Tomas can reach out to a very technical doc writer
+* Nathalie can reach out to Opersys
+* All: Does your company have any OpenAMP documentation that we can open source?
+* Bill M can start a thread with TF, OP-TEE & OpenAMP TSC about MISRA
+* Nathalie: Schedule next call for February
+	
+== Decisions ==
+* (informal) Might be good to combine with OP-TEE in looking at the MISRA question
+
+== Notes ==
+* Consensus & conflict resolution
+* Documentation
+** Many end users get OpenAMP via an OS or Semi vendor
+** Protocol & architecture descriptions would be good for project to own
+*** Would be good to put into a modern framework
+*** Then could update for what we do today
+** Want to avoid paying for a long learning curve & want someone very technical who will be able to be productive fast.
+** Could someone set up the framework, help with outline, get us on the right path. Then could get individual contributors.
+** Yocto Project's doc writer passed away
+** Ed can reach out to former documentation lead at Docker to see if she knows anyone
+** Tomas can reach out to a very technical doc writer
+** Nathalie can reach out to Opersys
+** Want it to be Engineer-friendly to contribute: Markdown & Sphinx
+** Does your company have any OpenAMP documentation that we can open source?  Put it someplace & send us a link
+* When to revisit MISRA question?
+** OP-TEE starting to ask the same Q
+*** Will look at Xen, Zephyr & Trusted Firmware
+*** TF has already started running their code through MISRA
+** Might be good to combine with OP-TEE in looking at the MISRA question
+** Bill M can start a thread with TF, OP-TEE & OpenAMP TSC about MISRA
+* Nathalie: Schedule next call for February
+
 = 2020-10-09 = 
 == Attended ==
 * Tomas Evensen (Xilinx) - voting member
