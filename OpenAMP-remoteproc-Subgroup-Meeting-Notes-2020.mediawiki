@@ -2,6 +2,18 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11am Eastern US time.
 
+= 2020-12-31 =
+== no meeting ==
+Next meeting will be Jan 14 2021.
+
+= 2020-12-17 =
+== no meeting ==
+Called off after 10 mins for low attendance.
+Mathieu Poirier (Linaro), 
+Arnaud Pouliquen (ST), 
+Ed Mooring (Xilinx), 
+Bill Mills (Linaro),
+
 = 2020-12-03 =
 
 == Attendees: ==
