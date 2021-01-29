@@ -29,6 +29,7 @@
 
 == Notes: ==
 * Recording: (I am not sure how long before the recordings expire or I will hit my storage limit, so if you need to catch up by watching the recording, please download it in the next couple weeks) [https://xilinx.webex.com/xilinx/ldr.php?RCID=449ef3adb8024e2f895d46ba2e1faea4 Recording link System DT call]
+* Slides: Stefano sent out to the [https://lists.openampproject.org/pipermail/system-dt/2021-January/000125.html mailing list]
 * Announcement: Linaro Connect session accepted: DTE state of the union from 4 perspectives: Bill Mills, Kumar, Stefano, Wind River 
 * Stefano: Remoteproc bindings have made good progress in the past year
 ** Showed original Xilinx remoteproc binding & Ben recently posted to upstream revised Xilinx binding based on feedback (thanks to the reviewers)
