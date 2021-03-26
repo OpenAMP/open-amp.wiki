@@ -2,8 +2,11 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
-= 2021-03-11 =
+= 2020-03-25 =
+== no meeting ==
+Next meeting will be April 08 2021.
 
+= 2021-03-11 =
 == Attendees: ==
 Mathieu Poirier (Linaro),
 Arnaud Pouliquen (ST),
@@ -148,11 +151,7 @@ RPMsg buffer size negotiation based on Xiang Xiao's proposal (rpmsg.pdf)
 
 *SA: no, address is in 32-bit space even if it is a 64-bit processor
 
-= 2021-02-11 =
-== Agenda Item Suggestions ==
-* Please suggest agenda items
-
-= Special 2021-01-?? =
+= Special 2021-03-05 =
 == Agenda ==
 * Discuss Xiaoxiang's issue/feature and their suggested solution
 
