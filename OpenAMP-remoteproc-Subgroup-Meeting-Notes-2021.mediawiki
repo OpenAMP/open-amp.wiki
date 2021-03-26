@@ -2,6 +2,152 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2021-03-11 =
+
+== Attendees: ==
+Mathieu Poirier (Linaro),
+Arnaud Pouliquen (ST),
+Ed Mooring (Xilinx),
+Bill Mills (Linaro),
+Loic Pallardy (ST),
+Etsam Anjum (Mentor),
+Suman Anna (TI)
+
+== Topics for Today? ==
+RPMsg buffer size negotiation based on Xiang Xiao's proposal (rpmsg.pdf)
+
+== RPMsg buffer size ==
+* BM: discuss point without Xiang participation?
+
+* MP: can start discussion without him, but will need to share discussion with him
+
+* AP: sump-up of Xiang Xiao's proposal is to use the  VirtIO configs space to give requirement about RPMsg buffer size
+** RX and TX RPMsg buffer sizes can be different. 
+** Bjorn finds this reasonable, main concerns about proposal is that each size should provide its expected TX size.
+
+* LP:  
+**  ST proposed the same few years ago: [http://lkml.iu.edu/hypermail/linux/kernel/1703.3/02642.html [PATCH v4 0/5] virtio_rpmsg: make rpmsg channel configurable]
+**  same concern from Bjorn + would like that RPMsg clients can request a tuned size for RPMsg.
+**  LP feedback: not suitable for small system with memory constraint (need to pre-allocate buffers)
+
+* BM: size defined by client and pre-allocated buffer is 2 different codes.
+
+*EM: Xiang's patch seems rejected as not complicated enough, seems because no negotiation 
+
+*BM: if each side negotiates own size, the resource table entry could be view as minimum size, host can tune it bigger
+
+*LP:  
+** no dynamic allocation possible for some remote processor
+** the remote processor know the max size it can support (RX +TX)
+** if need bigger buffer should use some other mechanism ( indirect buffers)
+** it is the rule of the resource table to give size information because fixed in coprocessor firmware
+
+*BM: a feature bit has also been defined, for which purpose?
+
+*AP: to enable the use of this configuration or not( so default size)
+
+* LP: when ST proposed similar patch: Bjorn other concerns was how to access to this config:
+** need to know the structure on both side
+** need a version
+** RPMsg has direct access to the resource table. strong link between RPMsg and resource table format. 
+
+* BM:  
+** Would be nice to have representation at VirtIO level to abstract from remoteproc
+** initial size seems needed at RPMsg init.
+
+*LP: Right, at least for announcement
+*
+*MP:
+** mainly agree with that, else need a buffer rebuilt step
+** like Bjorn suggestion keeping things in VirtIO, so without strong coupling
+** We need a patchset to restart the conversation and move forward
+
+*LP: agree, a new series rebased to relaunch discussion, including new comment such as version field in structure.
+
+*EM:Could be done in the library and ignore kernel, with a versioning for compatibility?
+
+*BM: still need a proposal working for the Linux Kernel
+
+*EM:  
+** A versioning to recognize other firmware
+** The OpenAMP library could take the lead over the kernel in term of feature
+
+*AP: 
+** We need to ensure that we not fork in term of features
+** main risk to integrate features without kernel Acknowledgement
+
+*BM:yes, pretty fundamental for feature that impact both.
+
+*AP: 
+** 2 ways to implement the VirtIO , legacy(split) and [https://docs.oasis-open.org/virtio/virtio/v1.1/cs01/virtio-v1.1-cs01.html#x1-610007 Packed virtqueue].
+** seems that packed virtqueue imposes static allocation and so could have to take into account for buffer sizes
+** Packed virqueues not supported in Linux kernel remoteproc
+
+*BM:
+** the problem of the VirtIO config is that there is a very poor implementation in the remoteproc framework
+** in other VirtIO  get config and set config are used in a very dynamic way for negotiation.
+
+*AP: do we need this kind of implementation?
+
+*BM: if implement such negotiation in virtio-rpmsg for the buffer size, that would be an easy statement for other system.
+
+*BM: i assume fw_rsc_config struct is part of the resource table
+
+*AP: part of an area at the end of vdev struct
+
+*LP: it a free area, just need to know offset and size. free in R/W access
+** in ST patch, update it before remote processor kick, relying on loacl and remote constraints
+** allow also asymmetric buffer allocation for RX and TX
+
+*BM:  The story could be:
+** With remoteproc, information comes from the resource table, Linux reads config and update it if needed before the kick
+** Without remoteproc (using a VirtIO device) could be similar with a negotiation between host and guest, guest gets what has been negotiated
+
+*LP: make sense
+
+*BM: to document if we implement with remote proc only as a first step 
+
+*LP: Legacy support could be based on size of the config.
+
+*BM: So what would need to be change for this patchset
+
+*AP: This patchset is a good starting point for discussion on mailing list, could propose to Xiang to resent it.
+
+*LP: would be nice to point over old patch to merge both, to have a common solution.
+
+*AP: I need compare both.
+
+*BM: 
+** looking at OpenAMP side, access to the config area is hardcoded
+** what about number of buffers for RX and TX is it symmetric?
+
+*SA: 
+** number of buffers pick-up from the Vrings
+** concerning config space could be have different config structures ?
+** what about extend vring structure ? so, with a new version of the vdev resource type, as for 64bits support
+
+*BM: for the config space we can have feature bits and/or version field.
+
+*LP: yes, these two fields would be useful
+
+*BM: any issue for 64-bit? For 64 bits no upstream right?
+
+*SA: TI has not issue with 64 bits.
+
+*BM: can address could be in 64 bits
+
+*AP: RFC from Clement Leger [https://lists.openampproject.org/pipermail/openamp-rp/2019-December/000016.html [Openamp-rp] [RFC, RESEND] Resource table and 64 bits addresses/fields]
+
+*BM: what do you think about a new vdev version with 64bit support.
+
+*AP: means that we would support buffer size negotiation only with a new version of the resource table
+
+*SA: resource table actually hardcoded for 32 bits. Need a new structure to properly support 64 bits
+
+*BM: is this something that block you Suman?
+
+*SA: no, address is in 32-bit space even if it is a 64-bit processor
+
 = 2021-02-11 =
 == Agenda Item Suggestions ==
 * Please suggest agenda items
