@@ -1,0 +1,87 @@
+= 2021-05-11 =
+
+== Agenda ==
+* Presentation from Dan on MMIO-based inter-runtime application services
+
+== Attended ==
+* Maarten Koning
+* Dan Milea
+* Stefano Stabellini
+* Mark Asselstine
+* Apankoke
+* Loic Pallardy (ST)
+* Mark Dapoz
+* Mihai Dragusu
+* Tomas Evensen
+* Nathalie Chan King Choy
+* Hannes Tschofenig
+
+== Action items ==
+* Maarten: Will discuss next steps at TSC in terms of resourcing & activities around open source implementation for guest, using Zephyr
+
+== Notes ==
+* [https://drive.google.com/file/d/1oFLLyFFnDGb2znO6ewnH-xqgBeCW5e2_/view?usp=sharing Link to the Zoom recording]
+* [https://drive.google.com/file/d/1GoXWNY-AjjWSrudvljnSaUKTjeK1sHI7/view?usp=sharing Link to Dan's slides]
+* Dan: Hypervisor-less Virtio update
+** 4 scenarios we're considering for RSL
+*** Core isolation
+*** Core offload
+*** Virtual partitioning
+*** Physical partitioning
+** Common across these use cases: Have Linux running alongside
+*** Linux becomes offload engine for the RTOS b/c not intended or difficult to support on RTOS
+** VirtIO is omnipressent
+** Tweaked LKVM to drop the KVM part & become a VMM
+** Pulled in support for shared memory regions (will be in next version of VirtIO)
+** Hypervisorless virtio relies on moving data buffers in virtqueues from any location in guest to well defined shared memory region
+** Setup of shared memory region
+*** Starts w/ DTB fragment to describe the devices
+*** Standard virtio device headers
+*** Shared memory
+*** Table of empirical memory usage 
+** RSLD sources published on OpenAMP GitHub 
+*** [https://github.com/OpenAMP/kvmtool https://github.com/OpenAMP/kvmtool]
+** Disentangling Vsock notification infrastructure to be friendly for OpenAMP setup required adding notification layer. PMM acts as proxy for Vhost and captures vhost notifications & pushes to virtio front-end (guest). Same for guest notifications to vhost.
+*** Now vhost becomes an offload engine for RTOS
+*** Can also use vsock channels for socat, ncat tools to create channel between PMM & guest. On either side can have standard network services.  File system is WIP.
+** Next: Prototype runs on i8. Goal is to run on Arm and create a demo with Zephyr & RSL Daemon.  
+* Demo showing all the bits & pieces
+** Show Vsock can proxy GDB
+** Task on RTOS that GDB attached to. Can do GDB session from other side
+** Channels created using ncat. Opens local port. Ncat creates vsock connection.
+* Stefano: What can be used as notification mechanism? Interrupt? MSI?
+** Dan: Pretty much anything
+* Stefano: I thought vhost is more like specialized linux virtio accelerator. How can it work when running on separate cluster?
+** Dan: It's all shared memory. Take virtio from hypervisor based setup & use it as conduit between 2 entities (PMM & guest). Single pair of notifications in between (affects performance, but keeps things generic & portable).  Works as in standard virtio - guest & PMM interact using virtqueues, which get signalled. Signals can be interrupts, which go from 1 side to the other & single pair of them.  All the devices are checked for buffer availaibility. 1 virtuqueue notification triggers validation.  It's memory mapped protocol + bunch of notification.
+** Stefano: Don't understand the vhost part
+** Dan: Vhost is hack. On Linux, vsock & vhost depend on each other. Hard to disentangle them. To get vsock to work with this slim virtio MMIO setup was to introduce proxy. Instead of skipping VMM (ultimate goal), forced presence of VMM to act as indirection layer.  
+** Maarten: Linux thinks the PMM is the guest
+** Stefano: You are proxying the Vhost requests?
+** Dan: Yes
+** Dan: Outcome of investigation: Vsock usable with vhost means also virtio-net
+** Maarten: Once you get Vsock working, which has large address space for channels, you don't need an IP stack.  Reduces shared memory requirement for using virtio, which was a concern when we first started app-services.
+* Next steps:
+** Moving things to another RTOS would make the solution even more portable => Arm
+** What are preferred platforms?
+*** ZCU102 can be fully virtualized with some QEMU instances running both clusters
+*** Off the shelf Arm target?
+*** Tomas: Putting together an end-to-end demonstrating this, system DT, etc. 
+**** Targets: Xilinx board, ST board, QEMU, whoever else can chip in some work
+**** Ed is allocated to start working on this
+**** In next TSC, we can create a small group to get going on this
+* Dan: Hypervisor-less setup => Can do virtio backends for different guests b/c RSL daemon process running on Linux
+** Overlaps w/ other discussions incl Stratos
+* Stefano: Have you tried to run Linux on front-end side?  Challenge to keep on radar: Normally virtio doesn't restrict pages used in queues in communication channel. So, front-end can choose any memory it likes.
+** Dan: Not yet. Going w/ RTOS means containerized layers. All our changes were in virtio framework (transport implementation). All the front-end drivers are unchanged.  RTOS implementation uses bounce buffers (suboptimal, but limits changes to a well-defined layer).
+* Stefano: Is setup of shared memory & interrupt notification in PMM or outside?
+** Dan: Right now it is in PMM, but could be separate setup process. PMM would need to know the info about the shared memory & push it to the guest or create the data structures for guest to access in the shared memory. Notifications can be pretty much anything, as long as PMM can get them.
+** Stefano: Would be cool to run on Xen. Should not be difficult: Someone would need to do memory & interrupt mapping.
+** Maarten: Hypervisor-less virtio can be run on hypervisor b/c good hypervisor should get out of the way
+** Stefano: Another group is trying to do something similar with kvmtool, but you have done majority of the work. Maybe should point them your way.
+** Maarten: As long as patches being submitted are not entangled with Xen
+* Stefano: Did you fork kvmtool or wrap?
+** Dan: Fork, but still compatible with non-hypervisor-less use cases
+** Maarten: Additive, Incremental capabilities
+* Maarten: Will discuss next steps at TSC in terms of resourcing & activities around open source implementation for guest, using Zephyr.  Starting point has been open sourced.  At a point where we can scale this up.
+* Hannes: Thought there is already virtio port for Zephyr
+** Maarten: [https://github.com/robwoolley/zephyr/tree/virtio https://github.com/robwoolley/zephyr/tree/virtio]
