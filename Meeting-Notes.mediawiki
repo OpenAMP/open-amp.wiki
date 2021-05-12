@@ -5,6 +5,8 @@
 
 [[OpenAMP-remoteproc-Subgroup-Meeting-Notes-2021|OpenAMP remoteproc Subgroup Meeting Notes 2021]]
 
+[[OpenAMP-Application-Services-Sub-group-Meeting-Notes-2021|OpenAMP Application Services Sub-group Meeting Notes 2020]]
+
 == 2020 ==
 [[TSC-Meeting-Notes-2020|OpenAMP Technical Steering Committee Meeting Notes for 2020]] 
 
