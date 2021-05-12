@@ -1,3 +1,111 @@
+= 2021-05-10 = 
+
+== Attended ==
+* Bruce Ashfield
+* Christopher Clark
+* Daniel P Smith
+* Stefano Stabellini
+* Nathalie Chan King Choy
+* Krzysztof Kepa GE Research
+* Loic Pallardy ST
+* Mark Dapoz
+* Ed Mooring
+* Tomas Evensen
+* Joakim Bech Linaro
+* Maarten Koning
+* Grant Likely Arm
+
+== Agenda ==
+* Christopher and Daniel will talk about their Device Tree bindings for HyperLaunch, which has very close similarities to System Device Tree domains.
+* We'll also discuss the topic of hierarchical domains 
+* Bruce will present the latest Lopper updates.
+
+== Action items ==
+* Stefano: Send slides
+* Bruce: Send out the Lopper YAML grammar
+
+== Notes ==
+* [https://xilinx.webex.com/xilinx/ldr.php?RCID=7ffb9789465c4b9492417a63ed0cdf89 Recording]: (I am not sure how long before the recordings expire or I will hit my storage limit, so if you need to catch up by watching the recording, please download it in the next couple weeks) Recording link System DT call
+* [https://lists.openampproject.org/pipermail/system-dt/attachments/20210512/aed99ae4/attachment-0001.pdf Slides]: Stefano sent out to the mailing list
+* Hyperlaunch
+** Stefano: Intro
+*** System DT and Xen Dom0less
+*** This meeting will focus more on execution domains
+*** System DT domains were inspired on older spec for Xen Dom0less, which was DT-based spec for Xen for describing Xen VMs to start at boot time. Similar concepts & very much aligned.
+*** In next few months, would like to work more on hypervisor side
+*** Daniel & Christopher worked on Hyperlaunch (Xen Dom0less spec)
+** Christopher, Daniel
+*** Started with several years of OpenXT work
+*** Building for both X86 & Arm systems 
+*** Dom0less does some dynamic generation of DT for Arm guests for VM config
+*** Flow we've seen in System DT doc w/ Lopper suggests static system config
+*** Hyperlaunch looking at enabling bootloader to do some dynamic generation of the DT that gets passed to Xen to describe VMs, so can do more at runtime.  
+** Stefano: To describe domains on multiple execution levels, incl. trusted firmware domain on Arm
+** Christopher: Moving away from coarse grain privileged Dom0 & non-privileged DomU. Will send finer grained description, based on DT: e.g. domain to 
+*** ___. 
+*** Deprivileged guest VMs
+*** Isolation VMs to protect other VMs on the system from adversarial activity from that network device. 
+*** Stub domains: Device emulation in isolated environment.
+** Christopher: One use case in mind: Virtual TPM enables isolation between VMs that are holding secrets on behalf of guest. No all-powerful Dom0 that has access to HW & all the confidential info. Requires sequenced launch to provide that env.
+** Showed [https://www.mail-archive.com/xen-devel@lists.xenproject.org/msg94262.html example]: 
+*** Older version, bit more x86 specific, but newer version will come out that is more generic
+*** Hypervisor node would go under chosen
+**** Would allow us to crop this node if we wanted to remove this info from DT
+**** Defined some containers
+** Hyperlaunch would like to be able to use SystemDT if possible
+** Stefano: Think we could align them well enough so there would be just 1 spec
+* Hierarchical domains
+** Higher privilege domain on top, lower privilege below
+** Xen is an obvious example of more privileged domain (hypervisor at EL2) with children (EL1)
+** Beyond Xen, other examples:
+** Xilinx firmware has concept of subsystems
+*** Collection of HW resources that power up together & have same lifecycle -> belong to same "domain", which are so close to system DT domains, but instead of hypervisor-defined they are firmware-defined
+*** Xilinx subsystem can include cortex-R or cortex-A in 1 subsystem
+*** Looks like clean example as top level domain of hierarchy
+** If other vendors have similar firmware-defined domains, System DT can work
+** Subsystem: ID is really necessary. Want to add to other domains. 
+** ATF is running at higher privilege than Linux, so makes sense as parent of Linux
+*** Tomas: By expressing it this way, you inherit what's in the inner loop, so you don't have to repeat b/c ATF has access to what's in the children. Helps you see shared devices & memory.
+*** Daniel: Interesting w/ nested virtualization on Arm platform
+*** Stefano: Challenge we haven't solved yet for virtualization: How to distinguish physical devices from virtual devices. Will take some iteration.
+** Resource group: shared between multiple domains (e.g. SRAM)
+** What about memory that is not main memory?
+*** There are a number of memory types on SoC that are not DDR
+*** e.g. MMIO SRAM: how to specify these notes in System DT under domain?
+*** Adding in access list like other device: But it's memory, so may want to carve up into subsets - need address & range.
+*** What if we consider it as normal memory? "Memory" property is really meant for main memory
+*** Took inspiration from openamp remoteproc binding: Uses property called "sram" 
+** Joakim: Like tree idea. But subnodes on exception level?
+*** Stefano: 
+**** Higher privileged domain is parent & lower is child.  Typically tied to EL. ATF is secure EL3, so is parent & Linux A72 is normal level EL1.
+**** In scenario with no EL, top level specify as secure EL3, but it's not really informative in this case
+** Joakim: If you have list of different memory regions, it can be helpful to see who has been taking which memory are. Hard to see in Linux what memory you're not allowed to touch.
+*** Stefano: One reason why can be helpful. Can describe what's present but not meant for the OS.
+*** Tomas: Lopper will warn if you use the same memory in different domains. But, if it's child using the memory, it's OK unless you say otherwise. Static config w/ Lopper can give you these checks.
+** Stefano: Memory & access works bit differently with hierarchy: You keep carving out for 1 domain or another - top of set at top & then further down is smaller set. Device access list: Uniquely assigned.
+** Mark: Wouldn't you want to do that we domains & device access list? Can get checks.
+*** Stefano: Yes, we thought so too. But it became cumbersome & didn't give a lot of benefit & made it harder to read.
+** Stefano: Virtual CPU is still an open question
+* Bruce: Lopper update
+** WIP, adding more utility & functionality
+** Can take 
+*** DTS, DTB
+*** YAML representation of the domains: Easier for tools & humans to edits. Have defaults & assumed values.
+** More stages in the pipeline, which allows us to do different things on the tree
+** Working w/ Zephyr tam to bring in their dtlib/edtlib processing for pure Python, so won't need dtc, cpp
+** Making Lopper on pypi to make it easier to install once the Zephyr work is done
+** Will have a reference pipeline in Lopper repo to show
+** Example slide: Custom back-end. In lopper repo now.
+** Mark: Do you have a spec for the YAML grammar?
+*** Stefano: Yes. Knew we'll run out of time
+** Grant: Are you suing same YAML schema as rob?
+*** Stefano: 
+**** Looking at the schema & starting to write the spec to convert to more & more schema
+**** Lopper YAML is not meant to describe the spec: More a 1:1 correspondence to DT
+*** Grant: There is a YAML representation of DT that's being used for the schema checker. Can the 2 representations be unified.
+* Next time: 
+** Stefano & Bruce present YAML 
+
 = 2021-01-29 =
 
 == Attended: ==
