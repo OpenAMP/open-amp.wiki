@@ -9,7 +9,7 @@
 == Application Services ==
 * [https://github.com/OpenAMP/open-amp/wiki/Application-Services Application Services landing page]
 
-== Biased/Insensitive terms ==
+== Inclusive Language and Biased Terms ==
 * [https://lists.openampproject.org/pipermail/tsc/2021-May/000089.html Thread on the OpenAMP TSC mailing list]
 
 == OpenAMP CI ==
