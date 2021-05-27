@@ -30,6 +30,7 @@
 * Nathalie: Set up follow-up TSC call in a couple weeks
 	
 == Notes ==
+* [https://xilinx.webex.com/xilinx/ldr.php?RCID=42b31707ae5d48aea910de272eec0802 Link to recording] (Not sure how long before it gets auto-deleted, so please download the recording in the next few weeks if you want to get caught up)
 * Congratulations to Ed on retirement. Last day at Xilinx this Friday & has offered to continue as a maintainer.
 ** Xilinx is discussing internally to determine LITE assignee successor
 * Stefano: System DT update (get slides from Stefano)
