@@ -23,7 +23,7 @@
 
 == Action items ==
 * Stefano & Nathalie: set up next System DT call (aim for mid-June)
-* Stefano: Send out slide from today
+* Stefano: Send out slide from today [http://lists.openampproject.org/pipermail/tsc/attachments/20210527/86f71157/attachment-0001.pptx Slide here]
 * Maarten: Send out slide from today
 * Maarten: Schedule meeting on the Zephyr work
 * Tomas, Bill: discuss resource plan in another meeting soon w/ Kumar (this week)
@@ -33,7 +33,7 @@
 * [https://xilinx.webex.com/xilinx/ldr.php?RCID=42b31707ae5d48aea910de272eec0802 Link to recording] (Not sure how long before it gets auto-deleted, so please download the recording in the next few weeks if you want to get caught up)
 * Congratulations to Ed on retirement. Last day at Xilinx this Friday & has offered to continue as a maintainer.
 ** Xilinx is discussing internally to determine LITE assignee successor
-* Stefano: System DT update (get slides from Stefano)
+* Stefano: System DT update ([http://lists.openampproject.org/pipermail/tsc/attachments/20210527/86f71157/attachment-0001.pptx slide here])
 ** Did March [https://connect.linaro.org/resources/lvc21/lvc21-108 LVC21 presentation on DT state of the union], including System DT
 ** Had [https://github.com/OpenAMP/open-amp/wiki/System-Device-Tree-Meeting-Notes-2021#20210510 System DT call] earlier this month
 ** New developments
