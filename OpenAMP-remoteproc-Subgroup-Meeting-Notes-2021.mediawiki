@@ -2,6 +2,46 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2021-05-20 =
+
+== Attendees: ==
+* Mathieu Poirier (Linaro)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Xilinx)
+* Bill Mills (Linaro)
+* Loic Pallardy (ST) first 30 min
+* Suman Anna (TI) joined after 30 min
+ 
+
+== Discussion ==
+* Ed is retiring, willing and able to stay on as maintainer
+**  all agreed keeping Ed as maintainer would be good
+**  Bill to follow up with TSC if needed
+* Github actions CI
+** today is checkpatch & build test only
+** some linux user space test on libmetal?
+** not running linux to linux tests today but probably could
+*** no easy pass/fail results today
+** Would be nice to test on QEMU
+*** Possible on Xilinx QEMU but is appears all or nothing
+*** Xilinx ZynqMP is not AMP usable upstream yet
+*** Using generic QEMU or generic upstream on Xilinx QEMU would break log jam
+** Would use of Zephyr's user space mode help at all?
+* Linux 5.13 now has virtio i2c
+** AP hacked Resource table vitiodev to new ID and it was enumerated as I2C device
+** would be nice to do this all the way for a demo
+*** multiple virtio devices would be good.  1 for rpmsg and 1 for I2c
+*** AP already have work that does multi virt queue from Resource table
+*** Doing in resource table makes i2c appear to user space  but kernel can't bind devices to it (at boot anyway)
+** AP has work to declare remoteproc Virtio devs in DT but review/acceptance is slow/hard
+** ST has demo based on RPMSG I2C using 2 LCD panels
+*** Zephyr on M4 uses one LCD and presents I2C interface to Linux
+*** Linux can update the other LCD panel but can't see the first one at all even if it tries.
+*** From a couple of years ago, using ST demo code
+* Suman K3 R5 incremetal patch for AM64 SOC
+** seems stuck
+** MP we should be able to push it through
+
 = 2020-03-25 =
 == no meeting ==
 Next meeting will be April 08 2021.
