@@ -24,7 +24,7 @@
 == Action items ==
 * Stefano & Nathalie: set up next System DT call (aim for mid-June)
 * Stefano: Send out slide from today [http://lists.openampproject.org/pipermail/tsc/attachments/20210527/86f71157/attachment-0001.pptx Slide here]
-* Maarten: Send out slide from today
+* Maarten: Send out slide from today [http://lists.openampproject.org/pipermail/tsc/attachments/20210615/a13863b5/attachment-0001.pptx Slide here]
 * Maarten: Schedule meeting on the Zephyr work
 * Tomas, Bill: discuss resource plan in another meeting soon w/ Kumar (this week)
 * Nathalie: Set up follow-up TSC call in a couple weeks
@@ -79,7 +79,7 @@
 *** How do we do same thing with Trusted Firmware or OP-TEE, etc?
 *** Zephyr looking at how to make what they do more portable to other projects, whether or not the input is System DT is orthogonal
 ** Stefano: Right now more looking at reusing Lopper to manipulate DT. Lopper as a framework, can add a lot of value. Lopper is more flexible than what Zephyr currently has.
-* Maarten: App-services update (Get slide from Maarten)
+* Maarten: App-services update ([http://lists.openampproject.org/pipermail/tsc/attachments/20210615/a13863b5/attachment-0001.pptx Slide here])
 ** Goal: Enable multi-OS systems to achieve Linux-based application-friendly resource sharing & IPC on multi-core HW. 
 ** Approach:
 *** Want to reduce learning curve: use existing APIs, drivers, etc.
