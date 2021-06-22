@@ -1,3 +1,115 @@
+= 2021-06-15 =
+
+== Attended ==
+* Tomas Evensen
+* Nathalie Chan King Choy
+* Dan Milea
+* Arnaud Pouliquen
+* Jeff Hancock
+* Loic Pallardy
+* Stefano Stabellini
+* Etsam Anjum
+
+== Agenda ==
+* Tomas, Dan, Jeff: Inclusive terms
+** Tomas: Standardization
+** Maarten sent to list what WR has
+** Mentor Embedded (-> Siemens Embedded since January) is working on a document of recommendations
+** Various LF members are part of https://inclusivenaming.org/
+* Nathalie: LVC21F CFP - Does OpenAMP Project have topics to submit? Deadline is July 13, 2021
+** Event is Sept 8-10, virtual
+* Kumar, Stefano will try to join last 15 minutes: Tomas, Kumar: Heterogeneous end-to-end example
+
+== Action items ==
+* Jeff to send Nathalie the Siemens logo [DONE]
+* Nathalie: Check w/ Stefano if anything related to DT could make sense to present
+* Tomas, Nathalie: organize a kick-off meeting for end-to-end example project
+* Tomas: Call for interest to see if can harmonize virtio (both leadership, resources). 
+* Loic & Stefano to discuss virtio & Stratos alignment further.
+* Nathalie: Schedule next OpenAMP TSC for end of July
+
+== Notes ==
+* Link to recording: [https://xilinx.webex.com/xilinx/ldr.php?RCID=3a90e8a6ce0b433f917e54b8062bbb1e OpenAMP TSC - June-20210615 1706-1]
+** Not sure how long before it gets auto-deleted, so please download the recording in the next few weeks if you want to get caught up
+* Inclusive terms
+** Tomas: OpenAMP uses master & slave in different ways, so might have different end states for the different use cases
+*** Remote proc 
+*** Who owns the buffers
+** Maarten had sent to the TSC mailing list w/ different use cases for master/slave & what to replace
+*** For high availability: active/standby
+*** For clocks: primary/secondary
+*** For virtualization: host/guest
+*** For services: server/client 
+*** For notifications: publisher (or provider) / subscriber
+*** For other scenarios: initiator/responder
+** Xilinx: Trying to change forward-looking things
+*** Need to align w/ Arm for AXI
+*** At this point, have suggestions & not implemented yet
+** Wind River
+*** Would be using "main context" (instead of master context) and keep "remote context"
+** Siemens
+*** We have been giving guidance
+*** Siemens as a whole is going through the endeavor. A lot of products, so taking longer than originally hoped.  Waiting for 1st draft to give feedback on.
+*** Would like to follow industry terminology
+*** Looking at enabled/disabled b/c disabled has negative connotation
+** ST
+*** Waiting for some change from IEEE to change I2C spec which has master/slave before we change
+*** Starting to change some vocabulary, but don't have guidelines to share today: Main/secondary, Initiator/responder
+*** Also have to look at French inclusive language
+** One good proposal for OpenAMP: main/remote instead of master/slave
+** Are any OpenAMP participants taking part in https://inclusivenaming.org/ ?
+* Linaro Connect LVC21F CFP
+** Not sure if we will have enough on the end-to-end topic by September
+** Last LVC21, we covered 4 perspectives on DT (Bill, Kumar, Andre, Stefano)
+** Nathalie: Check w/ Stefano if anything related to DT could make sense to present
+* End-to-end example
+** New assignee b/c Ed left Xilinx.  Maybe can get going w/ the project in July.  
+** Would like to move from Xilinx to upstream QEMU for CI loop & end-to-end - can get some help from a Xilinx QEMU maintainer
+** Lopper: working on converting to what Zephyr needs
+** Figure project could get started in July
+** Open area where we could use resource w/ Zephyr expertise: Would like to get Zephyr up & running on various boards + KVMtool from WR
+*** Some work done by WR for serial IO, virtio
+** Tomas, Nathalie: organize a kick-off meeting for end-to-end example project
+** ST has some development working w/ Zephyr RTOS. Some customers who use Zephyr on ST platform.
+** How to harmonize virtio in original OpenAMP under rpmsg + what came in via WR app-services contribution (BSD) + others working on
+*** Stratos project doing some work with Zephyr for hypervisor for automotive/embedded w/ security properties
+*** Some ppl, incl Arm, working on in Xen community
+** Fair to have 2 communities/groups, but right now we have a dozen
+*** Default: Type 2 hypervisor: Virtualbox, kvm
+*** Other: Type 1: OpenAMP in this category
+** There are some deep technical questions & unclear how to align. Complex.
+*** WR implementation based on memcopy by guest to/from pre-shared memory region
+*** Stratos aiming for memcopy into larger ring itself. Virtio ring to be expanded. No pre-shared region.
+*** Xen looking at enabling, but 3 virtio talks at Xen summit a month ago: Radically different approaches 
+** The commonality is that they're all trying to re-use most of the drivers. Maybe small changes to spec or bus driver/layer.
+** Options: Could create group for all virtio. Could create group for embedded use case & hypervisor discussed in Linaro. Too hard & punt.
+** Expect there will be 2 
+*** Hypervisor based, but not Type 2. Not likely to work for OpenAMP.
+*** Memcopy based & almost no hypervisor. Hypervisor neutral & may work for OpenAMP -> Could make sense to unify these efforts across domains.  
+**** Stratos
+**** WR
+**** Qualcomm posted some pre-shared memory approaches to LKML
+** WR interested in aligning to a standard. Right now, still exploring & created POC.  Trying to get the changes into a spec or align to an existing spec.  Currently, no spec to align to.
+** Vision of OpenAMP is to standardize at different levels. Becomes harder w/ different implementations.
+** Siemens look at virtio for multi-OS offerings. Makes sense to have standardized back-end implementation w/ proper porting layer.
+*** Using with OpenAMP
+*** With I/O virtualization
+*** Automotive use cases (AutoSAR)
+*** Not sure if can do portable implementation w/ Linux, but with virtualization
+** Even if we couldn't share entirely the approach (think we can), there is benefit to push forward virtio model that doesn't require Type 2.  Causes problems in Linux kernel that is hard to fix.  If could at least make the use case more widely understood, would be easier to upstream bug fixes to Linux.
+** ST platform is smaller, so not targeting virtualization. Following the discussion on virtio though.  Services need to share between main & secondary processors on top of virtio that we don't have on top of rpmsg. There is work to do for standardizing services to be able to multiplex on top of other things.  Need to consider multiprocessor systems w/ limited memory. When to move on top of virtio & when on top of rpmsg.
+** OpenAMP really looking into resource constrained devices.
+*** Hypervisorless virtio, embedded hypervisors
+** Next: Consider starting working group on this topic. Would need someone who can drive it.  Let's start with a call for interest to see if we can harmonize it.
+*** Tomas: Call for interest to see if can harmonize virtio (both leadership, resources). 
+** Loic's concern is that what gets merged in the kernel is only based on 1 use case, which would create a legacy and then redesign would be complicated.  Good to discuss w/ Linaro & see if they want to extend scope of Stratos.
+** Loic & Stefano had to stop attending Stratos calls since beginning of this yr b/c of meeting conflict.  
+** Loic & Stefano to discuss virtio & Stratos alignment further.
+** OpenAMP is an important context b/c also get perspective of RTOS vendors.
+* Next meeting: We will have the new Xilinx assignee & can talk more about the end-to-end example. Target end of July.
+
+
+
 = 2021-05-26 =
 
 == Attended ==
