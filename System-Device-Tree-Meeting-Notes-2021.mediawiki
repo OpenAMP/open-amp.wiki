@@ -1,3 +1,126 @@
+= 2021-06-22 =
+
+== Attended ==
+* Stefano Stabellini
+* Bruce Ashfield
+* Christopher Clark
+* Ed Mooring
+* Etsam Anjum
+* Rob Herring
+* Sk
+* Tomas Evensen
+* Nathalie Chan King Choy
+* Arnaud Pouliquen
+* Loic Pallardy
+* Kumar Gala
+* Dan Driscoll
+* Krzysztof Kepa
+
+== Agenda ==
+* Quick summary of last time
+* YAML representation for subset of the Device Tree
+
+== Action items ==
+* Stefano to share the slides
+* Stefano: Try to write a schema for the simplifications as 1st step in generalization
+* Nathalie: Schedule next call for end of July
+
+== Notes ==
+* [https://xilinx.webex.com/recordingservice/sites/xilinx/recording/7f5c3b19b5a91039bd160050568f7db2/playback Recording link] (please download sooner than later, to avoid disappointment when the Webex recording expires)
+* Summary of last time: Domain hierarchy
+* YAML
+** DT: Meant to be edited by humans, but is hard to do by hand & get it to compile
+** Different from the full YAML representation of device tree. Goal is quite different: Customer demand to make it easier for humans to read/write, while also keeping it easy for tools to parse.
+***  Only for domains b/c that's the part that gets edited & in multiple steps
+***  The rest of DT is almost static
+** YAML is more intuitive by DT and already in use by DT community
+** Lopper can take YAML as input for domains part
+** Made simplifications to make it easier to read/write, so not 1:1 of System DT representation
+***  Bitfields: Simplified for humans by naming the flags
+** Showed example of xen domain
+** Made domain keyword explicit (note: typo in the example, accidentally duplicated "domains" keyword) to help separate sub-domains from other configurations
+** Rob: Schema bindings in YAML -> Schema bindings & JSON schema. Within JSON schema ppl use JSON files or YAML. We went with YAML.
+** Stefano: Zephyr schema different?
+***  Rob: 
+**** Zephyr schema is different.  
+**** DTC YAML is purely an intermediate format for schema checking & subject to change. DT encoded in YAML.
+**** Everything is array or array of arrays b/c DTC doesn't know anything about the type. Just arrays of bytes, or integers, or strings.
+** Stefano: These YAML have very different purposes
+** Bruce: 
+***  Lopper internal tree structure stood up based on this.  Eventually gets merged with the other components that come in as DTS file.  Then can output things back into the different formats.
+***  Lopper expansions: Brings it back to 1:1, as if it came in via DTS.  
+**** Stefano: i.e. some pre-processing to bring it to 1:1
+**** When you dump it out, the simplifications are lost
+** Rob: Concept is interesting. Can we generalize it for all DTs?  To quote Olaf: "DTC is an assembler not a compiler".  Not a high level language. So, if we came up w/ a higher level language for specifying a language to specify DTs in, then compiled to DTBs.  One way that could work is using the schema.
+***  Working on using the schema to get the type info back if you only have a DTB.
+***  Arm System Ready IR for testing platforms & having standardized firmware on IOT Linux platforms
+**** How would you test the DTB that comes with the firmware?  Can't do that with the schema yet b/c relies on source info.
+***  Stefano: So can only test from DTS, not DTB.
+***  Looking at using the schema to add the type info back, then run the validation w/in the constraints of the schema.
+***  Could do something similar here: Look at schema to know type of property, then output the right size for it.
+***  Stefano: Could use info from schema to fill in things like address cells. In this case, Lopper is doing it, but in that case can come from the schema.
+***  Stefano: If you drop the parts that are domain-specific, the rest of the simplified YAML could apply to a generic DT
+***  Bruce: Explicit flag names: Would like to have a way to map names to fields in a good way w/o it knowing about them. Could generalize to go back & forth 
+***  Kumar: Would want to encode in DT schema
+***  Bruce: Yes, should use same schema mechanism
+***  Kumar: Don't think there's a way to describe field this way
+***  Rob: Could use YAML tags. That's what YAML encoded DT output uses, primarily for type sizes (8, 16, 32, 64-bit) and phandles. (!phandle in front)
+***  Kumar: DTS YAML would look like that, but what would schema YAML/JSON look like
+***  Rob: Take tag & save size & compare w/ schema keyword
+** Stefano: One question that came up often: labels vs domain names. We ended up w/ extra domains key in YAML b/c in DT have labels & domain names.  One of the 2 has to be dropped here b/c we just have the key, which is more like label. Do you have an opinion?
+***  Rob: YAML references could probably map to that. So far, have avoided that issue.
+***  Compatible is there, which is most important. Simplest thing to do is to use the name, but it's the least informative thing & thinking about what the human wants to write => use label as key b/c carries the most info (e.g. linux1, not 
+***  Rob: Could just use the labels & get rid of domain except top level domain. The subdomains have compatible. Tooling could know that compatible should have node name of domain. Then transform the Xen label to node name based on compatible, when output.
+***  Bruce: Lopper similar: keeps domains, then flips name to label & send it out.
+** Bruce: True/false. False is absence of a property in DT, so would drop into the DT, but then lost info on round trip. Have a flag to maintain false values. What's ppl's opinion?
+***  Rob: False means property is absent in DTS
+***  Kumar: Can you have pedantic mode w/ all the falses in there?
+***  Bruce: Yes, have the flag. Was not sure what the default should be.
+***  Rob: If you have a high level language & compile it into something else, you expect you lose stuff & can't get it back on round trip.  So, maybe it should be a non-goal.
+***  Bruce: Default is to throw it away & have flag if you want to maintain it.
+* Bruce: Lopper update & YAML
+** More YAML support for domains -> intermediate representation
+** Everything is on lopper repo https://github.com/devicetree-org/lopper
+** Zephyr dtlib can now be used as parser w/o needing dtc to read in dts files
+** Making lopper easier to pull in & use: pypi installation
+** Putting more files in for reference pipeline for System DT specification
+***  Want to do more on code generation
+* Stefano: I'm maintaining a list of differences between YAML & plain DT
+** More detailed than what's in slide 5
+** Majority are generic DT, then few more for domains part
+* Any suggestions for next steps?
+** Rob: If it can be generalized more
+** Kumar: Is there any manipulation that we can do, like what DTC can do (add/delete node, change property), or does it make sense to do that some other way?
+***  Stefano: Have been just using Lopper so far. Have not looked at overlay or runtime change.
+***  Kumar: There's not good way today to change the name of a node with DTC.  
+***  Rob: For simple cases, could generate node names & addresses if you have schema w/ class of device or node name pattern.  But then what to do with all the ones that don't fit that?
+***  Stefano: Simplified YAML helps b/c puts less emphasis on node name.  Node name is almost always generated from compatible, but we put label b/c more interesting.  Haven't tried using simplified YAML for full DT, just domains part.
+***  Kumar: Maybe need extension to schema to figure out how to specify a class of devices (e.g. these are all SPI controllers) so the tooling can map from schema to spi@address.
+** Stefano: To make simplified YAML more generic: Add to schema extra meta info for Lopper to do the expansions.  What would need to be moved to schema from lopper?
+***  Bruce: Don't have complete list: mainly the flags, different memory modes might apply
+***  Stefano: Size w/ no address for memory (telling Lopper to figure out the address for me b/c don't care)
+**** Rob: We have for reserved memory (separate property)
+**** Rob: Where does Lopper get the range of addresses to use?
+**** Stefano: Higher up in the domains
+**** Kumar: May need some tags for constraints (alignment, allocate from top/bottom)
+**** Bruce: Things we can do there for sure
+**** Kumar: In 1st pass, just specify start & size for now & can come back on 2nd pass to leave off address
+**** Stefano: Agree, can leave more complex problems like this one out of the 1st pass
+* Kumar: Getting type info out for DTB: Is there a python data model view to see all the info for 1 compatible, to know all the schema properties we expect?
+** Rob: Believe compatible is based on how we find the type info. Search through schema & match & come up w/ dictionary that says this property is this type.  
+** Kumar: Could you say for a compatible that a particular key isn't here from the schema & add it back?  Issue w/ Zephyr bindings was that JSON was more geared toward validation, and not for code generation.
+** Rob: There are some tools for JSON schema to generate data out of the schema & generate schema from data, but haven't …
+** Kumar: How to check that you're not setting a field that doesn't exist? 
+** Rob: You'll need a schema for your high level.
+** Stefano: Happy to write a schema, but problem is that it's more of a list of simplifications. Would be a schema of the simplifications & rest is duplicate of the schema.
+** Rob: Part of the complication in our schema is b/c everything is an array, but the tooling adds that in.  Also, you're referencing another schema w/ the complications.
+** Stefano: Try to write a schema for the simplifications as 1st step in generalization
+* Nathalie: When to have next call, factoring in vacation period?
+** Looks like end of July should be good.  August will be vacations.
+			
+
+
+
 = 2021-05-10 = 
 
 == Attended ==
