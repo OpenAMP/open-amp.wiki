@@ -69,7 +69,7 @@
 *** Who else wants to be part of core group that defines what we do?
 *** Who wants to be associated?
 *** Tomas to reach out on the TSC mailing list for who else is interested in going deeper into end-to-end example
-** Tomas shared strawman proposal: PUT LINK HERE to a PDF of today's version
+** Tomas shared strawman proposal: [http://lists.openampproject.org/pipermail/tsc/attachments/20210723/eea75582/attachment-0001.pdf Link to PDF snapshot]
 ** Need to understand where we have gaps
 ** System DT is an important part of it
 ** Bruce: Lopper/Zephyr collaboration: 
