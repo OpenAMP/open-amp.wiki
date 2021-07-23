@@ -1,3 +1,139 @@
+= 2021-07-21 =
+
+== Attended ==
+* Bill Mills
+* Tanmay Shah
+* Maarten Koning
+* Jeff Hancock
+* Nathalie Chan King Choy
+* Tomas Evensen
+* Bruce Ashfield
+* Loic Pallardy
+* Stefano Stabellini
+	
+== Agenda ==
+* Welcome Tanmay, introductions.
+* Tomas: Heterogeneous end-to-end example (continued)
+* Maarten, Jeff, Tomas: Inclusive terms (continued)
+** What's our process to make changes to sensitive terms after deciding?
+* Nathalie: Summary of website updates.  
+* Nathalie: When to have next call?
+
+== Action items ==
+* Tomas to reach out on the TSC mailing list for who else is interested in going deeper into end-to-end example
+* Nathalie: Send a doodle poll for end-to-end example call in 2-3 weeks to Tomas, Tanmay, Bill M, Kumar, Dan Milea, Arnaud, Jeff
+* Define the use cases for replacing master/slave terms and post to TSC list for further discussion
+** Maarten: app-services
+** Bill: Lower-level
+* Nathalie: Send Doodle poll for early September call
+* Nathalie: Include outstanding governance items on next TSC agenda
+	
+== Notes ==
+* [https://xilinx.webex.com/xilinx/ldr.php?RCID=bc2de76e341147a0b3cbe1798dd34889 Link to recording]. Please download a copy to view it sooner than later, before the recording expires.
+* Introductions
+** Tanmay will be Xilinx assignee to Linaro
+*** 8 yrs in embedded
+*** Previously in multimedia domain
+*** Recently joined Xilinx platform management team
+** Nathalie
+*** Previously 11yrs at Xilinx in System level testing & System software. Had managed PetaLinux, QEMU & early OpenAMP team.
+*** Now doing Program management in Xilinx Open Source Program office
+** Bill Mills from Linaro
+*** Currently at Linaro: LEDGE, LITE
+*** Previous life: 25 yrs at TI
+** Bruce at Xilinx
+*** 3.5 years at Xilinx
+*** Maintenance work on Yocto project
+*** System DT: Wrote Lopper
+** Jeff from Siemens Embedded (formerly Mentor)
+*** Started in 90s at Single Step Debugger
+*** Got acquired by Wind River
+*** Went to Renesas for Automotive
+*** Now Product manager for Nucleus RTOS & Multicore Framework (commercial OpenAMP w/ extra features)
+**** Starting to certify a certifiable version of Multicore Framework
+** Maarten at Wind River
+*** Real-time & Safety runtime integration
+*** WR Linux, VxWorks RTOS
+*** Interoperability & resource sharing: Looking to build on top of OpenAMP -> app-services working group
+** Stefano from Xilinx
+*** At Xilinx 4 yrs
+*** Xen Hypervisor development
+*** Working on System DT spec -> system-dt working group (call tomorrow)
+* Heterogeneous end-to-end example (continued)
+** Similar idea to what Linaro is also working on (Francois, Kumar)
+** Will it be 1 project, 2 projects?
+** Objective for this meeting: Who are interested in going deeper in what we are going to do?
+*** Tomas, Tanmay, Bill M, Kumar, Dan Milea
+*** probably Arnaud (confirm when he's back from vacation)
+*** Include Jeff for now. Jeff to check w/ Etsam and others.
+*** Who else wants to be part of core group that defines what we do?
+*** Who wants to be associated?
+*** Tomas to reach out on the TSC mailing list for who else is interested in going deeper into end-to-end example
+** Tomas shared strawman proposal: PUT LINK HERE to a PDF of today's version
+** Need to understand where we have gaps
+** System DT is an important part of it
+** Bruce: Lopper/Zephyr collaboration: 
+*** Lopper is embracing some Zephyr tools: Can use their dtlib as pure Python parser, so don't need to use dtc
+*** Working to pull together reference System DT for various boards
+** Having an end-to-end demo will help us reach out to more silicon & RTOS vendors
+** Automotive could be interesting: Tanmay's graphics background, Siemens Embedded has Autosar experience
+** Bill: Nordic's use case is MCU-MCU, which may be broader use case.
+** Tomas: For future: 2 RTOS could be interesting. Most common case is Linux as big OS + RTOS.
+*** Loic: If can have same system DT configure the 2 RTOS b/c shows w/ same hardware or system config we can generate the right file for the different HW environments, with the same Linux managing the several sources, your co-processor can run different RTOS ecosystems
+** Bill: For big demo use case: 1 Linux, 2 control processors with their own RTOS that communicate w/ each other
+** Tomas: Could have R5 (split), Microblaze in Xilinx device
+** Xen could be good hypervisor starting point: Applications don't change that much - how to build Xen & configure w/ DT.  Stefano can help.
+** Xilinx QEMU team can help, but probably won't call into the meetings.  Will invite Edgar to at least 1 of the calls.  Ideally, would like to use upstream QEMU, beyond Xilinx QEMU.
+** Bill: When we get into this more, how to execute? e.g. virtual sprints. We're running out of runway to demo at Linaro Connect LVC21F.  Shooting for end of year for this.  Maybe could sign up for Linaro Connect demo Friday.
+** Nathalie: Send a doodle poll for end-to-end example call in 2-3 weeks to Tomas, Tanmay, Bill M, Kumar, Dan Milea, Arnaud, Jeff
+* Inclusive terms
+** Siemens: haven't blessed everything, but have snip of relevant terms to OpenAMP
+*** Have been using remote for a while instead of slave but kept using master
+** Xilinx focusing on master/slave, whitelist/blacklist, male/female connectors
+** WR is mapping terms depending on the context & the guidance is loose. The point is to just remove master/slave.
+*** App-services very linux-centric w/ the daemon running on Linux as resource owner. The users of the services are the auxiliary doing runtime/safety.  Would like to see a term for the host OS where it implies that it's the resource owner. Gets complex when safety OS is the auxiliary, even though it's the resource owner for a firewall, network service.  Not sure if lifecycle is the right way to think of it.
+** Linaro: No concrete discussion. OpenAMP largely based on virtio, so aligning to virtio should be a consideration
+*** Driver/device
+*** Host/guest don't really work great b/c that makes the remoteproc the host which is counterintuitive
+*** Agree it's context sensitive & main point is to eliminate master/slave
+** Virtio & Xen terminology are different - messy
+*** Xen: Back end owns the resource, Front end connects to it. Clashes with virtio. Resource owner as driver domain b/c is physically driving the device.
+*** Virtio: Driver for front end. 
+** In future work (e.g. end-to-end example) we should avoid using terms like master/slave
+** For OpenAMP, we should decide what we want to do
+*** Remoteproc master/slave
+*** RpMSG who owns buffer is different from primary for remoteproc - can be confusing which is master/slave
+*** Xilinx, WR no strong preference
+*** Resource owner
+*** Lifecycle instantiation
+*** Remote doesn't make sense in System DT b/c remote compared to what? Primary/secondary works better here.
+*** Maarten: Server as bigger/provider/owner. Client as user/smaller. Works for file system.
+**** Bill: I2C device on remoteproc is not intuitive. Prefer front end/back end for device sharing model, similar to Xen.
+**** With front end & back end you have to define it, so that can be a good thing.
+**** Bill: In OpenAMP, that would be remoteproc as server
+**** Tomas: App services using virtio - could use server/client there.  For remoteproc to start up something else could use a different term.
+**** Bill: Leaving remoteproc out for now. Looking at device sharing.  Remoteproc as back end works well & shows difference in use case.
+** Linux + RTOS
+*** Do we need name for primary OS & secondary OS?  Will really need to define.
+*** Maarten: Thinking of RTOSes as auxiliary OS for Linux, rather than primary OS b/c amt of SW that ppl don't want to port to RTOS.  Linux-first approach: OK to call Linux the primary.  RTOS vendors might not like their product being called secondary all the time.
+*** Bill: Depends on context and on role. System init vs device sharing: Who's primary & secondary changes.
+*** Tomas: Could use different words for big OS & small OS vs. providing of services.
+*** Maarten: e.g. Publisher/provider, subscriber/user
+*** Bill: Provider & user are more clear than front end/back end.  Initiator, responder for communication links.
+*** Maarten: Provider suggests you own the resource & you provide it to users.
+*** Bill: Boot flow: Initiator & responder
+** Next steps:
+*** Here's a starting list of use cases:
+**** What we call the operating systems (Candidate: primary/secondary)
+**** Communication (Candidate: Instantiator/responder)
+**** Services (Candidate: Server/Client)
+*** Define the use cases and post to TSC list for further discussion
+**** Maarten: app-services
+**** Bill: Lower-level
+* Next TSC call: Early September
+** Nathalie: Include outstanding governance items on next TSC agenda
+
+
 = 2021-06-15 =
 
 == Attended ==
