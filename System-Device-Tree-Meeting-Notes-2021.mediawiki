@@ -1,3 +1,105 @@
+= 2021-07-22 = 
+
+== Attended ==
+* Tanmay Shah
+* Loic Pallardy
+* Mark Dapoz
+* Stefano Stabellini
+* Nathalie Chan King Choy
+* Christopher Clark
+* Ed Mooring
+* Etsam Anjum
+* Kumar Gala
+* Marti Bolivar
+* Bruce Ashfield
+* Bill Mills
+* Tomas Evensen
+
+== Agenda ==
+* Simplified YAML source format for Device Tree
+** [https://drive.google.com/file/d/1SeyC8IAyjRtB4IqoVT0T9rFeMEHitbO0/view?usp=sharing Initial description of the simplified YAML format] (the markdown file that didn't make it through the list content filtering)
+
+== Action items ==
+* Stefano to share the slides from today
+* Stefano: Look at DTC to see how to deal with node having multiple labels.
+* Stefano: How to specify more data driven way for each binding maybe using YAML schema to specify this kind of language to end up with interrupt #, interrupt type, etc.  Consider doing templated node.
+* Nathalie: Schedule next call for shortly after Linaro Connect
+
+== Notes ==
+* [https://xilinx.webex.com/xilinx/ldr.php?RCID=6d959b1972ba41c3a9b02802e0b352f3 Link to recording]. If you need to catch up, please download for viewing sooner than later, before the recording expires.
+* Recap
+** Nested domains
+*** e.g. hypervisor & guest
+*** Domain class example of nested domain: HW based domain is available on Xilinx boards (subsystems)
+** Editing DT is difficult for folks new to DT
+*** Simplified YAML
+*** Discussion w/ Kumar & Rob: We want a more formal definition of the YAML and can we make it more generic to cover more than domains?  Have taken a stab at that, so most is generic & only a bit is domain-specific.  Functionally equivalent to DTS.
+* How is it defined?
+** DT nodes are mappings in YAML key-value pairs
+** Hierarchy is preserved using YAML indentation
+** "mapping" in YAML has a specific meaning
+** Node name vs. label
+*** DT source has both
+*** YAML can't easily have both. Stefano prefers label b/c more clear what it is compared to node name. Also, node name can usually be programmatically generated.
+** Simplifications
+*** Strings: Don't need quotes in YAML
+*** Reg and address ranges: Can just have array of address starts & sizes as key-value pairs. Can also use human readable formats (e.g. 2M, 4G, 1T) for both start & size.  
+*** *_cells: Don’t need #address_cells and #size_cells in simplified YAML and can just generate them.  e.g. interrupts as sequence of sequences, so can get rid of #*_cells in simplified YAML.
+*** Phandles: not used in simplified YAML, only references (easier for humans to read/write). & is not used.
+*** Booleans: Using true/false.
+* Full example: about a third of ZCU102 DT done by hand by Stefano
+** Simpler to read
+** More intuitive to write, without knowing 32-bit cells rule, splitting, etc.
+** Bill: When you generate DTB, you still need to know if you need 64-bit or 32-bit address. That info has to come from somewhere.
+** Stefano: Purpose is to convert to DTS or DTB and should not
+*** Don't think it's needed b/c DT is always 32-bit cells.  So, the conversion tool can calculate tha ddress & size cells and put in the right place, as long is it's consistent.
+** Bill: Is it just conveying the value, or conveying the type.  Cells_1 vs cells_2 is conveying type info, which could be expressed a different way.
+** Stefano: In regs, was positional, now is explicit.  In interrupts, can make further simplification w/ interrupt # or type columns, like regs.
+** Bill: Wondering if we should have reg32/reg64 or start32/start64
+** Kumar: What's the intent? Get the domain simplification & if can represent everything in YAML.  
+*** Who's going to write something this way?
+*** Who's specifying what?
+*** You have info that would come from bindings. Some of the info may be static.
+*** How far to go wrt what's user-configurable data (e.g. not interrupt number, but can configure interrupt priority)
+** Stefano: Simpler language. We are not the target audience b/c this group is experts. Point of simpler language is domains, which is definitely config which is done by role who rarely uses DT.
+** Kumar: Get desire for simpler human readable/writable language but who's reading/writing? Many generate DT from design.  SoC is less of a concern.  Interrupts is still not that readable - think would need names (e.g. num, type).  If you got that info from bindings - maybe binding could give you more template info to know what's user-configurable.
+** Mark: Other advantage: Almost all modern editors (e.g. Visual Studio) can understand YAML natively in the IDE. Could have schema behind that would enforce. Think moving to YAML is really good. Much easier to plug into the IDEs.
+** Stefano: Library to parse language.
+** Stefano: One of the biggest benefit: To specify flags & bitmasks with names. Can be extensible.
+*** Most boards on Arm have GIC, so could have interrupt type & number or let it be open & let ppl add info to the bindings or simplification to the tool for proper translation
+** Kumar: Think the higher level language should assume the bindings are there, so you don't have to hard-code how to handle start & size. Should be data-driven, so any cell-based list can have cell names specified.
+** Stefano: Some things in epaper original spec, but others not (e.g. clocks depend on clock controller).  Would be good to have data-driven way to add things like clocks, interrupts.
+** Tomas: Agree on data-driven.
+** Bruce: We've been searching for the right way to describe in Lopper. Have hacked up prototypes, but haven't found the right way yet to not make the descriptions more complicated than the YAML.  Have a framework, but no solution.  Currently, little python snippets do it.
+** Bill: Interrupt example - is the only way to interpret the interrupt sequences to look at the interrupt parent?
+** Stefano: Yes, that's how it is on DT.  
+** Bill: You can do what you've done here without understanding hte data itself.
+* Etsam: Are there any access attributes with these fields? Virtualization use case: Can change for virtual device, but not for physical device?  How to validate you didn't make a bad change?
+** Stefano: Have not tried to describe virtual devices yet.  It is an interesting problem that is even in DT, rather than a YAML problem. Have discussed validation w/ Bruce.
+** Bruce: Lopper does a little bit of validation on the YAML.
+** Etsam: Agree, same problem in vanilla DTS. Think we'll need some kind of schema to validate.
+** Stefano: It is a goal for the tool to check the validity. Started discussion for domains. Person editing domain is likely not to be a DT expert, so prone to errors.
+* Kumar: YAML syntax: Can you deal w/ fact that node can have multiple labels?
+** Stefano: 
+*** Maybe not unless we introduce something special. 
+*** It never came up during domains use case
+*** Making more generixc to rest of DT only started in last few weeks.  Right now, have to choose between node name or label.  
+*** If it is important, can try to think of way to do it.
+** Kumar: Can look at DTC code to see what it's doing to output YAML
+** Stefano: Look at DTC to see how to deal with node having multiple labels.
+* Bruce: Lopper update
+** Domain: Can take domain YAML and expand it fully into DT format with some Xilinx assists doing some of the general work. Generate labels, reorder nodes, expand nodes, expand flags.
+** Once we start doing tree manipulations, it's on DTS.  YAML is just an input format. 
+** May need another stage in pipeline to do more expansion before being able to get the internal DTS for manipulation.
+* Stefano: How to specify more data driven way for each binding maybe using YAML schema to specify this kind of language to end up with interrupt #, interrupt type, etc.  Consider doing templated node.
+** Kumar: Interesting precursor: Pull today's YAML schema for Linux and have a templated node (whether YAML, DTS) to see what can be filled in. Could be interesting starting point as some kind of Python code. Then not too bad to expand the schema to add some preperty info for things like cell names.
+* Stefano: We made a presentation submission to Linaro Connect LVC21F talk on this, so may have a wider audience in that forum & would probably have more complete Lopper implementation & example to show. 
+* When to host next call?
+** Linaro Connect is early September 8-10
+** Stefano is away 2 weeks in August
+** Nathalie: Schedule next call for shortly after Linaro Connect
+
+
 = 2021-06-22 =
 
 == Attended ==
