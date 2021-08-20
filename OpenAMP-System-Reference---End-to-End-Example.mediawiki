@@ -1,12 +1,12 @@
 = Introduction = 
-This working group aims to put together end-to-end demo material showcasing all the different aspects of OpenAMP, on multiple vendor platforms.
+This working group aims to put together end-to-end system reference material showcasing all the different aspects of OpenAMP, on multiple vendor platforms.
 
 
 = Communications = 
 * To do: We should consider setting up a mailing list for this, so the history can be archived.
 * Meetings: Small group who is working on the project is meeting meeting weekly on Friday during Aug-Sept 2021 & then will decide on frequency. 
 ** Reach out on the [https://lists.openampproject.org/mailman/listinfo/tsc TSC mailing list] if you need info about this.
-** [[OpenAMP-End-to-end-Example-Working-Group-Meeting-Notes|Project meeting notes]]
+** [[OpenAMP-System-Reference-Working-Group-Meeting-Notes|Project meeting notes]]
 
 
 = Documentation =
