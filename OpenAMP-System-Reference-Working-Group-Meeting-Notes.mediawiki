@@ -1,0 +1,249 @@
+= 2021-08-20 =
+
+==  Attended ==
+* Tanmay Shah
+* Dan Milea
+* Tomas Evensen
+* Nathalie Chan King Choy
+* Jeff Hancock
+* Arnaud Pouliquen
+* Arun Balaji Kannan
+* Kumar Gala
+* Tom Gall
+* Paul Sokolovsky
+* Etsam Anjum
+		
+==  Agenda ==
+* What infrastructure do we need to start with (mailing list – public/private?, git repo(s), etc) (Broaden scope of the Google Docs & wiki topics)
+* Where do we want to start putting things?  
+** Nathalie created OpenAMP GitHub Wiki area & folder in OpenAMP Google Drive. Is anyone missing access to that Google Drive folder?
+** Maybe a Google Doc per vendor for the flow steps for others to start trying out?
+** Then can figure out what repositories to put stuff into
+* When will we have schedule estimates?
+** Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
+** Arun (Xilinx): 3 wks to have more solid idea
+** Arnaud has prototyped a Yocto  “OpenAMP ST distribution” including the meta-zephyr layer
+* What is 1st bite of work for the coming week? 
+* Discuss: Linux master Cortex-A: which way of doing RPMsg: Is that kernel module getting loaded w/ demo app, or user space with VFIO/UIO?
+* For boards: Nail down a bit more for future goal platform(s). How many Kria KV260 kits do we need?
+* Landing page in the wiki: Populating the placeholders
+		
+==  Decisions ==
+* Instead of using a Google Doc for the initial draft of instructions for build flow, using Markdown in a repo would allow us to see the revision history. 
+* OpenAMP GitHub:
+** Can start with separate manifests, then look at the differences & if possible to unify.
+** Can start with 1 repo with ST folder, Xilinx folder, top level docs
+** Call it openamp-system-reference
+* Xilinx will start with non-decoupling flow. Will be good to then show the progression when we introduce decoupling flow.
+* Which tag/SHA for Xilinx QEMU? v2021.1 tag
+* OK to diverge initially so everyone gets to initial echo demo. Then can look at how to try to converge quickly.
+		
+==  Action items ==
+* Nathalie: File request to get openamp-system-reference mailing list created
+* Arnaud: Create GitHub repo openamp-system-reference
+* Arnaud: Send Nathalie email account for accessing Google for work
+* (Done) Nathalie: Use Tanmay's Linaro email to share the Google Drive folder with him
+* Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
+* Kumar: Creating Ubuntu 20.04 Docker image
+* Tanmay to find out if we can point Kumar to pre-builts to integrate into Docker repo
+* Tanmay: Look at what Xilinx has wrt RPMsg char & discuss w/ Wendy
+* Bill: To be an "OpenAMP implementation" what are you supposed to support? - ask Bill to bring up in openamp-rp group (as part of which way of doing RPMsg discussion)
+	
+==  Notes ==
+* What infrastructure do we need to start with (mailing list – public/private?, git repo(s), etc) (Broaden scope of the Google Docs & wiki topics)
+** No one opposed to having a mailing list set up
+** Nathalie: File request to get mailing list created
+** https://github.com/OpenAMP would be a good place to put things
+*** Could create specific branches
+*** Could use Yocto to pull things in
+*** Arnaud has initial example: Have 2 distributions (ST Linux, Zephyr) and they are not compatible. Need to build both in separate environments. Just cherry picked the manifests from different sources & put them together.  
+** What to call the mailing list? Suggestions:
+*** openamp-example
+*** openamp-demo
+*** openamp-e2e
+*** openamp-end2end
+*** system-demo(s)
+*** system-example
+*** openamp-system-demo(s)
+*** openamp-system-examples
+*** openamp-reference-system
+*** Chosen: openamp-system-reference
+** Documenting build flow & instructions
+*** Kumar: Instead of using a Google Doc for the initial draft of instructions for build flow, using Markdown in a repo would allow us to see the revision history
+*** Manifests & documents in same or separate repos?
+**** Do we want 1 manifest per platform, or 1 manifest for all platforms?
+**** Arnaud: Having 1 could be difficult
+**** Kumar: Can start with separate manifests, then look at the differences & if possible to unify.
+*** Can start with 1 repo with ST folder, Xilinx folder, top level docs
+*** Arnaud: Create GitHub repo openamp-system-reference
+** Docker container to build, with package dependencies. Useful for CI & for example.
+** Arnaud: Send Nathalie email account for accessing Google for work
+** Nathalie: Use Tanmay's Linaro email to share the Google Drive folder with him
+* Where do we want to start putting things?  
+** Nathalie created OpenAMP GitHub Wiki area & folder in OpenAMP Google Drive. Is anyone missing access to that Google Drive folder?
+** Maybe a Google Doc per vendor for the flow steps for others to start trying out?
+** Then can figure out what repositories to put stuff into
+* When will we have schedule estimates?
+** Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
+** Kumar: Creating Ubuntu 20.04 Docker image so we have common environment for building.  OOO next week.  Target end of Aug/1st week Sept.  Will be helpful to see what Arnaud has for ST platform.
+** Arun (Xilinx): 3 wks to have more solid idea
+*** Will start with non-decoupling flow & later switch over to System DT flow
+*** Decoupling flow: When we introduce System DT & Lopper
+*** Non-Decoupling flow: Old one where you have to hand-edit DTs 
+*** Tomas: Great to see non-decoupling flow, then the progression when we introduce decoupling flow
+** Arnaud has prototyped a Yocto  “OpenAMP ST distribution” including the meta-zephyr layer
+*** This covers ST's 1st step
+*** Will help Kumar with integrating in Docker
+* What is 1st bite of work for the coming week? 
+** Xilinx: 
+*** Discuss what board to use.
+*** Work on QEMU as first target: How to build RPU application with Yocto & without internal tools: Need to figure out the dependencies.
+*** Which tag/SHA for Xilinx QEMU? v2021.1 tag
+*** Should we take pre-builts for underlying machine & boot artifacts?  
+**** Linux, OpenAMP app on kernel, baremetal BSP built from source
+**** Tanmay to find out if we can point Kumar to pre-builts to integrate into Docker repo
+* Discuss: Linux master Cortex-A: which way of doing RPMsg: Is that kernel module getting loaded w/ demo app, or user space with VFIO/UIO?
+** 2 ways of doing RPMsg from Linux
+*** Traditional: trap down into kernel & let kernel do all the work
+*** Virtio in user space: Map the memories from user space.  Xilinx uses this.
+** Arnaud: today, in kernel, there is no generic driver that allows Linux app to discuss w/ remote processor.  In ST distribution, we have RPMsg-tty to send request & receive data from co-processor.  This is integrated in ST prototype.  Another option is to use RPMsg interface based on char device in Linux, which Arnaud is working on.  Today, waiting on Bjorn's decision to integrate patches on mailing list.
+** Tanmay: Can we have a way that works for all platforms independent of kernel, with OpenAMP in user space? e.g. if driver under development or still doesn't support
+** Arnaud: No common solution in kernel or open amp libraries for communication b/c no driver providing standard interface for Linux
+** Dan: Libmetal uses UIO, exporting everything to user space.  
+** Arnaud: Means you  don't use Linux kernel RPMsg framework. Think we want to demo both. Would need simple services that can discuss w/ another OpenAMP on another processor or Linux driver. Matter of service name.
+** Tomas: If you use tty or char interfaces from user space, it's a different kind of interface. OpenAMP is about standardizing interfaces.  In kernel have 1 interface & in user space have hodge podge.  In OpenAMP, want user space b/c where the applications are.  Application shouldn't care if going through tty, char, userspace, libmetal: Should all have same interface.
+** Arnaud: For services, should have same service in Linux kernel for user interface. Then application should directly use OpenAMP library in user space.
+** Tomas: Maybe we can ask Bill to bring this topic up in openamp-rp group.  Helpful to have example to see the differences.
+** Arnaud: Have hello echo example: Service in OpenAMP to send loop of hello to remote processor. Same service implemented in Linux RPMsg sample.
+** Arnaud: In OpenAMP, there is a contribution that started (not mature) to support RPC. New services. For OpenAMP-OpenAMP to allow co-processor to have services w/ ID & other side call.
+** Arun: For Xilinx, userspace is straightforward to start with. Kernel driver is not merged upstream yet.
+*** Tanmay: Agree.
+** Kumar: Sounds like we have 2.5 options. OK to diverge initially so everyone gets to initial echo demo. Then can look at how to try to converge quickly.
+** Kumar: A few interesting things
+*** Configuration: If you have kernel support enabled & trying to do UIO solution, how does that look? If kernel implemented, do I need to disable that side to do UIO?
+*** Would like to see some type of kernel demo b/c interesting to show the different implementations working together
+** Arnaud: Could implement simple service RPMsg-raw to allow communication between 2 processors, which would match with RPMsg-char Linux driver.  Tty is more console, but similar.  Advantage of tty is can have 2 on same link.  With char, can only open 1 time, so only 1 file handle to manage your interface.
+** Arnaud: Wendy had proposed something on RPMsg char some years ago.
+** Tomas: User space does regular read & write to that fd handle?
+** Tanmay: Look at what Xilinx has wrt RPMsg char & discuss w/ Wendy
+** Tomas: When to use kernel driver from user space?  Would like to make it similar for stuff to build on top.
+** Tanmay: If don't have APU & want to communicate between RPU or 2 microcontrollers, UIO is way to go. Think should have both: APU-RPU w/ kernel side, 2 microcontrollers UIO way.
+** Tomas: When to use trapping into OS? If multiple ways to trap, should we all implement the same way.
+** Arnaud: To add in scope MCU-MCU communication. Should be similar to Linux user to co-processor.
+** Tomas: Another way to look is that it's similar to user space. There are use cases for both.  For MCU-MCU, it's sources we have in OpenAMP repo.  To be an "OpenAMP implementation" what are you supposed to support? - ask Bill to bring up in openamp-rp group (as part of which way of doing RPMsg discussion)
+** Kumar: This example will help us have a common platform. Then we can document when to pick which.
+* Landing page in the wiki: Populating the placeholders: Feel free to edit.
+* Next week agenda items: 
+** Kumar, Tom OOO. Bill & Stefano will be back.
+** Remember to record the call!
+** Infrastructure updates (GitHub, list, docs)
+** Progress updates
+** Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
+** For boards: Nail down a bit more for future goal platform(s). How many Kria KV260 kits do we need?
+
+
+
+= 2021-08-13 =
+
+== Attended ==
+* Bill
+* Kumar
+* Tomas
+* Dan
+* Arnaud
+* Jeff
+* Paul Sokolovsky
+* Tanmay
+* Tom
+* Etsam
+* Nathalie
+
+== Agenda ==
+* How do the OpenAMP & LITE efforts in this area relate?  What falls under which project?
+* nominate specific boards for this demo
+* How to break up into phases?  What's MVP?  What is scope of each subsequent phase?
+* How to project manage?
+* Figure this out later: Should we try to plan a virtual sprint?
+* Frequency to reconvene?
+		
+== Action items ==
+* (In progress) Tanmay & Tomas to come back to say when can have this initial milestone
+* (Done) Arnaud to come back to say when can have this initial milestone
+* (Carried fwd) Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
+* (Done) Nathalie: Send invitation for weekly in this timeslot
+* (Done) Nathalie: Create area in OpenAMP Wiki to put documents, notes
+* (In progress) Nathalie get access for Paul, Tanmay, Dan, anyone else access to OpenAMP Google Drive
+* For boards: Nail down a bit more for future goal platform(s). How many Kria KV260 kits do we need?  
+
+
+== Notes ==
+* How do the OpenAMP & LITE efforts in this area relate?  What falls under which project?
+** Tomas' [https://docs.google.com/document/d/11d-ktb3Y2CGpHZPMRih9H4_ldE7xCnYp35w1WOUPZNo/edit?usp=sharing write up (brain dump)] is more OpenAMP focused
+*** Bottom-up: Taking all the OpenAMP pieces & making sure they work together
+*** LITE: More detailed: How to do all this from Yocto?  How to tie it together
+*** FF had suggested to add 
+*** Bill: Don't see a big conflict. Each company is deciding what engineering resources they want to put in.  LITE will likewise decide how much resources to put in & work on.
+*** Kumar: Once you start going into OE & Yocto builds, will require more significant CI resources than what we need for libmetal & OpenAMP CI.  If we're trying to do CI, how will that happen & where will it happen to meet the demands?  This is where it makes sense to figure out what is part of Community Project & what is part of LITE.
+*** Tomas: Would like to see more CI in the open across vendors, but will have to be similar flows.
+*** Bill: Similarity is good & necessary in short term. But, don't want to send the message that you must use OE to use OpenAMP.  Upstreaming helps.  Once don't need so many patches, can document how to build custom kernel & insert into Debian-based system. Long-term goal.
+*** Kumar: Who's not a Linaro LITE member who is interested?
+**** Siemens Embedded is not a LITE member & wants to participate in this effort
+**** Wind River is not a LITE member & wants 
+***** Want to switch to Zephyr as non-guest-guest. Looking into using ZCU102.
+***** Building infra for hypervisorless daemon on Linux & talk to RPU w/ mailbox driver to send notifications from 1 side to the other. That's working now & still internal. Goal to open source. 
+***** Virtio not 100% aligned to Yocto effort, but probably will intersect in future.
+** Can we componentize the instructions, so ppl can know what they can skip if they have pieces?
+*** e.g. Build Linux kernel from Yocto, or not
+*** Bill: Good to have long-term, but not required in early days
+* Demo LVC21F Friday is 4 weeks from today & many folks on vacation: Is anything realistic to demo there?
+** What do we have today that could be glued together with a README?
+** Tanmay: We have echo test sample application that sends payload to RPU & validate that it came back.  Can modify to send characters in lower case & RPU convert to upper case & send data back to APU.  APU can print the data.
+** Tomas: Can we show someone how to get to that echo test in a reproducible way, e.g. with Yocto? 
+** Tanmay: Have to consider how to use System DT to configure both of the systems
+** Tomas: What board, or QEMU? Ultra96?
+** Nathalie: Ultra96 V1 & V2.  Heard from a Xilinx Linux dev that V1 has better SW support, V2 handed off to partner and their support is lagging.
+** Tomas: How close are we to using upstream QEMU, or DT?  Ideally would want to use Zephyr.
+** Bill: As 1st milestone, baremetal would be OK.  Want someone to be able to reproduce without a big SDK download.
+** Tomas: So the goal would be to document how, demo that that document - how someone goes to Yocto for Linux, configure it, and your bare metal, and your open APP and what to do to set up the device trees. And then, how you compile all that through Yocto and then how we run that on QEMU.
+** Bill: it's a necessary output just to get this group going, regardless of if we demo
+** Arnaud: ST close to having everything. Sample demo on Zephyr similar to Linux echo sample.  Missing Yocto part & System DT.  Could run on Avenger96.  Independent of ST SDK download. Can use mainstream of Linux & Zephyr for Avenger96 to support this board and should work. Would need to write some documentation.  Not a priority right now to put all these into Yocto.
+** Tomas: Is it OK if we get 1 example in mainline & another in Yocto, or should be consistent?
+** Kumar: Would like to see consistent. How do you deliver?
+** Arnaud: We deliver Yocto-based solution w/ baremetal for co-processor.
+** Kumar: Yocto should be the build packaging infrastructure we should use for the example.  Full open source solution set & can replace RTOS w/ baremetal.  
+** Kumar: OK for echo test demo to be baremetal & not have System DT.  
+** Kumar: Value: Can show progression from the manual steps to do everything & show what steps are common between all the vendors.  Then we show what manual steps go away with System DT.  So, starting w/ simple baseline is OK.
+*** Tomas: Like the idea
+** Arnaud: Does Linaro have Yocto for Avenger96? How to compile Zephyr & load binary for system would be enough.
+** Bill: [https://github.com/dh-electronics/meta-av96 https://github.com/dh-electronics/meta-av96]
+** Kumar: '''Baseline: Get everyone's platform to a consistent state. Purely open source driven (no vendor SDK, HAL)'''
+** Tanmay: Purely open source SW stack for all the components: Which remoteproc driver merged into upstream Linux? Xilinx remoteproc driver is not available yet.
+*** Kumar: '''Doesn't have to be upstream, just has to be available. Can host on OpenAMP repo & then pull in some Xilinx patches, then can update layers when the patches go away. Just don't want to have to get PetaLinux & ST SDK tools & NXP tool etc.'''
+** Kumar: '''If there's something we can demo in 4 weeks, great. Outcome of this meeting should be what our 1st milestone content is.'''
+** Tomas: Generating boot image might be a little vendor specific.
+** Arnaud: 
+*** ST can load firmware in U-Boot & attach when Linux is up.  
+*** Future: We can sign & use OP-TEE.  It's not upstream yet.
+* Etsam: Would like to see Zephyr on both sides enabled for demo b/c simpler to set up than Linux.  Easier to get Zephyr from that repo, no heavyweight build-specific components are needed.  Will also highlight usage of OpenAMP in master mode.  Usually we just show the remote configuration.  Could 1st implement in master mode & then follow-up with Linux master & OpenAMP remote.
+** Tomas: It's a good use case. When we have OpenAMP in master mode, want to have RPU is in command w/ RTOS starting Linux.  Usually run Linux on APU.  Not aware of port of Zephyr to our A53 or A72.  Think important use case.  Pragmatically, to take incremental approach, should start w/ Linux + baremetal.  However, don't have to serialize the incremental work.  Can do app services, hypervisor, OP-TEE, etc. in parallel.  But, 1st need to get the whole flow working.
+** Bill: Agree, have to walk before we run.  Interesting combo would be Linux on APU & R5 in split mode.  Linux talk to 1 of the R5 and the R5s talk to the other.  Could even show one R5 start the other if wanted to show remoteproc. Doesn't have to be 1st example.
+* Tomas: Value of this collaboration is that we can work on things together that is hard to do by ourselves & can get pieces owned by different ppl tweaked to make it work.
+* '''Initial milestone target:''' 
+** '''Xilinx and ST to document Yocto flow of getting Linux & baremetal & OpenAMP and build it (won't worry about System DT yet). Xilinx will do on QEMU, ST on maybe Avenger96. Echo test. Boot Linux & use remoteproc to start baremetal.'''
+* nominate specific boards for this demo
+** '''Xilinx: Initially QEMU'''
+** '''ST: Initially Avenger96? (Update: Bill found Avenger96 not orderable. STM32MP157C-DK2 or STM32MP157F-DK2)'''
+** Bill: Kria KV260 looks interesting, long lead time. Should we order now?
+*** Tomas: Good idea. How many do we need?  Maybe we can use OpenAMP budget to enable the non-Xilinx devs who will need to be hands-on
+* How to break up into phases?  What's MVP?  What is scope of each subsequent phase?
+** Xilinx to document Yocto flow of getting Linux & baremetal & OpenAMP and build it (won't worry about System DT yet). On QEMU. Echo test. Boot Linux & use remoteproc to start baremetal.
+** Similar for ST
+* How to project manage?
+** Bill: Don't need PM initially if we are meeting often enough
+* Should we try to plan a virtual sprint?  
+** Defer to later.
+* Frequency to reconvene?
+** Kumar, Bill: Weekly initially
+** This timeslot? OK for Tomas, Tanmay, Arnaud. Bill, Kumar can do for a month or 2.
+** Let's record the meetings b/c ppl on vacation.
+
