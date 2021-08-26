@@ -1,7 +1,7 @@
 = Meeting Notes =
 
 == Initiative-specific ==
-[[OpenAMP-System-Reference-Working-Group-Meeting-Notes|OpenAMP System Reference / End-to-end Example Working Group Meeting Notes]]
+[https://github.com/OpenAMP/openamp-system-reference/wiki/OpenAMP-System-Reference-Working-Group-Meeting-Notes OpenAMP System Reference / End-to-end Example Working Group Meeting Notes]
 
 == 2021 ==
 [[TSC-Meeting-Notes-2021|OpenAMP Technical Steering Committee Meeting Notes for 2021]] 
