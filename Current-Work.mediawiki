@@ -20,7 +20,7 @@
 * Shared memory support to use DMA buffer in Linux userspace
 
 == System Reference / End-to-end example ==
-* [[OpenAMP-System-Reference-(-End-to-End-Example)|OpenAMP System Reference (End-to-End Example) landing page]]
+* [https://github.com/OpenAMP/openamp-system-reference/wiki/OpenAMP-System-Reference-(-End-to-End-Example) OpenAMP System Reference (End-to-End Example) landing page]
 
 = Older topics =
 
