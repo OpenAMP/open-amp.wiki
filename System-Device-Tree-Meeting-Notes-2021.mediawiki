@@ -1,3 +1,140 @@
+= 2021-09-23 =
+
+==  Attended: ==
+* Arnaud Pouliquen
+* Bruce Ashfield
+* Etsam Anjum
+* Joakim Bech
+* Kumar Gala
+* Mark Dapoz
+* Marti Bolivar
+* Rob Herring
+* Tanmay Shah
+* Tomas Evensen
+* Stefano Stabellini
+* Nathalie Chan King Choy
+* Ed Mooring
+* Sergei K
+
+==  Agenda ==
+* Secure & non-secure address mapping differences for same node
+* YAML
+
+==  Notes:  ==
+* [https://xilinx.webex.com/xilinx/ldr.php?RCID=edf1e9148870721e8d0754db66ace5f8 Meeting recording] (please download it sooner than later if you need to catch up)
+* Slides: (to get from Stefano)
+* Secure & non-secure address mapping differences for same physical peripheral or DT node
+** Stefano: Don’t have anything that works today and no trivial way to solve it
+** Rob: Peripheral looks same but shows up at different addresses?
+*** Stefano: Yes
+** Stefano recapped what we have today in System DT, so we can understand what we have to build on top of
+*** Address map & CPU cluster
+**** Meant to solve a different problem: have multiple CPU clusters in heterogeneous system, some of which might have different address maps
+**** Address-map: Works similar to ranges for buses, but translates from parent address space to CPU cluster address space. Mostly useful for CPU-cluster-specific different mappings.
+*** Domains
+**** Today, don't use it to express address mapping differences at all.
+**** Put together CPU, memory, devices -> unit of HW resources that are used by a SW stack
+**** Specifying EL: Only way to specify in System DT today to specify secure vs non-secure
+**** But, Domains are not for HW description, just config.  No address mapping to indicate it shows up at a different base address.
+** Example: GEM
+*** How to describe different start addresses for GEM in normal world & secure world?
+*** We have no way to describe it.  Address map has no secure/non-secure distinction, just a per-cluster distinction. EL info in domains, but no mappings inside domains.  Neither will cover it.
+*** If we had to use address map, some possibilities:
+**** Could extend it for normal/secure world mapping
+**** Could have secure-address-map in addition to normal address map
+*** Zephyr didn't like it b/c address-map is for address mapping differences for each CPU cluster. What we're trying to solve is between secure & non-secure and would be same across all CPU clusters.
+*** Their idea, polished by Stefano, to seed the discussion: 
+**** Why don't we express differences in base addressing directly as under the device node. 
+**** In addition to reg, could have secure reg property.  
+**** Then could specify different base addr for secure world.
+**** Looks a lot simpler than huge list under address-map
+**** But, ends up bigger than Stefano thought. Has big impact across the DT. Even if we have a secure-reg property, we would still need a secure-address-map.  What if there are differences in mapping between secure & non-secure world between CPU clusters.
+**** Secure reg: still need secure ranges to apply translations to secure addresses
+** Rob: Other proposal of using ranges under simple bus?
+*** Stefano: We don't need secure reg if we have secure ranges. Could specify at bus level instead of for each device.  If instead we have secure reg, still need secure ranges anyway.  Can't get away without secure-address-map.
+** Rob: Suggest to define new bus type simple-secure-bus, with 1 more address cell for parent bus & define secure/non-secure in that top address cell.
+*** Stefano: Just reg alone
+*** Rob: Just ranges too, probably.  OS would have to know to look for ranges entries with top cell set to 1 for secure, 0 for NS.  It's not unheard of.  ISA bus defines 2 cells.  PCI has 3 cells.
+*** Stefano: Solves ranges vs secure-ranges & reg vs secure-reg. Both can be united into single property.
+*** Kumar: Agree w/ that route.  Works great for addresses.  If have to remap interrupts based on secure vs not, then how to do that?
+*** Rob: Interrupt map can take an address, but not used nowadays.  Think would take child address unless you did it another level up.  
+*** Kumar: Does interrupt number change from secure to non?
+*** Marti: Not sure.
+*** Rob: Generally, you could have any property different for secure vs. non, e.g. could set up power domain for just secure.
+*** Stefano: If the nodes describing the resource are completely different, one could even duplicate them. One instance under secure bus, another instance under simple bus.
+*** Kumar: HW is still 1 physical resource. Don't want to accidentally indicate 2 different Ethernet controllers when only 1 physical resource.
+*** Rob: Different view of HW for secure vs. non
+*** Stefano: Today we wouldn't know they are 2 faces of same HW resource.  Would need a way to link them together to indicate same HW.
+*** Ed: Are there other things besides secure/non that cause different views of the world?  
+*** Tomas: Could different EL's see things from different address?
+*** Rob: Don't think that gets exposed out to the bus.  Older: User vs. supervisor mode would get exposed.  There are CPU clusters having different views of peripherals.
+*** Stefano: Bus txn have few bits to pass extra info, but EL isn't.  Caching attributes are.  One could theoretically expose a different view via different HW access path based on caching attributes.
+*** Mark?: Intel has system management mode.  So there are other modes to consider.
+*** Rob: Would have to consider if have to share the DT across those modes.
+*** Stefano: 
+**** Would be good if System DT could.  But, can't solve easily today.  
+**** Have 1 Address map per CPU cluster.  If were to extend address map w/ 1 more cell, would have to pass an execution mode parameter to abstract away from just secure/non. On x86, could include system management mode.  You could define other modes on other architectures.
+*** Rob: Same for using ranges & adding address cell there.  Have 32 bits of info you could encode.
+*** Kumar: Instead of secure-simple-bus could be executionmode-simple-bus with this extra field w/ bits. 1st bit we define is secure/non.  Management vs not could be another bit.
+*** Stefano: Unless there are significant differences for each CPU cluster, you could prob get away with 1 address map row that covers biggest range. Instead of detailed list at address map that's duplicated, could have secure-bus, then address map will be simpler in the simplest case.  
+*** Kumar: Could say extended-simple-bus
+*** Stefano: Lopper could parse & generate simple bus output DT for regular OS, so they don't need to know about different execution modes.
+*** Kumar: Yes, OP-TEE or TZ might want all that info, but Linux might only care about simple bus. Good for Lopper to give the option.
+*** Joakim: 
+**** OP-TEE doing some runtime modifications to DT. Add reserved memory node for what's reserved in secure mode, if it's not there already, and pass it to Linux kernel.
+**** Carving out ranges of memory for secure & defining what Linux can see.
+*** Stefano: 
+**** That's do-able with System DT using domains.  Can have domain for OP-TEE, Trusted firmware, bootloader & Linux domain. Under domain, can specify what range is for OP-TEE, TF-A, Linux.  Works b/c just ranges & configurations.
+**** Took for granted that these addresses are not configurable.  These are HW properties.  So, makes sense to do it outside of domains.
+* YAML for DT
+** [https://youtu.be/rx-di-bLZoI Presented at Linaro Connect LVC21F]
+** Does Rob agree w/ direction so far?
+** How to define new simplifications?
+** Had to write it as a spec => Realized there are 2 aspects
+*** Translating YAML to (system) DT
+*** Simplification to make YAML simpler, e.g. specific to reg or other properties
+** DT nodes are YAML key-value pairs
+*** Content of node is value
+*** Key is label when available, else is node name
+*** Properties are key value pairs
+*** Hierarchy maintained by indentation
+** 5 simplifications
+*** Could add more, but then they'd become binding-specific
+*** No quotes for strings
+*** Reg: Explicit start & size for each range
+*** _cells not useful w/ YAML b/c YAML can have sequences
+**** Kumar: How does that work if you have 32-bit # for address cell, but your address cell for system is 64-bit?
+**** Rob: That doesn't matter. Can have 1 cell on 64-bit processor. Only exception is for DMA mask calculations.  
+**** Rob: For most cases, could do this with existing DTS.  Example is 4x3 matrix.  Can do < > and have equivalent thing.  For address, can calculate max address size I need for a given bus.
+**** Kumar: Should the YAML be binding aware?  I think it should be.
+**** Stefano: More example at end.
+*** Don't use phandles, just use references
+** Binding aware example: Break out the encoding, which requires binding-specific awareness.
+*** If each binding could add a language to specify its own simplifications 
+*** Then can have Lopper translate YAML to DT and then it will work
+*** Kumar: Can name cells & that's generic. Flags.level, flags.trigger, flags.mask? 1st level is naming the cells
+*** Rob: Binding schema today have # interrupts & what they are. What's in each entry is opaque b/c intc-specific. We have no way to validate that. 
+*** Stefano: Picked interrupt as example b/c no cross-controller or generic way to define the interrupts.  If we want to make further simplifications, we will have to have intc-specific simplifications & add info to gic binding on how to do the translation.
+*** Rob: Interrupt cells property & interrupt controller schema would define a schema for the cells. Tooling would be aware of how to parse properties & look up intc & find schema & apply it.
+*** Kumar: 
+**** In Zephyr bindings, we have named cells.  
+**** Could do type, number, flags. Don't have 2nd level - fielded type is not supported yet, but could be a way to add 2nd level.  Has been shown to be pretty generic.  
+**** Any property w/ cell-based thing (clocks, pintctrl, etc.) could have cells named in binding, to allow tool to provide it back out to user for checking/code gen/YAML.  Once we define it in schema, and add 2nd level, you could do all this in the tooling generically.
+**** Today, Zephyr has its own binding language.  Would like to eventually converge to use same schema language & bindings used by Linux.
+**** Difference today between Linux binding & Zephyr binding: Zephyr binding has concept of naming fields of a cell structure.
+*** Rob: In Linux, today, it's free form text in the interrupt controller, interrupt cell description.
+*** Stefano: 
+**** That's our starting point.
+**** In some bindings, could come up w/ way to replace free-form English to use YAML. Could then make tool that translates.
+*** Kumar: [https://github.com/zephyrproject-rtos/zephyr/blob/main/dts/bindings/interrupt-controller/arm%2Cgic.yaml Zephyr binding]: 
+**** Line 17 onward: Could do something similar. Tools, YAML could use these names. Cell # is implied by how many fields in binding.
+*** Stefano: Once we add 2 levels, that would cover it. 
+*** Kumar: Working on something in schema format language that Rob's got to add a standard way of describing cells.  Maybe also way to describe a bit fielded value.  Having those 2 things could allow YAML tooling to use the schema info to validate.
+*** Stefano: Makes sense to me.
+*** Rob: Not sure if breaking out the fields actually simplifies.
+*** Kumar: Benefits: Allows the code generation to be consistent. Tooling in YAML case - if you just want to change interrupt priority, today in DTS have to re-write the whole field.  YAML would be convenient way to just set interrupt priority of 6 for this device, without having to specify all the other values again.
+*** Stefano: One thing for a DT expert to change priority.  Disaster if non-DT expert goes in to change priority ("drive-thru" modification).  Harder to make mistake w/ YAML w/ explicit fields.
+
 = 2021-07-22 = 
 
 == Attended ==
