@@ -1,3 +1,134 @@
+= 2021-09-20 = 
+==  Attended ==
+* Tanmay Shah
+* Nathalie Chan King Choy
+* Maartin Koning
+* Ed Mooring
+* Bill Mills
+* Tomas Evensen
+* Bill Mills
+* Etsam Anjum
+* Stefano Stabellini
+
+==  Agenda ==
+* Brief update on OpenAMP System Reference (end-to-end example)
+* Any interesting topics that came out of Q/A at LVC21F? (https://events.pinetool.ai/2231/#sessions )
+* Next steps on replacing master/slave terms in OpenAMP repos
+* Getting access to MISRA C checker
+* When to schedule next
+** TSC call
+** App Services call
+
+==  Decisions ==
+* Shoot for mid to end of October for next App-services call (Maarten to confirm w/ devs)
+* GitHub: Replace master branch with main branch, after 2021.10 OpenAMP release
+
+==  Action items ==
+* Maarten will check with the developers about date for: Demo & discussion of implementation & walk through the public repo
+* Tomas, Bill, Kumar: Suggest who might be other key people to invite (e.g. Stratos)
+* Tomas, Bill, Kumar, Maarten: Send Nathalie who are the "must attend" people for app-services
+* Nathalie: Send doodle poll to "must attend" group
+* Maarten: Send out invitation to the app-services mailing list and wider audience
+* Bill: Check with Linaro if their discussion on inclusive terminology will expand to be public discussion
+* Ed/Arnaud: Rename the master branch in OpenAMP GitHub repos. 
+* Ed/Arnaud: Discuss who of them will to update the master/slave terms in the code.
+* Nathalie: Organize sync w/ Kumar and Kate, Bill, Ed, Arnaud, Etsam on MISRA C checking in Zephyr & what can be leveraged for checking OpenAMP.
+* Nathalie: Reconvene TSC in 1 month. Agenda to include: TSC to approve Bill's proposal for master/slave terminology
+
+==  Notes ==
+* Tomas: Brief update on OpenAMP System Reference (end-to-end example)
+** Putting it all together. Crawl, walk run 
+** Step 1: Documentation on how to do Xilinx part & ST part to build Linux kernel and bare metal or Zephyr
+** Run on QEMU & real HW
+** Next: 
+*** Zephyr
+*** Want to reduce having to pull in vendor-specific stuff
+*** Will introduce System DT
+** So far contributing: Arnaud for ST, Tanmay for Xilinx, Bill for Linaro, Dan for Wind River
+** Maarten: Dan has shared memory communication working now with VxWorks for ZCU102 QEMU. Working on Zephyr.
+** Tomas: Benefit of having the group working together is we can resolve vendor issues more quickly
+** Think it will be a couple months before we can tie it all together
+* When to schedule next App Services call?
+** Maarten: Been working on a virtio framework.  A few weeks away from getting console working & pushing to public repo.  Would like to walk ppl through and talk about the provenance of the code. How will be leveraging the Zephyr code base.  Who would like to contribute?  The whole group decided that the most important aspects are:
+*** File access 
+*** VSOCK for IPC 
+*** Remote console
+*** Network interface.
+** Socket based VSOCK smaller & higher performance implementation could be preferable ___
+** Maybe mid to end October
+** Tomas: Timeline sounds good. Can we target specific ppl and make sure that those ones can make it to the call?  Could also help with recruiting contributors.
+** Bill: The soonest we could publicly demonstrate the simplest use case that ppl can reproduce is the real start of collaboration. That's when we should target.
+** Maarten will check with the developers about date for: Demo & discussion of implementation & walk through the public repo
+** Tomas, Bill, Kumar: Suggest who might be other key people to invite (e.g. Stratos)
+** Maarten has been giving presentations about auxiliary runtimes for Linux and is getting queries from Arm licensees about using this w/ Zephyr.  Think we're on the right track.  Would be good to invite some of those folks.  One also interested in RISC-V.
+** Tomas, Bill: OpenAMP is Community Project, which means can look at non-Arm ISAs as well
+** Tomas, Bill, Kumar, Maarten: Send Nathalie who are the "must attend" people for app-services
+** Nathalie: Send doodle poll to "must attend" group
+** Maarten: Send out invitation to the app-services mailing list and wider audience
+* Any interesting topics that came out of Q/A at LVC21F? (https://events.pinetool.ai/2231/#sessions )
+** No discussion
+* Next steps on replacing master/slave terms in OpenAMP repos
+** Bill: send the email to tsc@lists.openampproject.org
+** Bill, Ed: GitHub: Replace master branch with main branch, after 2021.10 OpenAMP release -> Agree
+** Bill: Remoteproc: Uses many terms. Let's try to make it consistent.
+*** Linux: remoteproc host
+*** Other end: remote processor
+** Virtio: Device & driver could get confusing.  Less confusing if prefix w/ virtio.
+*** Could use virtio nomenclature everywhere, but when move to services, can move to suggestions from Maarten
+** Maarten: TCP connections: service & client makes sense
+** Bill: Are we missing other context.
+** Maarten: Have other suggestions in May email too: e.g. replacing blacklist with forbidden list
+** Bill: Having a list is a good plan for the others, which we may use less of. Let's tackle replacing master/slave.
+** Tomas: Like to have the bigger list so we know what we want to use in future.  Would like to tackle master/slave 1st.
+** Maarten: Could larger list be addressed at Linaro or other industry standard level that we can pull from & we can submit our suggestions?
+** Bill: Have discussed internally at Linaro. Not sure if a public initiative. Would look to kernel for policy, except where terminology is more specific to OpenAMP.
+** Bill: Check with Linaro if their discussion on inclusive terminology will expand to be public discussion
+** 2021.10
+*** Code freeze in about 1 week
+*** Then probably release last week of October
+*** Someone can submit pull request anytime, but wouldn't bring in until after the release
+** Ed/Arnaud: Rename the master branch in OpenAMP GitHub repos. 
+** Ed/Arnaud: Discuss who of them will to update the master/slave terms in the code.
+** https://www.zdnet.com/article/linux-team-approves-new-terminology-bans-terms-like-blacklist-and-slave/
+** https://lwn.net/Articles/825319/
+			
+* Bill: Received request for libraries to start running MISRA C checks
+** Would like our maintainers to be able to run pull requests & our code base through MISRA C checkers
+** Thought TF had done it, but actually not the case
+** Arm is doing it internally & fixing issues
+** Stefano: Xen now has a plan. Making the plan took many months.
+*** First step is Tailoring. Need to look at the rules & figure out which apply to the project b/c the "advisory" ones are not mandatory & you can decide not to follow these rules.  This took Xen the better part of this year.  Zephyr also did same & shared effort.  Came up with short-list of MISRA C rules to follow.
+*** Next step is how to check automatically for violations.  Inexpensive to give the maintainers access to the rule set.  Not enough to spot the violations.  Need automatic checks.
+*** Next: Can we have open source automatic checker?  How much does it cost?
+**** There is an open source checker that covers half to 2/3 of the rules Xen picked in tailoring.
+**** CPP check + various plug-ins can cover most of the violations.  Since open source, can run it in CI loop.
+**** Multitude of proprietary ones - some are vastly superior to others.  Require big budget in tens of thousands of dollars.
+**** Often have false positives, so need to be able to configure the tool 
+**** Often don't care about absolute # of violations, rather the delta from previous scan, to know if pull request is introducing new violations.  Only know of 1 tool that can do that.
+** Bill: What is Zephyr doing?
+*** Stefano: Kate Stewart joins both calls & acts as bridge between Xen & Zephyr.  Not sure if going through Zephyr budget or if one of the members is kicking in extra $.
+** Stefano: Zephyr has gone through tailoring & looking into auto checking. Think they are talking to same vendor(s).
+** Bill: At least OpenAMP code base is not huge.  Being able to do it on patch basis would be nice.
+** Stefano: Éclair IT MISRA C checker can do it on patch-by-patch basis & is a lot easier to configure
+** Stefano: Example of complexity
+*** First time had tens of thousands of false positives, maybe 90% of errors were false positives: 
+**** Every assembly instruction came up as error
+**** Inline is considered at every location
+*** Configuration: Many tools have to specify explicitly.  For Éclair didn't have to do these detailed exceptions.
+** Stefano: A good first step would be to run CPP Check.  If OpenAMP code base is small, maybe it's not that hard to tackle it.  Xen & Zephyr code base is huge, so need to plan how to deal with the long list of errors.
+** Bill: Part of OpenAMP gets pulled into Zephyr, so maybe can tag along with Zephyr effort.  Does Libmetal get pulled into Zephyr?
+** Ed: Believe it gets pulled in, but not sure if it's used. If we added CPP check w/ appropriate plug-ins to existing flow, we could get a large amount of benefit for small cost.  Maybe that's enough starting point for 2022.04 release?
+** Bill: Good start
+** Stefano: Coverity is used by many companies & open source projects.  Think the corporate paid version can do MISRA C checking.  Maybe one of the members could run the checking to get an idea of how many errors.  TBD if would be allowed to publish the results of the scans.
+** Ed: Agree, could get in trouble for publishing those results.
+** Bill: If someone ran the scan, they could submit the fix saying they are fixing a rule violation.  But, this means we would need engineering resources to support this.
+** Etsam: Would like to explore static analysis locally. Would tailoring happen on patch-by-patch basis?
+** Bill: Zephyr already doing work to tailor.  Need to figure out who in Zephyr is doing the tailoring. We can buy copies of MISRA C spec for maintainers.
+** Stefano: Tailoring is for project as a whole & depends on the use case.  Not on patch-by-patch basis.  Zephyr has published their list of rules.  Xen list is similar.  The rules are copyrighted, so might need license to view the list.
+** Nathalie: Organize sync w/ Kumar and Kate, Bill, Ed, Arnaud, Etsam on MISRA C checking in Zephyr & what can be leveraged for checking OpenAMP.
+* Nathalie: Reconvene TSC in 1 month. Agenda to include: TSC to approve Bill's proposal for master/slave terminology
+
+
 = 2021-07-21 =
 
 == Attended ==
