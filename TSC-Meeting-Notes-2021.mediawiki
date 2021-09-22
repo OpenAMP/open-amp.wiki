@@ -36,6 +36,7 @@
 * Nathalie: Reconvene TSC in 1 month. Agenda to include: TSC to approve Bill's proposal for master/slave terminology
 
 ==  Notes ==
+* [https://xilinx.webex.com/xilinx/ldr.php?RCID=eb39d7b3f010bcc92967802c5c4aca13 Link to recording] (please download sooner than later to catch up, not sure how long before the recording link expires)
 * Tomas: Brief update on OpenAMP System Reference (end-to-end example)
 ** Putting it all together. Crawl, walk run 
 ** Step 1: Documentation on how to do Xilinx part & ST part to build Linux kernel and bare metal or Zephyr
