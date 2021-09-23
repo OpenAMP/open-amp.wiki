@@ -39,6 +39,35 @@ Bruce Ashfield (Xilinx)
 ** old version had support for RTS/CTS signaling
 * define vdev in DT (see presentation)
 
+= 2021-09-09 =
+
+== Attendees: ==
+* Mathieu Poirier (Linaro)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Indipendent)
+* Bill Mills (Linaro)
+* Loic Pallardy (ST)
+* Etsam Anjum (Mentor)
+* Bruce Ashfield (Xilinx)
+
+== Topics for Today? ==
+* Xilinx R5 driver upstream
+** New Xilinx person, Tanmay
+* ST rpmsg char driver enhancement
+** Not in pull for 5.15, don't know why
+** Other patches missing
+** MP: will give update next meeting
+* ST needs multiple virtio 
+** virtio net, audio etc
+** use DMA api to allocate to vdev
+== Kernel Update ==
+* i.MX DSP driver
+* several others waiting for next patch series version
+== Library: ==
+* AP: Greg from NXP to run MISRA
+** NXP IAR tool used to find intital issues
+** ACTION: Talk to TSC
+
 = 2021-08-26 =
 Missing notes, see transcript: 
 https://drive.google.com/file/d/15bj4tdvoWNNBneTYKcg_ICEn4ZvGOalM/view?usp=sharing
