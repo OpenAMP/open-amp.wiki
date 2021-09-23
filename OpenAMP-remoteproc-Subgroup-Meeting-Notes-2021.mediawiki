@@ -39,6 +39,39 @@ Bruce Ashfield (Xilinx)
 ** old version had support for RTS/CTS signaling
 * define vdev in DT (see presentation)
 
+= 2021-07-29 =
+
+== Attendees: ==
+x Mathieu Poirier (Linaro)
+x Ed Mooring (Xilinx)
+x Bill Mills (Linaro)
+x Suman Anna (TI)
+x Hari Nagalla (TI)
+
+== Topics for Today? ==
+* Hari Nagalla is new from TI on IPC 
+** Hari will take over most of work from Suman
+** Suman has a new role but will still attend openamp meetings at least for a few months
+== Kernel Update ==
+* MP: reviewed patch from Martin S: Always on feature for amlogic media processor
+** needs minor fixup in V2
+* MP: reviewed Suman's recent patch, not much out of the ordinary
+* MP: 7 line patch for mediatech T8195, will probably get to review this
+* MP: Will be on vacation Aug 6 to 23
+* Patches Qualcomm specific handled by Bjorn
+* SA: what is the status of rpmsg char driver updates?
+** MP & AP agree work is done
+** makes it a module
+** split control & data path
+** keeps qualcomm mode untouched
+** Bjorn has not picked up
+** looks good for 5.15 (but next LTS _might_ be 5.14)
+== Library: ==
+* EM: lots of linting fixes, a few real bug fixes
+* Lots of ambitious stuff but author goes away after a bit so don't complete
+** Manual Cache aware work got accepted, uses existing libmetal primitives
+
+
 = 2021-05-20 =
 
 == Attendees: ==
