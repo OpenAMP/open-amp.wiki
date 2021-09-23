@@ -210,9 +210,8 @@ x Hari Nagalla (TI)
 *** Need to define terminology clearly as it is confusing.
 *** Ex: from a virtio POV the M4 is the "host" and Linux is the "guest"
 
-= 2020-03-25 =
-== no meeting ==
-Next meeting will be April 08 2021.
+= 2021-04-08 =
+* Missing notes:
 
 = 2021-03-11 =
 == Attendees: ==
@@ -362,6 +361,7 @@ RPMsg buffer size negotiation based on Xiang Xiao's proposal (rpmsg.pdf)
 = Special 2021-03-05 =
 == Agenda ==
 * Discuss Xiaoxiang's issue/feature and their suggested solution
+* Did have short meeting but Xiaoxiang could not make it so defered to March 11
 
 = 2021-01-28 =
 No meeting on this day.
