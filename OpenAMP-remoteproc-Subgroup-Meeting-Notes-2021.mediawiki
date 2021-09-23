@@ -188,6 +188,28 @@ x Hari Nagalla (TI)
 ** seems stuck
 ** MP we should be able to push it through
 
+= 2021-04-22 =
+
+== Attendees: ==
+* Mathieu Poirier (Linaro), 
+* Arnaud Pouliquen (ST), 
+* Ed Mooring (Xilinx), 
+* Bill Mills (Linaro), 
+* Suman Anna (TI), 
+
+== Discussion ==
+* Resource table
+** SA what is the current state?
+** AP I thought we should first write up a spec for the current state
+** AP has written in google doc, it is on the mail list and sent to Bill also
+*** http://lists.openampproject.org/pipermail/openamp-rp/attachments/20210416/b027d930/attachment-0001.pdf
+** BM Suggest we use Sphinx and ReSTuctured text like the kernel docs, EBBR, DT spec
+*** BM will look into this
+** BM we really need an official spec in OpenAMP
+** Some discussion of overlap between kernel & OpenAMP spec
+*** Need to define terminology clearly as it is confusing.
+*** Ex: from a virtio POV the M4 is the "host" and Linux is the "guest"
+
 = 2020-03-25 =
 == no meeting ==
 Next meeting will be April 08 2021.
