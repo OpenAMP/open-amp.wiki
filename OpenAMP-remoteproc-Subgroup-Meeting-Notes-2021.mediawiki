@@ -72,6 +72,42 @@ x Hari Nagalla (TI)
 ** Manual Cache aware work got accepted, uses existing libmetal primitives
 
 
+= 2021-06-03 =
+
+== Attendees: ==
+* Mathieu Poirier (Linaro)
+* Arnaud Pouliquen (ST)
+* Bill Mills (Linaro)
+* Suman Anna (TI)
+* Etsam Anjum (Mentor)
+
+
+== Docs ==
+* BM is working on a doc / spec structure
+** looking at Zephyr, Yocto Project, and EBBR
+** Started with EBBR, moving build CI to github actions
+*** Will be a prototype for OpenAMP-docs
+* AP: to send Bill a ODP version of 
+* EA: docs he wrote are now Incorporated into OpenAMP wiki
+== Library: ==
+* AP: Libmetal PR #159 Add Symbols to Library
+** User is interested in Rust integration and static inline is cause problems
+* AP: request to manage the cache (request in Open-AMP but probably will be libmetal)
+* AP: redirect syscall between two Linux systems??
+** Proxy does semi-hosting
+*** Perhaps proxy use case is better handled by app srv model
+** Perhaps make a better demo / example app
+*** Generic Service user [/ Generic Service pub]
+
+== Kernel Update ==
+* MP: waiting for next rev from everyone
+** AP next rev for rpmsg char enhancement
+** SA IPC only mode on TI platforms
+* AP: ioctrl can create lots of RPMSG device
+** AP is this safe? 
+*** could create lots of end points, some could bind to existing drivers
+*** Lets discuss when we have code to look at
+
 = 2021-05-20 =
 
 == Attendees: ==
