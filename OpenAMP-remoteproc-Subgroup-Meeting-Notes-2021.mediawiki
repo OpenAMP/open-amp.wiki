@@ -2,6 +2,43 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2021-09-09 =
+
+== Attendees: ==
+Mathieu Poirier (Linaro)
+Arnaud Pouliquen (ST)
+Ed Mooring (Independent)
+Bill Mills (Linaro)
+Tanmay Shah (Xilinx)
+Suman Anna (TI)
+Hari Nagalla (TI)
+Bruce Ashfield (Xilinx)
+
+== General Topics ==
+* Terms update
+** Bill to send discussion from TSC list to openamp-rp list
+** Ed/Arnaud to figure out plan to rename github branches from master -> main after the October release
+== Kernel Update ==
+* Xilinx R5 driver upstream
+** TS: Start small with just remoteproc driver, add rpmsg in second round
+* HN: TI: Heads up, New Driver AM64x for Cortex-M4 coming soon
+* AP: Joint kernel tree at kernel.org
+** Mathieu and Bjorn will be able to push to this tree
+** In place but not yet defined as the official path
+* Baylibre support for NAI APU
+** Interesting work that uses DRM w/ remoteproc and rpmsg
+== Library: ==
+* Getting ready for release
+** Possible PR: 
+*** Compiler inlining help
+*** New Linux demos
+== New topics from Arnaud == 
+* rpmsg tty
+** patches for new version will be coming soon
+** new version is simpler (got rid of sideband control)
+** old version had support for RTS/CTS signaling
+* define vdev in DT (see presentation)
+
 = 2021-05-20 =
 
 == Attendees: ==
