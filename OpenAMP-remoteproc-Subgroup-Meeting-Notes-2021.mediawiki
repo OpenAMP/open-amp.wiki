@@ -39,6 +39,14 @@ Bruce Ashfield (Xilinx)
 ** old version had support for RTS/CTS signaling
 * define vdev in DT (see presentation)
 
+= 2021-08-26 =
+Missing notes, see transcript: 
+https://drive.google.com/file/d/15bj4tdvoWNNBneTYKcg_ICEn4ZvGOalM/view?usp=sharing
+
+= 2021-08-12 =
+Missing notes, see transcript: 
+https://drive.google.com/file/d/12q9Bc_jr__iFqpVCbPflr3gF_r8W6jP0/view?usp=sharing
+
 = 2021-07-29 =
 
 == Attendees: ==
@@ -211,7 +219,8 @@ x Hari Nagalla (TI)
 *** Ex: from a virtio POV the M4 is the "host" and Linux is the "guest"
 
 = 2021-04-08 =
-* Missing notes:
+Missing notes, see transcript:
+https://drive.google.com/file/d/1XpFa6L6yeIz9CWn1lEm0PGE4nN0ghZgf/view?usp=sharing
 
 = 2021-03-11 =
 == Attendees: ==
