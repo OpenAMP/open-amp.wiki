@@ -71,6 +71,46 @@ x Hari Nagalla (TI)
 * Lots of ambitious stuff but author goes away after a bit so don't complete
 ** Manual Cache aware work got accepted, uses existing libmetal primitives
 
+= 2021-06-17 =
+
+== Attendees: ==
+* Mathieu Poirier (Linaro), 
+* Arnaud Pouliquen (ST), 
+* Ed Mooring (Xilinx), 
+* Bill Mills (Linaro), 
+* Suman Anna (TI), 
+* Etsam Anjum (Mentor), 
+* Loic Pallardy (ST)
+
+== Discussion ==
+* MP: Working w/ Suman & Arnaud on their patches
+* MP: Rob sent patch on bindings changing for spec stuff but should not
+** SA: Have taken first look, confused a bit about what Rob is trying to do
+   Will follow up with Rob
+* MP: Sidharth char driver fix working with Greg KH
+* SA: 2020.10 U-boot will support early boot of R5
+** AM64x, will be picked up for next
+** lack of reserved memory binding in yaml casing dt check problems
+        -m is making checks more strick
+** ipc-only mode for "all" SOCs
+* AP: working with MP on rpmsg 
+** limit the ability of userspace to delete create/destroy rpmsg device
+* AP/EM: PR for not inline (for rust compatible)
+** globally disable static inline
+** change to inline with external C ref
+** Why not use a disabled inline option
+* Need to optimize libmetal in general
+** AP: ~900 Bytes for libmetal on ST platform
+* Cached memory with manual coherency ops
+** config switch 
+*** libmetal?
+*** vrings
+* Stratos
+** virtio in Zephyr using virtio layer in openamp
+*** Vincent G.
+*** Note: Zephyr openamp repo is an automated reformating
+**** No functional patches are carried
+**** No pull requests accepted there
 
 = 2021-06-03 =
 
