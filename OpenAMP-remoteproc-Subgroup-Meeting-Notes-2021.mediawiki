@@ -37,7 +37,7 @@ Bruce Ashfield (Xilinx)
 ** patches for new version will be coming soon
 ** new version is simpler (got rid of sideband control)
 ** old version had support for RTS/CTS signaling
-* define vdev in DT (see presentation)
+* define vdev in DT (see [https://github.com/OpenAMP/openamp.github.io/blob/master/docs/remoteproc-subgroup/2021/st%2Cremoteproc-virtio-restruct-proposal.pdf presentation])
 
 = 2021-09-09 =
 
