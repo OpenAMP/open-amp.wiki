@@ -2,6 +2,69 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2021-10-07 =
+
+== Attendees: ==
+Bill Mills (Linaro)
+Tanmay Shah (Xilinx)
+Mathieu Poirier (Linaro)
+Arnaud Pouliquen (ST)
+Loic Pallardy (ST)
+Ed Mooring (Independent)
+Suman Anna (TI)
+Hari Nagalla (TI)
+
+== General Topics ==
+* MISRA-C for libmetal & libopen-amp is under investigation, it is not a committed requirement
+** Step 1: pick the rules
+*** Align to Zephyr rules
+** Step 2: leverage open source tool cppcheck as much as possible
+*** expect ~50% coverage of the rules
+*** Zephyr is not using cppcheck so no help there
+*** Xen has pull requests comming in to add support
+*** wait a bit for Xen to work things out then see what we can use
+** Step 3: add a commercial tool to get better coverage
+*** Zephyr is partnering with Parasoft
+*** As openamp libraries are used in Zephyr, see if we can get checks done that way
+** Questions for Zephyr:
+*** what SW components are going to be checked
+*** when are the checks going to run (nightly/weekly CI, every pull-request?)
+* Maintainer update
+** rpmsg remoteproc tree is now official shared
+** https://git.kernel.org/pub/scm/linux/kernel/git/remoteproc/linux.git/
+** it is being pulled for linux-next and will be source for next merge cycle
+* rpmsg_tty
+** a bit of push back on rpmsg for of i2c/spi/gpio
+** group opnion is rpmsg *is* appropriate for low speed peripherals
+** rpmsg should *not* be used for high speed or complex peripherals like virtio-net, virtio-blk, virtio-gpu etc
+** rpmsg is less HW resource intensive than multiple virtio vdevs
+** rpmsg can work over other transports like serial link to remote MCU
+** Problems with multiple virtio vdevs
+*** doorbell sharing is harder
+*** mbox API is not easy to share
+*** memory requirements are harder
+** Suggestion: show what HW would look like for I2C, 2 UART, GPIO and 3 SPI with a virtio vdev for each vs one rpmsg
+* ST multiple vdev
+** DT vdev
+* Xilinx remoteproc vdev-rpmsg for userspace w/ vdev-rpmsg for kernel
+** same IRQ for both -> use different IRQs
+** 2nd channel triggers uio
+** use DT to do one or the other for now?, Tanmay: OK
+* Xilinx remoteproc driver is being worked on but still waiting
+* Upstream kernel support for ST MP1 w/ remoteproc
+** upstream kernel does not use SCMI for power & clk control
+** current official ST firmware does have SCMI server which conflicts with kernel
+** MP is using a special firmware delivery from ST so does not see the issue
+** upstream should work if firmware SCMI server is disable, AP will try
+== Kernel Update ==
+* MP is looking at 3 patch sets, all from AP
+** rpmsg_char driver
+** virtio rework
+** rpmsg_tty (v9 coming this week)
+== Library: ==
+* release at end of Oct
+
+
 = 2021-09-23 =
 
 == Attendees: ==
