@@ -2,6 +2,53 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2021-10-21 =
+
+== Attendees: ==
+Bill Mills (Linaro)
+Tanmay Shah (Xilinx)
+Mathieu Poirier (Linaro)
+Arnaud Pouliquen (ST)
+Ed Mooring (Independent)
+x Loic Pallardy (ST)
+Suman Anna (TI)
+Hari Nagalla (TI)
+
+== General Topics ==
+* AP: RPMSG spec document
+** Bjorn is suggesting a specific use for the field
+** defer for a month or so
+== Kernel ==
+* MP: rpmsg tty driver, picked up by Greg KH
+* MP: Deepak intro signaling API to rpmsg, using GLINK today
+** want to do flow control, decided to reuse RTS like flow control on rpmsg_char
+** Not tested on Virtio, hard codes the signaling
+* MP: looking at vdev from DT patch
+** looks good but need multiple reviewers (Rob etc)
+== Library ==
+* Release at end of Oct
+** AP: has finished his testing
+*** Build in different env 
+*** Zephyr & Bare-metal GCC, Keil compiler, MISRA like tools
+*** Make my own copy to test in ST env for Bare-metal
+*** Make a copy for Zephyr w/ some glue
+*** When does Zephyr pick up the change?
+*** Minimize Zephyr clean-up
+*** Doing this is Openamp-ci
+*** will send PR to Zephyr after OpenMAP release
+** EM: will do his testing and then do release notes
+*** test Virtual Xilinx HW, Baremetal on R5 w/ Linux, test examples
+*** goes direct to openamp github
+* AP: suppress inline functions in headers for rust support
+** Applies to Python and maybe other languages also
+** Today moving inline to *.c files for everybody
+** Increase libmetal, decrease libopenamp, overall size increase
+** Maybe the start of libmetal rework to skinny down for minimal systems
+* EM: Xang Cadence DSP support (iMX 8)
+** BM: open toolchain for build tests?
+** AP: the patch is very small for libmetal and not that different than libmetal patches we carry for other platforms that we don't test for
+* AP: Would be good to build test for NuttX
+
 = 2021-10-07 =
 
 == Attendees: ==
