@@ -1,3 +1,108 @@
+= 2021-10-22 =
+
+==  Attended ==
+* ST: Arnaud, Loic
+* Linaro: Bill
+* Siemens: Etsam, Jeff
+* Wind River: Maarten
+* Xilinx: Tanmay, Tomas, Nathalie, Stefano, Bruce
+* Nordic: Ioannis
+* Have 6 members = > quorum 
+		
+==  Agenda ==
+* Nathalie: Calling for volunteers for OpenAMP code of conduct committee
+* Maarten/Dan: Pitch for App-services call coming up next week
+* Maarten: creation of a Zephyr repo that we can use for pull requests to zephyr.org that have our reference heterogeneous OpenAMP technologies in it, such as the new virtio framework we are working on
+* Tomas: Summarize latest on System Reference project (formerly known as “end-to-end example”)
+* Tomas: Revisit spreadsheet of candidates for spending some of the OpenAMP budget (covers docs, app-services, system reference)
+		
+==  Action items ==
+* Nathalie: Move App-services call 1hr earlier
+* Nathalie: Forward App-services call invitation to Alex Bennee for forwarding to Stratos folks
+* Ioannis: See if Carles can join the App-services call
+* Maarten: Ask WR team to put virtio framework port to Zephyr into a personal repo and send out to OpenAMP TSC for review
+* Nathalie: Topic for next TSC agenda: Discuss WR repo of virtio framework port to Zephyr and decide on what to do with OpenAMP code to submit to Zephyr 
+* Nathalie: Forward Bill's System Reference checklist as PDF to TSC list.  If anyone wants to discuss, they are invited to join the weekly Wednesday call.
+* Nathalie: Check with Vicky how the budget calculation for documentation was done
+* Maarten: Ask Rob Wooley to ask at Zephyr TSC if they know any contractors with solid Zephyr knowledge who might be available for OpenAMP contract
+* Nathalie: Publish code of conduct to OpenAMP website with the 3 committee members
+* Bill: Ask Nico about what Yocto Project is doing for documentation 
+		
+==  Decisions ==
+* OpenAMP Code of Conduct committee: Bill (Linaro), Tomas (Xilinx), Jeff (Siemens)
+* Review the code for virtio framework port to Zephyr before making decisions on how to handle it 
+* Bill's proposal ([https://lists.openampproject.org/pipermail/tsc/2021-October/000118.html see TSC mailing list]) was voted on and accepted by TSC members.
+* If TSC members or OpenAMP maintainers want to share documents to the mailing list/publicly, they have write access to [OpenAMP Steering Committee > FilesToShareWithMailingList].  Then can generate a public share link of the document itself for view/comment/edit, as needed.
+		
+==  Notes ==
+* Meeting recording (not sure how long before it expires, so download sooner than later): [https://xilinx.webex.com/xilinx/ldr.php?RCID=06c23ff14c5a9e88eb72e57facd893fa Here]
+* Nathalie: Calling for volunteers for OpenAMP code of conduct committee
+** Jeff volunteered
+* Maarten/Dan: Pitch for App-services call coming up next week
+** Initial example was with VxWorks.  Open source reference implementation - request was for Zephyr.
+** Virtio framework ported to Zephyr -> will discuss in call next week:
+*** Where to go next
+*** What device classes to build out
+*** Who is interested in collaborating
+*** How to get into overall demo
+** Stratos call & Stefano's team meeting is in same slot on Thursday -> Let's make it 1hr earlier. 
+** Stefano: Alex Benne might be able to point us to the right ppl
+** Ioannis: On leave, will see if Carles can join
+* Maarten: creation of a Zephyr repo that we can use for pull requests to zephyr.org that have our reference heterogeneous OpenAMP technologies in it, such as the new virtio framework we are working on
+** Repository for the Zephyr side of the work
+** Bill: Have precedent w/ OpenAMP Libraries that are in OpenAMP project & included in Zephyr. We're not forking Zephyr, but creating an OpenAMP library module.
+** Ioannis: Bill is correct.  Makes sense to integrate in Zephyr.  Be careful creating repos b/c need proper maintainers behind b/c need to make sure won't break the CI.  Zephyr > Modules has documentation for requirements for this to proceed.  If there is a need, could convince Zephyr guys.
+** Maarten: Create the module & get it to some level of maturity.  Don't want to engage too early before code is mature.
+** Ioannis: TSC call is every Wednesday, Maarten can bring it up for discussion and get feedback.
+** Arnaud: Do we need to create new module, or extend OpenAMP library that is already integrated in Zephyr as module to cover virtio?
+** Bill: Had same Q. Ed suggested as new libraries so Ed & Arnaud aren't required to be the maintainers. Creating a repo that becomes obsolete later is not the end of the world.  Would like to see code first, before making a call.  Can we look at the code in personal repo first?
+** Maarten: Sometimes have mismatch in values/goals, so hard to have 1 repo (e.g. small size vs features).  Sometimes, need to just have good interface.  Existing implementation is counting every bit.
+** Bill: Also getting requests to update to newer virtio, so may be converging.
+** Next step: Put it in a personal repo & then discuss if it should be new module or merge
+* Tomas: System reference project update (end-to-end)
+** Goals: 
+*** Trying to create multi-vendor (silicon & OS) stable platform
+*** ST HW, Xilinx HW, simulator.  Build OpenAMP in Linux + Zephyr or bare metal w/ Yocto without having to download vendor SDK.  Demo.
+*** Future: add higher level services to open socket or file from Zephyr to Linux
+*** Future: Demo with system DT, for 1 place to define all the HW & which device/memory goes where.
+*** Future: Add hypervisors, maybe OP-TEE
+** Related to Linaro LEDGE HPP
+** Forward the checklist to the whole TSC as PDF.  If ppl want to give input, invite to the call.
+* Tomas: Budget: Probably about $30K to spend
+** Bill: Unless you can spend $50K, it's usually not worth bringing someone in who needs to get up to speed.  Different if had someone who is up to speed.
+*** Tomas: Who might have Zephyr experience that's a contracting house?
+*** Maarten: Rob Wooley goes to Zephyr TSC.  Ask him to bring up if there are any contractor options.
+** Stefano: For documentation, Yocto regularly hires.
+*** Bill: Can ask Nico from Linaro
+** Stefano: Testing: e.g. CI loop runner
+*** Arnaud: Do a build check now with GitHub actions.  Doesn't do CI test except on Linux env. Not on HW board.  Don't know if there is a big need to perform this test today.  Not getting a lot of feedback on OpenAMP library.  Maybe can address the CI when have more demos.
+*** Bill: Hope is that System Reference project, as Xilinx & ST are members, could use Linaro build & lab time for those 2 platforms to run these CI tests on real HW.
+** Tomas: Maybe if we need more boards
+** Documentation: Check w/ Vicky how she calculated those estimates
+** Stefano: events: Venue, food
+*** Bill: March Linaro Connect is probably virtual.  Linaro policy is still virtual conference attendance for the hybrid events later this year.
+** Stefano: Getting technical article written to spread the word about why it is useful (e.g. hacker oriented article)
+*** Tomas: Once we have System Reference further along, maybe
+** Bill: Would like to understand how much $ comes in and how much has to go out for existing expenses.
+*** Nathalie: Bill Fletcher has sent request to finance to get the latest #s
+** Arnaud: Where to share documents publicly? Right now just have GitHub repo.  Not always simple to comment.
+*** Bill: Have Google Drive.  Could create folder for public docs where ppl could comment.
+*** Nathalie: Grant has the OpenAMP Google Drive account credentials, but has shared write access with the member companies.
+*** Put files in [https://drive.google.com/drive/folders/1XQ9RFkP0X_SUIjk85_ncTlWIi17i7Q4Y?usp=sharing OpenAMP Steering Committee > FilesToShareWithMailingList]. Then, generate a public share link to the document.
+* Voting on Bill's proposal
+** Is Arnaud OK with this, as library maintainer? Yes.
+** Maarten: Does virtio use master/slave?
+** Bill: OpenAMP uses those terms when referring to virtio & want to stop & align to virtio spec terminology.
+** Maarten: front end, back end?
+** Bill: Virtio spec doesn't use those. Ppl use it in conversation, but front/back end not clear. Would like this project to have documentation where we have a table of the official terms & what other terms ppl may see.
+** Maarten: Vsock example: Both sides create socket. Can say service is the one that calls "accept" on the socket.
+** Arnaud: e.g. RPC speak about server & client. Service & client probably also fine.
+** Bill: Will have tweaks as we go forward, but this will be the outline.  Intention is if your'e integrating a technology with a precedent on top of this stuff, use that terminology (unless it's master/slave)
+** Vote: No objections.
+* When to reconvene? ~1 month
+* Bill: Code of conduct -> Sent email to list. Work was complete & Bill had action to fill in names of ppl.  We have the new set of ppl.  Text already approved by board. 
+
+
 = 2021-09-20 = 
 ==  Attended ==
 * Tanmay Shah
