@@ -32,7 +32,7 @@
 * OpenAMP Code of Conduct committee: Bill (Linaro), Tomas (Xilinx), Jeff (Siemens)
 * Review the code for virtio framework port to Zephyr before making decisions on how to handle it 
 * Bill's proposal ([https://lists.openampproject.org/pipermail/tsc/2021-October/000118.html see TSC mailing list]) was voted on and accepted by TSC members.
-* If TSC members or OpenAMP maintainers want to share documents to the mailing list/publicly, they have write access to [OpenAMP Steering Committee > FilesToShareWithMailingList].  Then can generate a public share link of the document itself for view/comment/edit, as needed.
+* If TSC members or OpenAMP maintainers want to share documents to the mailing list/publicly, they have write access to [https://drive.google.com/drive/folders/1XQ9RFkP0X_SUIjk85_ncTlWIi17i7Q4Y?usp=sharing OpenAMP Steering Committee > FilesToShareWithMailingList].  Then can generate a public share link of the document itself for view/comment/edit, as needed.
 		
 ==  Notes ==
 * Meeting recording (not sure how long before it expires, so download sooner than later): [https://xilinx.webex.com/xilinx/ldr.php?RCID=06c23ff14c5a9e88eb72e57facd893fa Here]
