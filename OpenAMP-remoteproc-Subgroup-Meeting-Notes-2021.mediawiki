@@ -2,6 +2,35 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2021-11-04 =
+Bill Mills (Linaro)
+Tanmay Shah (Xilinx)
+Mathieu Poirier (Linaro)
+Arnaud Pouliquen (ST)
+Ed Mooring (Independent)
+Suman Anna (TI)
+Hari Nagalla (TI)
+
+== Kernel ==
+* MP: Looking at "Initial Renesas R-Car remoteproc support" series by Julien Massot
+** pretty simple, only 330 lines including DT
+* MP: watching Bjorn/Arnaud rpmsg_char refactor control / data
+** MP: Bjorn's input seems OK
+** AP: Agree mostly, not closed yet is creation of default end-point
+** MP: will let Bjorn review as we (MP/AP) co-designed
+** MP: AP should send new version ~11/09 with not-decided section highlighted
+** AP: 1st priority is to close rpmsg_char (not the virtio via DT)
+** SA: we are using rpmsg_char 
+** HN: Have not looked yet, will try to look
+** SA: Still owe patches on IPC only mode for TI platform
+*** scope is R5 and DSPs across all of K3
+== Library ==
+* EM: Release 2021.10
+* EM: Terminology changes are targeted to do now
+** Rename master branch still pending
+
+
+
 = 2021-10-21 =
 
 == Attendees: ==
