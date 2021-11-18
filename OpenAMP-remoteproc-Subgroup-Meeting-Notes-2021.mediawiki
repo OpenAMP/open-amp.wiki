@@ -2,6 +2,37 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2021-11-18 =
+Bill Mills (Linaro)
+Mathieu Poirier (Linaro)
+Arnaud Pouliquen (ST)
+Ed Mooring (Independent)
+Loic Pallardy (ST)
+Hari Nagalla (TI)
+
+== Kernel ==
+* MP: 5 patch sets I am looking at now
+** Arnaud's rpmsg_char driver v7
+** Arnaud misc docs & kprintf
+** iMX resource table
+** R-Car remoteproc
+== Library ==
+* AP: a few things 
+** fix race condition issue
+** fix vring id, in remoteproc
+*** Where does remoteproc from lib get tested?
+*** QEMU test using 
+*** Nuttx uses remoteproc from library
+** usage with C++ (from ST usage)
+** Multi-virtio in DT in Zephyr PR, from Carlo from baylibre
+*** https://github.com/zephyrproject-rtos/zephyr/pull/40365
+*** LP: we should make progress on kernel side so we don't diverge
+* BM: MCU to MCU STM32H747 on upstream Zephyr
+** https://github.com/zephyrproject-rtos/zephyr/pull/38322
+* AP: someone wants to use rpmsg between two boards
+** iMX and RPI probably using UART
+
+
 = 2021-11-04 =
 Bill Mills (Linaro)
 Tanmay Shah (Xilinx)
