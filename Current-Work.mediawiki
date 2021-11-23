@@ -10,7 +10,7 @@
 * [https://github.com/OpenAMP/open-amp/wiki/Application-Services Application Services landing page]
 
 == Inclusive Language and Biased Terms ==
-* [https://lists.openampproject.org/pipermail/tsc/2021-May/000089.html Thread on the OpenAMP TSC mailing list]
+* [https://github.com/OpenAMP/open-amp/wiki/Inclusive-Language-and-Biased-Terms Approved proposal]
 
 == OpenAMP CI ==
 * CI regression for every push request from OpenAMP repo
