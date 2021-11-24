@@ -16,8 +16,8 @@
 * Nathalie: Post what Bill had sent to mailing list in the Wiki
 ** https://github.com/OpenAMP/open-amp/wiki/Inclusive-Language-and-Biased-Terms
 * Ed: Make the master/slave terminology changes in OpenAMP repo.
-** Nathalie: Send poll for OpenAMP Board call for December
-** Nathalie: Send poll for OpenAMP January TSC call
+* Nathalie: Send poll for OpenAMP Board call for December
+* Nathalie: Send poll for OpenAMP January TSC call
 
 ==  Notes ==
 * [https://xilinx.webex.com/xilinx/ldr.php?RCID=723867dccba83c32bcf5c77722524a5c Recording link] (download it sooner than later if you need to catch up, not sure how long before it expires)
