@@ -1,3 +1,54 @@
+= 2021-11-22 =
+
+==  Attended ==
+* Arnaud, Bruce, Ed, Etsam, Loic, Stefano, Tanmay, Tomas, Nathalie, Grant
+
+==  Agenda ==
+* Brief working group updates
+* All: When/how to begin the master-slave terminology switchover, now that 2021.10 has passed
+* (Postponed) All: Discuss WR repo of virtio framework port to Zephyr and decide on what to do with OpenAMP code to submit to Zephyr
+* (Postponed) All: Discuss contracting possibilities for docs & Zephyr work
+
+==  Decisions ==
+* Ed will make the master/slave terminology changes in the OpenAMP repo
+
+==  Action items ==
+* Nathalie: Post what Bill had sent to mailing list in the Wiki
+** https://github.com/OpenAMP/open-amp/wiki/Inclusive-Language-and-Biased-Terms
+* Ed: Make the master/slave terminology changes in OpenAMP repo.
+** Nathalie: Send poll for OpenAMP Board call for December
+** Nathalie: Send poll for OpenAMP January TSC call
+
+==  Notes ==
+* [https://xilinx.webex.com/xilinx/ldr.php?RCID=723867dccba83c32bcf5c77722524a5c Recording link] (download it sooner than later if you need to catch up, not sure how long before it expires)
+* Stefano: System DT working group update (next call Dec 8th)
+** Have done a bunch of cleanup of spec internally & reflected in Lopper
+** New features: Integration w/ OpenAMP remoteproc. Can generate the proper DT binding for Linux.
+** Have removed resource groups b/c caused lot of complexity in setting flags & nested domains.  Now if resource shared, just repeat.  To make it simpler, started using YAML anchors to reference node or key-value pair.  Using it a bit too extensively & stretched YAML anchor capability, so Bruce came up with a new way.
+** Bruce: Multiple inheritance to merge properties & nodes is not what YAML intended.  Now we have an operator that is parsable by YAML, which Lopper can recognize & do rest of node merging and expansions that we need with less complexity.  It's all upstream in Lopper now.  Long term, we're seeing if there's anything we could propose that's native YAML.
+** Loic: Would be good to discuss in next System DT call.  Would like to define common access rights for group.  If we change that, it's complex to find out what resources are common to what domain.
+** Stefano: Maybe we can come up w/ some ways to mark clearly what is shared in nice way.  Can also brainstorm if there is better way to do it.  We are working to remove resource group b/c of complexity was causing everyone we explained it to to get it wrong at least once.
+** Loic: At least we need to have something in Lopper to detect what resources are shared.
+** Stefano: Yes, this was important before & even more important now.
+* Tomas: System Reference working group update (next call Dec 8th)
+** Goal: Put together all the pieces of OpenAMP together from build & config POV, with examples.  Using ST & Xilinx platforms.  Initial flows up & running and documented.  Now working to simplify & remove dependency on vendor SDK, big downloads.  Bill maintaining list of what to work on.  Have talked to Linaro HPP project group, which will be super set of OpenAMP & has data center folks.
+* Master/slave terminology switchover, now that 2021.10 is released
+** Ed: Want to make sure we rename the branch to main first.  Then, let the dust settle a little bit.  Ed will take on the changes in the source code, but may take some weeks to make sure nothing gets mangled.
+** Arnaud: Should be part of next release
+** Ed: Can start after this next set of pull requests.  Issue already filed.  Will begin as soon as possible.
+** Nathalie: Post what Bill had sent to mailing list in the Wiki
+*** https://github.com/OpenAMP/open-amp/wiki/Inclusive-Language-and-Biased-Terms
+** Ed: Make the master/slave terminology changes in OpenAMP repo.
+** Arnaud: Will also need to update documentation.  Zephyr has already made the changes & asked them to make the changes related to OpenAMP & they have started to use host/remote.
+* When to have next TSC call & next Board call?
+** Board: mid-Dec
+** TSC: January
+** Nathalie: Send poll for OpenAMP Board call
+** Nathalie: Send poll for OpenAMP January TSC call
+* Postpone the other 2 topics because we don't have everyone we need for those discussions.
+
+
+
 = 2021-10-22 =
 
 ==  Attended ==
