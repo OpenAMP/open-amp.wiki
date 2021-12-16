@@ -2,6 +2,33 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2021-12-02 =
+Bill Mills (Linaro)
+Mathieu Poirier (Linaro)
+Arnaud Pouliquen (ST)
+Ed Mooring (Independent)
+Loic Pallardy (ST)
+Suman Anna (TI)
+Hari Nagalla (TI)
+
+== Kernel ==
+* MP: Tanmay's Xilinx R5 
+** need to fix checkpatch and compiler warnings
+** on deck for review
+* MP: Arnaud's refactor of rpmsg_char driver
+** Bjorn will review next as high priority
+* MP: Arnaud's fix for used length
+** 5.16 rpmsg over virtio does not work anymore
+** Legacy specifically requires ignoring length check
+** AP's fix is a copy of other legacy virtio implementations
+** AP also has fix in openamp but kernel should still be made legacy compat
+* MP: Looked at Hari's patch and applied
+* MP: removing Ohad from maintainers
+== Library ==
+* EM: Few pull requests, mostly minor changes
+** Branch renames, in progress (nothing in libmetal)
+** Ed working on terms in openamp 
+
 = 2021-11-18 =
 Bill Mills (Linaro)
 Mathieu Poirier (Linaro)
