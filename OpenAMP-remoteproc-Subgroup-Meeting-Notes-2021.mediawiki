@@ -2,6 +2,47 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2021-12-16 =
+Bill Mills (Linaro)
+Tanmay Shah (Xilinx)
+Mathieu Poirier (Linaro)
+Arnaud Pouliquen (ST)
+Ed Mooring (Independent)
+Loic Pallardy (ST)
+Suman Anna (TI)
+
+== Kernel ==
+* TS: Xilinx R5 V2
+** MP: TI R5 device tree binding went through remoteproc tree, w/o Rob's sign off
+*** Verified the above with Suman
+** TS: changed to use std power domain bindings etc
+** MP: will address Rob's comments 
+** MP: make bindings in current patch the baseline and define sysdt based on that
+** MP: deal with TCM statically as is and deal with dynamic power of TCM later w/ sysdt
+** TS: V3 after holiday
+* MP: Arnaud v8 dec 7: working with Bjorn
+* MP: Arnaud rpmsg tty: progressing with tty maintainer
+== Library ==
+* EM: a few open PRs, little things
+* EM: PR for dynamic buffer size for non-Linux use case
+** enable RX and TX buffers be different sizes
+** dynamic at lib init time (like from main() )
+* EM: terminology change, "API" change => config #defines
+** Second pass on comments and documentation
+* EM: already renamed the default branches and adjusted CI
+== New Topics ==
+* AP: Stratos meeting SCMI virtio by Vincent
+** Modified openamp virtio we think, needs to be confirmed
+** MP: two VMs Linux/Linux or Linux/Zephyr (Zephry as SCMI server)
+** LP: would like to apply to TFA or coproc
+** LP: ARM would like to use kernel allocated memory even if it needs memcpy
+** LP: OpenAMP should do work here to define approaches better
+** https://docs.google.com/drawings/d/1YSuJUSjEdTi2oEUq4oG4A9pBKSEJTAp6hhcHKKhmYHs/edit
+* AP: ST github meta layer to use upstream kernel, TFA, U-boot, OPTEE
+** https://github.com/STMicroelectronics/meta-st-stm32mp-oss
+** AP: adding Zephyr as well
+* WAM: next meeting will be Jan 13
+
 = 2021-12-02 =
 Bill Mills (Linaro)
 Mathieu Poirier (Linaro)
