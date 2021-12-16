@@ -1,3 +1,79 @@
+= 2021-12-08 =
+
+==  Attended  ==
+* Arnaud Pouliquen 
+* Ed Mooring 
+* Eric Finco 
+* Kumar Gala 
+* Mark Dapoz 
+* Rob Herring 
+* Tomas Evensen 
+* Stefano Stabellini 
+* Nathalie Chan King Choy 
+* Christopher Clark 
+* Ben Levinsky 
+* Loic Pallardy
+
+==  Agenda  ==
+* Removal of resource groups
+
+==  Notes ==
+* [https://xilinx.webex.com/xilinx/ldr.php?RCID=11aeb295dd8c7ed8d9338d07802cacbd Recording link].  Please download sooner than later if you need to catch up, since the recording will expire.
+* [http://lists.openampproject.org/pipermail/system-dt/attachments/20211215/1453d435/attachment.html Slides presented by Stefano - because of Mailman scrubbing, you might have to copy/paste from browser into a text file and save as slides.html]
+* What resource groups are & how they were used until recently
+** Have multiple domains, each with unique access to things
+** Resource group was a separate node, separate access list, for sharing things, where could be included in multiple places.  Benefits: Makes it very obvious that you're sharing & avoids repetition.
+* Difficulties with resource groups
+** Access flags are bitfield describing settings for how unique resource to be assigned. These flags are domain-specific & access-specific.  Became confusing very quickly & very complex to try to explain & was causing ppl to make errors all the time.
+** Hierarchical domain example with different subsystems to show how it's domain-specific. Access is done by firmware.  Included a Xen domain for hypervisor w/ SMMU & IOMMU to enforce the device in linux1 domain can't touch anything in linux2 domain.  In this example, the flags could have very different meanings.  Sharing at different levels of hierarchies & even parent level needs access to the flags. => Where to put these bit fields for these different levels & sizes of access flags?
+* Decided to take a step back & re-design so that it's clear & simple for ppl to use. 
+* What happens if we just take out resource groups?
+** We tried repeating the device for sharing in DT format.  Maybe need some help from the tooling (Lopper) to ensure we don't share accidentally.  We put the access flags at each domain, the flags that are meaningful to that domain.
+** In YAML, we tried to use YAML anchors
+*** DT is meant to be written by few, read by many 
+*** Configuration (domains) could be written by multiple ppl at multiple stages
+*** Anchors allows textual reference & using it in multiple places
+*** Bruce: Didn't work as we had hoped. Wanted to have multiple inheritance & other things that didn't make it through YAML parser the way we had intended.
+* Alternative mechanism to achieve same benefits, without the downsides
+** Bruce: Extended YAML anchors with &#60;&#60;+
+*** Lopper can recognize this key to do special expansion
+*** Reserved memory example with expansion & key merging
+*** Can automatically create numbered nodes & put properties in nodes
+*** Can do multiple inheritance & have properties of main node
+*** Can use 95% of the aliases & anchors & then have syntax for extended merging of dictionaries
+*** Now it's part of Lopper YAML front end, so rest of the flow doesn't need to know about it
+** Tomas: Saw precedence w/ Docker & others
+*** Bruce: We're not the only ones who ran into this.  Docker YAML configurations are not spec-compliant & have a special parser that expands & merges later in processing.  Similar, but not what we could exactly re-use from upstream.
+** Stefano: So, now (with extended YAML anchors) we can do what we were trying to do with YAML anchors.  Now, can write the nodes in definitions section, then just refer to them where you need them, without causing the problems the resource group caused.  Now it's just text & no semantic implication that resource group had.  Now, it's like using a more flexible pre-processor.
+** Kumar: Does the &#60;&#60;+ operator always do the same thing & what expansion is it doing?
+*** Bruce: Yes, always same. Access example shows 2 ways of doing: will take list of expanded aliases makes them into nodes.  Will get expanded & get put into properties of the parent of the YAML node.
+*** Tomas: Most ppl are not familiar with YAML anchors. Once you are more familiar with YAML anchors, you'll see how we thought they should work.
+*** Bruce: YAML anchor & alias, like a C dereference: The properties of that node, the key-value pairs in that anchor are merged into the key-value pairs of the object where you reference that alias.  "*" means just expand key-value pair.  "&#60;&#60;" means dictionary merge.  Problem: we wanted to merge multiple into one, but that wasn't allowed in basic YAML anchors.
+* Kumar: Going back to resource group DT side, flags could be specific to a given domain.  How does that translate to YAML?  When you were just duplicating access in each place, an issue: How to know how to interpret access?
+** Stefano: Good question that we asked ourselves. What is this flag specific for?  This is what led to demise of resource groups.  This flag is specific to the domain.  "Access" means this domain gets access to the resources & domain can be different things so the way you define access can be different.  Flags are about how you get access to these resources.  e.g. Read-only might not be supported in all domains.  So, flag needs to be defined with domain type.  What we have now is a list of flags & bit representations, together with the definition of a new domain compatible string.
+** Note: Slide 3 has an error in linux2: domain@4 with the 0x8 flag, where there is no extra compatible.  There should be something like compatible xen domain & that could be a xen domain flag.
+** Kumar: Having a property get re-defined by different compatibles:  Do we have cases where property changes completely, based on which compatible you're looking at?
+** Rob: Generally we don't. There are a few cases.
+** Kumar: List of compatibles typically means this node is compatible as an openamp, domain-v1, so if my code knows how to parse & manage openamp, domain-v1, it would see access and interpret 0x1 as another device? 
+** Stefano: It's an access flag cell, and if you're not compatible, you just wouldn't know how to interpret any of the numbers.
+** Kumar: How to translate access to YAML?
+** Stefano: We have some simplifications for YAML: Reg w/ address & size, dev, and flags.  Flags could be number, or have read-only: true.  Lopper can implement & knows how to interpret.
+** Note: Slide 4: Compatible for linux2 has a mistake
+* Loic: You are mixing different means to protect the peripherals: SMMU configurations with flags & peripheral firewalls.  Confusing.  For me, the access is for the firewall.  SMMU is quite different w/ Linux programming SMMU according to allocation of buffer & how IP would be able to access the rest of the memory.
+** Stefano: IOMMU may be a bad example b/c brings another dimension of problem b/c dynamic configuration.  Let's talk about System MMU only.  If we have 2 different firmware, we'll have 2 different set of flags.
+** Loic: So you want to have in the same location (e.g. domain) the definitions that the ethernet can be accessed by domain in __ but another IP could be shared between different processors.  Then system firewall be able to manage level 2 of the System MMU of your processors limiting the access rights of your VM, for example.
+** Stefano: Yes. e.g. There are some flags we have in firmware that are firmware configuration, e.g. time-share flag will allow resource to be shared in time between different sub-systems.  This is specific to this firmware, which only makes sense in a Xilinx subsystem domain.  In Xilinx customer's firmware, will still have System MPU, they will have System MPU flags, but not time-share.  So, the flags are specific to the domain.
+** Stefano: IOMMU is difficult conversation b/c it's programmed dynamically.  It's in the example though to show that it's got different protection mechanism.  Another mechanism for protection (difficult but possible) is bus remapping.  Point is that we have different types of accessibility & therefore different flags.
+** Loic: What's is missing is how all this would be processed to create the different configuration tables, e.g. for the firewall, to configure the VM, System MPU, System MMU, etc.  For each peripheral, would have to pass all the domains to get the flag & to build for each peripheral if it's present or not & to build the configurations for HW protection.
+** Stefano: Correct.  We are currently working on it.  Can discuss next time & show example.
+** Tomas: Mental model for these flags: It's really info a specific client. In Lopper, you have a back-end for Xen, for example, that interprets these flags & spits out config file.  Those flags would not show up in a pure DT later on. More to have all the info in 1 place in System DT.
+** Loic: We need to have some rules, maybe in Lopper, for sharing IP that are secure/non-secure, to help customer verify the configuration.
+** Stefano: We do have a secure flag.
+* Let's have next call in Jan/Feb & can discuss secure.
+
+
+
+
 = 2021-09-13 =
 
 ==  Attended: ==
