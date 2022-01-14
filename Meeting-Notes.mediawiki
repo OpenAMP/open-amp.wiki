@@ -3,6 +3,15 @@
 == Initiative-specific ==
 [https://github.com/OpenAMP/openamp-system-reference/wiki/OpenAMP-System-Reference-Working-Group-Meeting-Notes OpenAMP System Reference / End-to-end Example Working Group Meeting Notes]
 
+== 2022 ==
+[[TSC-Meeting-Notes-2022|OpenAMP Technical Steering Committee Meeting Notes for 2022]] 
+
+[[System-Device-Tree-Meeting-Notes-2022|System Device Tree Meeting Notes 2022]]
+
+[[OpenAMP-remoteproc-Subgroup-Meeting-Notes-2022|OpenAMP remoteproc Subgroup Meeting Notes 2022]]
+
+[[OpenAMP-Application-Services-Sub-group-Meeting-Notes-2022|OpenAMP Application Services Sub-group Meeting Notes 2022]]
+
 == 2021 ==
 [[TSC-Meeting-Notes-2021|OpenAMP Technical Steering Committee Meeting Notes for 2021]] 
 
