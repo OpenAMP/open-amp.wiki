@@ -23,7 +23,7 @@ Hari Nagalla (TI)
 * AP: library can define independent buffers for RX and TX
 ** each rpmsg instance can be configured independently
 ** new API for configurable sizes keeping existing API for legacy
-* AP: PR to remove deprecated APIs will be put off for
+* AP: PR to remove deprecated APIs will be put off due to 2 year policy
 == New Topics ==
 * BM: Looked at Zephyr on virtio: https://github.com/danmilea/zephyr
 ** SCMI on Zephyr
