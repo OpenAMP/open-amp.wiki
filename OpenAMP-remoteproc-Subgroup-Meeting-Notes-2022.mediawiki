@@ -26,7 +26,7 @@ Hari Nagalla (TI)
 * AP: PR to remove deprecated APIs will be put off due to 2 year policy
 == New Topics ==
 * BM: Looked at Zephyr on virtio: https://github.com/danmilea/zephyr
-** SCMI on Zephyr
+** Should compare with Vincent Guittot's SCMI on Zephyr work
 ** Coexistence with independent virtio layers
 *** need to share mailboxes?  Shared Mem carve-outs?
 ** WR code has virtio-mmio 
