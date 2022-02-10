@@ -2,6 +2,25 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-02-10 =
+Bill Mills (Linaro)
+Mathieu Poirier (Linaro)
+Tanmay Shah (Xilinx)
+Hari Nagalla (TI)
+
+Short meeting today.  Lots of people are out so only went over kernel aspects.
+
+== Kernel ==
+MP: got Tanmay V3 remoteproc for Xilinx
+** will probibly review this next week as below item is a bit stalled
+MP: Pang reworking crash/attach/detach
+MP: Arnaud reworking remoteproc virtio 
+**  Asking Arnaud, Pang, and Hari to cross check the above
+MP: sysfs remoteproc read-only from Puranjay at TI
+** done on a per remoteproc basis
+** coming from AM335x wakeup M3 which is not for user use, 
+   it handles suspend/resume low level work
+
 = 2022-01-27 =
 Bill Mills (Linaro)
 Tammy Leino (Siemens: past Nucleus, network and higher level stack)
