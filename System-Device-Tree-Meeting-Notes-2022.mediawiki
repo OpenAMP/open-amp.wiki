@@ -1,0 +1,123 @@
+= 2022-02-08 =
+==  Attended  ==
+* Tammy Leino
+* Nathalie CKC
+* Marti Bolivar
+* Stefano Stabellini
+* Bruce Ashfield
+* Mark Dapoz
+* Loic Pallardy
+* Alexandre Torgue
+* Tomas Evensen
+* Bill Mills
+* Tanmay Shah
+* Sergei Korneichuk
+==  Action items ==
+* Stefano: To raise Q w/ Rob in email
+* Stefano: Could write System DT part of spec just to add secure-address-map not tied to secure-bus.  Secure-address-map could work for range specified through simple bus.  Had always thought of the 3 features together, but this can be split out.
+* Stefano will write out proposal
+** Secure-address-map
+** What can be done simpler for simpler cases?
+* Stefano: Will continue conv w/ Rob about ranges & reg & what can be done to avoid duplication
+* Nathalie & Stefano: Set up another call w/ Rob.
+==  Notes ==
+* Recording [https://xilinx.zoom.us/rec/share/HyOgORepBpnpzGL2P1WWCjpUaknKLounTGAjdZ-lb4BI5fWpC_GynjUgxeOJM11t.G_UoQSKluwfKGQCx link] (download recording before it expires!) 
+** Passcode: 23F1qb?#
+* Stefano's slides in [https://lists.openampproject.org/archives/list/system-dt@lists.openampproject.org/message/XETHOPYVY66A7BXF46HMBDQOA4DQAZX4/attachment/2/slides.html this attachment to mailing list]
+* Scenario: Looking at secure bit is in the transaction
+* Marti has an example of such peripheral
+* How to represent the secure & non-secure sets of addresses?
+* What is the impact on other things such as the bus or cpu cluster?
+** Bus has range property that tells us how addresses of child nodes are translated to parent address space
+** If device has 2 addresses, how will ranges property work?
+* Example of secure vs. Non-secure addresses
+** Ranges is a very important property
+** Address-map: What is address map of a given CPU cluster
+*** Sometimes there are multiple CPU clusters in an SoC & mapping of each cluster is a little different
+*** Allows us to express what is mapped in a CPU cluster & what is not
+** Reg, ranges, address-map are all impacted if >1 address for the device (for secure & non-secure)
+* Previously discussed if we should introduce secure-reg or extend reg.  
+** Example: extending reg
+*** Has non-secure address & size + secure address & size
+*** How to distinguish?  1 extra cell in each tuple that tells the execution mode.
+*** How do we know if there is 1 more cell?  
+**** Need a different compatible string & bus type: e.g. compatible = "secure-bus" 
+**** #address-cells with multiple cells w/ address type (secure or non-secure)
+** Bill: Looks like very general implementation that could describe lots of interesting & complex situations.  Concern: The simple cases are much more constrained than this.  This could be error prone for the simple cases.  
+*** Simple case: Secure & non-secure address is same.  Just secure bit that dictates response.
+*** Each peripheral will declare if they are secure, non, both.
+*** It looks like Arm says for Cortex-M you can't use same address for secure & non.  So, entire bus ranges get duplicated.
+*** If you could distinguish the simple cases, you could make it easier for a human to create.
+** Stefano: If only responding to secure, then it's different "address"
+** Bill M: Semantics
+** Stefano: This is a discussion where we could use Rob b/c he suggested this scheme.  Maybe:
+*** Could put all devices w/ same secure & non-secure addresses under simple bus
+*** Could put devices where they are different w/ secure-bus
+* Stefano: Putting 2 addresses in reg isn't sufficient to solve the problem. Need ranges.
+** Ranges: 1st cell is new that tells us if the mapping is for secure or non-secure addresses.  
+** Bill: Suggestion: Simple secure bus, cortex-M style secure bus, and this one that can do anything (the sledgehammer that can do everything for complex cases).  It's a lot to get wrong for the simple cases.
+** Stefano: Maybe could handle in ranges so that reg could be same for simple case. Would have to ask Rob.
+** Bill: Does it have to be ranges? Could it be secure-ranges?
+** Stefano: Could be, or, ranges-address-cells?
+** Bill: Xilinx has good Cortex-A examples.  Zephyr Cortex-M example w/ bank of peripherals w/ 1 address range & that appears at non-secure address & secure address () may help you see the simple case.
+* Next problem to solve: Address map
+** Showed all 3 to see what they could look like
+*** Traditional just as a reference: Useful for special address for Cortex-R
+*** Secure-address-map w/ property to describe secure mappings
+*** OR extending address-map with a secure/non-secure execution mode cell
+*** Think both options could work. Extending can be more cumbersome. Secure lets us have separate for simple.
+** Would it be invalid if we set address-cells = <0x1>?
+** Mark:
+*** Doesn't address-cells affect both addresses in that mapping?
+*** If 64-bit, then address-cells would be 0x3, but then that doesn't work.
+** Stefano: Don’t think address-cells can be lower than 2 to prevent ambiguity
+*** Execution type
+*** 1 or 2 for address
+*** Full example would be w/ amba simple bus and a secure bus w/ devices w/ different addresses
+** Mark: Confusing. We're overloading the meaning of address-cells & part of it is defined above to mean something else.
+** Bill: In traditional DT it means 1 thing & System DT another
+** Stefano: Sounds like secure-address-map is the way to go
+** Bill: Sounds good.  Since that's the solution there, would suggest ranges & secure-ranges and reg & secure-reg and make it all consistent. Then the simple case becomes simple & can assume if the secure one is missing.. 
+** Stefano: To raise Q w/ Rob in email
+** Stefano: "Secure" only applies to secure execution mode.  But only secure will have __
+** Bill: Could be different for non-Arm architectures. Better to be explicit in the extension.
+* Stefano: What about execution domains?
+** Domains are unaffected b/c from execution mode, can tell if access is secure or non-secure
+* That's the full example
+* Marti: Will have to take some time to digest the slides
+** You were saying a fully generalized example would have a secure-bus and simple bus.
+** Nordic case: We don't have simple buses in SoC's we’re interested in, but have indirect buses and secure buses because 2 CPU core clusters both of which are running Zephyr, where they have un-equal access to the peripherals. 
+** So, using address-map & secure-address-map has made it a bit easier to do the partitioning in prototypes w/ Bruce. +1 to that direction at cluster level.
+* Bruce: Have been prototyping Lops with Marti.  Will depend what we settle on for System DT.  
+** If see secure address map, know it's a secure cluster
+** Can check domain too
+* Loic: Same feedback as Bill.  We have info in too many locations.  Would like to see the register translations defined at 1 location.  Domain, mode as secure or non-secure - how it could be linked to the CPU cluster address map?
+** Stefano: Difficult answer. Yes, there is duplication.  Want to highlight duplication was used to make example more obvious.  Ranges could be just w/ semicolon if want to show 1:1 map. Think it would work for secure-bus too.  Your point still stands for the rest.  Would need secure address-map if secure.  For domain, need both address map & execution mode.
+** Loic: Using execution mode from domain to use the correct address map to apply?
+** Stefano: Yes.
+** Loic: e.g. 32-bit product requires some re-mapping, so will have to create several bases to fit with this b/c you are adding 1 offset between secure & non-secure.
+** Stefano: System DT parent address space is more conceptual than real.  Each CPU cluster will have its own address map.  Parent address space is everything else - can be thought of as global mapping even if no one uses it.  
+** Loic: Why do you need both address level at peripheral level if translation done at top by Lopper?
+** Stefano: Good question.  
+*** Can't solve entire problem w/ address map b/c another non-cpu device (i.e. PCIe DMA master doesn't have an address-map) can do DMA to timer, which needs to use the global translation.
+*** However, may be artificial to need addresses at both ranges & reg
+*** Don't think we need repetition between range & reg.
+** Loic: For CPU, will use CPU view & Lopper will replace right physical address.
+** Stefano: Don’t have real example.  Imagine could have co-processor on PCIe card
+** Loic: Other processor will have dedicated view through PCIe card, but you still need address map of this processor.  If you just use address map, you have less impact on DT & simplifying the adoption.
+** Stefano: Could write System DT part of spec just to add secure-address-map not tied to secure-bus.  Secure-address-map could work for range specified through simple bus.  Had always thought of the 3 features together, but this can be split out.
+** Loic: MCU with cortex-M33 w/ TF-M & Zephyr.  Would like DT with TF-M.  Would be good to have 1 definition for peripheral, giving the right address on Zephyr side & TF-M side
+** Stefano: Can do.  For rest, will try to sync up w/ Rob & bring the feedback to him.  See Bill's point on secure-range & secure0reg that's easier to read.
+** Loic: Secure status doesn't make sense & should remove it. Have discussed w/ Rob about that.  Was pushed by Arm, but not widely/correctly used.  Need to define secure b/c if you need another status w/ another mode, would like to avoid duplication of different fields in peripheral node.
+* Bill: What are we trying to express? In domains, we are in realm of policy (firewall, MMU, hypervisor). Outside of domains, are we expressing just HW or is some policy in here?
+** Stefano: Supposed to express the HW.  Is device responding to address or another address, based on secure bit set.  Is there a different address mapping between secure/non?
+* Loic: Ranges at bus level w/ secure & non-secure mapping.  If have several CPUs, they may not have exactly the same mapping b/c they can't see the same device & 32-bit mappings may change.  If you do ranges at bus level, you assume you have same non-secure & secure mapping for all the processors.  If we do same at peripheral level, we take same assumptions.
+* Stefano: True. Would be simplification for that case.
+* Loic: If we do same at peripheral level, we take same assumptions.  Having address map at cpu-clusters: It's view by CPU and that should be propagated to all masters (e.g. DMA) programmed by this CPU b/c important if DMA configured by secure side, it accesses to peripheral by same register base.  Think we need to do something generic, maybe assume all processors do not have exactly the same mappings.
+* Next steps
+** Stefano will write out proposal
+*** Secure-address-map
+*** What can be done simpler for simpler cases?
+** Will continue conv w/ Rob about ranges & reg & what can be done to avoid duplication
+** Nathalie & Stefano: Set up another call w/ Rob.
+
