@@ -8,18 +8,18 @@ Mathieu Poirier (Linaro)
 Tanmay Shah (Xilinx)
 Hari Nagalla (TI)
 
+== Note ==
 Short meeting today.  Lots of people are out so only went over kernel aspects.
 
 == Kernel ==
-MP: got Tanmay V3 remoteproc for Xilinx
+* MP: got Tanmay V3 remoteproc for Xilinx
 ** will probibly review this next week as below item is a bit stalled
-MP: Pang reworking crash/attach/detach
-MP: Arnaud reworking remoteproc virtio 
+* MP: Pang reworking crash/attach/detach
+* MP: Arnaud reworking remoteproc virtio 
 **  Asking Arnaud, Pang, and Hari to cross check the above
-MP: sysfs remoteproc read-only from Puranjay at TI
+* MP: sysfs remoteproc read-only from Puranjay at TI
 ** done on a per remoteproc basis
-** coming from AM335x wakeup M3 which is not for user use, 
-   it handles suspend/resume low level work
+** coming from AM335x wakeup M3 which is not for user use, it handles suspend/resume low level work
 
 = 2022-01-27 =
 Bill Mills (Linaro)
