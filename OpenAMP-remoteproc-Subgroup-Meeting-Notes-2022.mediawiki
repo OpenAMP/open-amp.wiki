@@ -2,6 +2,38 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-01-27 =
+Bill Mills (Linaro)
+Tammy Leino (Siemens: past Nucleus, network and higher level stack)
+Tanmay Shah (Xilinx)
+Mathieu Poirier (Linaro)
+Arnaud Pouliquen (ST)
+Ed Mooring (Independent)
+Suman Anna (TI)
+Hari Nagalla (TI)
+
+== Kernel ==
+* MP: still in a backlog, 12 series 50/50 between coresight and rp
+* next up K3 M4F
+* Pang trying to complete attach/detach
+** MP asked HW support from attach/detach
+* Arnaud's next gen: rpmsg char driver
+* AP: will look at attach/detach patch from ST POV
+** will need to enhance it
+* AP: new version of rpmsg-char
+** Qualcomm also has fixes for rpmsg-char so need to figure out order
+== Library ==
+* EM xtensa support still going on
+** API change to add "const" 
+* AP: Vincent's changes for SCMI
+* AP: multi endpoint on one channel broken
+** BM where is the broken part?  
+*** protocol?
+*** libopenamp?
+*** kernel API?
+*** rpmsg_char?
+** We really need a rpmsg spec independent of kernel & openamp library
+
 = 2022-01-13 =
 Bill Mills (Linaro)
 Tanmay Shah (Xilinx)
