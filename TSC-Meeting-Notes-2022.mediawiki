@@ -39,6 +39,7 @@
 ** Passcode: v5M!nBg^
 ** Please download sooner than later to catch up, before the recording expires
 * Dan: OpenAMP App Services virtio work
+** [https://drive.google.com/file/d/1YUewVaiulNLfSvAmx5HvO4w_vbhcJ8mr/view?usp=sharing Link to slides]
 ** Goal of OpenAMP App Services working group is to enable OS-level APIs for high level applications
 ** Using virtio b/c it is standard and has open specification
 ** Created prototypes for Hypervisorless Virtio: Uses virtio & shared memory for transport + have virtio device drivers.  Works on heterogeneous CPU clusters (e.g. big-little)
@@ -51,6 +52,7 @@
 *** Treats the other parts of the deployment as virtio back-end instead of virtio device driver
 ** Where we start to align with SCMI implementation: w/ hypervisorless, we start dealing w/ same constraints (e.g. well-defined memory regions)
 * Arnaud
+** [https://drive.google.com/file/d/1WQJCQj691_TimGZ9e9A-8IMnD4tS9DyA/view?usp=sharing Link to slides]
 ** Looked at current OpenAMP library implementation, Vincent & Dan implementations from architecture POV
 ** Can divide virtio protocol into 3 layers: transport, virtqueue, device
 ** Current OpenAMP library implementation
