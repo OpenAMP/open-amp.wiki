@@ -16,11 +16,13 @@
 * Tomas Evensen
 * Stefano Stabellini
 * Nathalie Chan King Choy
+
 ==  Agenda ==
 * Dan: Virtio framework for Zephyr & how it fits with Hypervisorless virtio
 * Arnaud: Virtio implementations of OpenAMP library, Vincent & Dan
 * Discussion
 * Next steps
+
 ==  Decisions/conclusions ==
 * Bill's proposal represents both sides pretty well and should go to TSC list for further discussion. Idea: Could create new repo in OpenAMP GitHub for a virtio devices library w/ more sophisticated virtio drivers.  Gives us more control than if it's under Zephyr governance.
 ** Initially, it contains what Dan has already.  But, WR changes the license to BSD instead of Apache.  
@@ -31,7 +33,11 @@
 * Bill: Write up proposal and post to TSC list
 * Nathalie: Add Vincent to OpenAMP TSC list
 * Dan, Arnaud, Loic, Vincent to comment on OpenAMP TSC list message thread
+
 ==  Notes ==
+* [https://xilinx.zoom.us/rec/share/S7Hz9W0VhmikxejPa2DraR9K_V6GPAzVeQZ5p4R4Dw3hf7KyPeQigB6YoCawV5Kf.MOxoC3r3Zk_9_8ex Recording link]
+** Passcode: v5M!nBg^
+** Please download sooner than later to catch up, before the recording expires
 * Dan: OpenAMP App Services virtio work
 ** Goal of OpenAMP App Services working group is to enable OS-level APIs for high level applications
 ** Using virtio b/c it is standard and has open specification
