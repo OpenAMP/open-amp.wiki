@@ -2,6 +2,34 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-02-24 =
+Bill Mills (Linaro)
+Mathieu Poirier (Linaro)
+Tanmay Shah (Xilinx)
+Tammy Leino (Mentor/Siemens)
+Arnaud Pouliquen (ST)
+Hari Nagalla (TI)
+
+== Kernel ==
+* MP/TS: Xilinx Remoteproc V3 finished review ready for V4
+** TS: Target V4 in 2 weeks
+* MP: Someone interested in AP's work on virtio restructure
+** on queue for next week
+** Pang's patch on recovery is also on review list for next week
+*** AP has tested Pang's patch, looks OK
+*** MP: Request review from TI/Hari
+* MP: Xuan Zhuo: support virtio ring reset
+* MP: Christoph Konstaph: refactor static memory
+* MP: Suman R5 TI K3 IPC only mode
+== Library ==
+* AP: Tanmay's suggestions for testing
+* AP: Jeramie no buffer handling, can call API or wait
+** Hookable function to wait
+* TL: what is the policy for API parameter checking?
+** BM: In some situations the library size must be very small so need to keep 
+        that in mind.  Could be an option?
+** AP: suggest Tammy point out the specific instances she sees and then discuss
+
 = 2022-02-10 =
 Bill Mills (Linaro)
 Mathieu Poirier (Linaro)
