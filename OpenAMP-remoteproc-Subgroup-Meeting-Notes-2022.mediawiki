@@ -2,6 +2,88 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-03-24 =
+Bill Mills (Linaro)
+Mathieu Poirier (Linaro)
+Tanmay Shah (Xilinx)
+Tammy Leino (Mentor/Siemens)
+Arnaud Pouliquen (ST)
+Suman Anna (TI)
+Ed Mooring (Independent)
+Hari Nagalla (TI)
+Segei Korneichuk (AMD/Xilinx)
+
+== Kernel ==
+* MP: Arnaud's refactor of rpmsg-char is now accepted in rproc-next
+* MP: TI ipc-only patches are accepted
+* MP: on todo AP's virtio refactor
+* MP: all in all 8 to 10 on list. expect to be done with all before next meeting
+* AP: comments on QC control flow patch series, we should do virtio transport also
+** Could be a solution to connect ack issue in openamp
+== openamp lib ==
+* AP: new issue from Tammy about zero copy 
+** needs API to drop buffer
+TL: Will have some time to make new PR
+** found about 10 issues, all publicly documented in openamp issues
+** what are the requirements for a PR?
+** AP: currently: don't break what is there, test on your platform
+* AP: code freeze in mid April
+== general virtio expansion ==
+* BM: we have had several meetings over the past 2 month on how to join the 
+* openamp lib with the general virtio support done by Wind River in the Zephyr fork
+* The plan as of now is
+** move Zephyr fork to github/openamp
+** modify Zephyr code to use virtio layer from openamp lib
+** add virtio-mmio to openamp lib (using Vincent's and WR's code)
+** add SCMI server code as 1st openamp resident driver
+** get this far and re-evaluate
+** work toward moving as much code to openamp lib as makes sense but maintain 
+good Zephyr integration (like device model integration etc)
+
+= 2022-03-10 =
+Bill Mills (Linaro)
+Mathieu Poirier (Linaro)
+Tanmay Shah (Xilinx)
+Tammy Leino (Mentor/Siemens)
+Arnaud Pouliquen (ST)
+Suman Anna (TI)
+Ed Mooring (Independent)
+
+== Kernel ==
+* MP: spent most of review time on Arnaud's refactor patches
+** MP: looked at this very hard w/ focus
+* MP: started looking at Pang's series for refactor startup & crash recovery
+** stopped review due to quality issue and asked for better series
+** put at end of queue
+* MP: started looking at Suman patch
+** Suman: any chance of hitting 5.18
+** MP: probably not
+* MP: next mediatek 8186 8183
+* MP: Daniel kestrel v2 (Borjn looked at v1 assume he will do v2)
+* SA: Will Arnaud's refactor be for 5.18?
+** MP: His work is coming in 4 waves
+** MP: Arnaud please drop the RFC for next cycle
+** MP: when you move to next wave, keep wave 1 in series
+== library == 
+* EM: library is 
+* EM: PR 347 new API for "wait_tx_buffer"
+** Should the issue be solved by local side or remote side?
+** if local should it be at app, bsp, or lib level
+* EM: Tammy has been looking at certification issues
+== Virtio Library add on ==
+* AP: Really want to avoid adding a new library
+** already too complex with libmetal
+* WM: motivation for extra lib was 
+** keep existing lib focused
+** allow more freedom of config to make app dev's job easier
+** WM: example ST added a new lib to make app dev job easier
+** AP: ST's extra library was to simplify libmetal startup
+** EM: adding a new layer in the library to make app dev life easier is OK
+* WM: why can't we create the Zephyr glue in openamp
+** AP: cmake and west support
+** AP: could use git submodule
+** AP & BM: try west manifest not in Zephyr
+
 = 2022-02-24 =
 Bill Mills (Linaro)
 Mathieu Poirier (Linaro)
