@@ -2,6 +2,49 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+
+= 2022-04-07 =
+Bill Mills (Linaro)
+Mathieu Poirier (Linaro)
+Tanmay Shah (Xilinx)
+Ben Levinsky (Xilinx)
+Arnaud Pouliquen (ST)
+Suman Anna (TI)
+Ed Mooring (Independent)
+Segei Korneichuk (AMD/Xilinx)
+
+== Kernel ==
+* MP: got pulled into other things
+* MP: still on todo list: control flow and mediatek
+* MP: 11 patch sets in queue, will do easy ones first
+* MP: Shengjiu Wang: correct behavior on sysfs
+** start -> sysfs/state, currently return BUSY if already running
+* MP: Puranjay Mohan, TI pruss: 5000 lines
+** SA: Is RFC of multiple subsystems
+*** Remoteproc is just one
+* AP: WRT flow control
+** working on proof of concept to add the same flow control as QC for vdev
+** QC channels are point to point so flow control is better defined
+** hard part for vdev is multipoint to point
+== openamp lib ==
+* EM: code freeze on April 18
+** EM: Remove objectionable terms
+** EM: Tamey's fixes are pretty much going is as they come in.
+* BL: rpmsg ept recovery, working on proposal
+** single end point dies
+** remoteproc crash detection & recovery
+** remoteproc char driver
+** rpmsg char returns error after crash
+** EM: RTOS to RTOS does not have support for this
+** rpmsg only when Linux crashes
+** library does not have crash / recovery support
+** today's support is in platform specific code in kernel
+*** mailbox crash code (relies on self report)
+*** HW watchdog remoteproc -> interrupt to host
+*** Exception report to host (IOMMU fault)
+** AP: Vdev status should be managed
+** MP: crash detection is all vendor specific
+
 = 2022-03-24 =
 Bill Mills (Linaro)
 Mathieu Poirier (Linaro)
