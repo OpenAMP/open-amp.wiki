@@ -1,3 +1,90 @@
+= 2022-04-12 =
+
+==  Attended: ==
+* Bill Mills (Linaro vote)
+* Tammy Leino (Siemens vote)
+* Tomas Evensen (Xilinx vote)
+* Nathalie Chan King Choy
+* Dan Milea (WR vote)
+* Loic Pallardy (ST vote)
+* Ed Mooring
+* Arnaud Pouliquen
+* Andrew Wafaa (Arm vote)
+* Bruce Ashfield
+==  Agenda: ==
+* Intros
+* Update on activities
+* Bill: Proposal for meta-open-amp maintainership
+* Dan, Arnaud, Bill: Proposal for progress on Virtio for OpenAMP
+==  Decisions/conclusions ==
+* meta-openamp maintainers: Bill Mills, Mark Hatle, Ben Levinsky
+* [https://docs.google.com/document/d/1hoMpIfgUEEQQMK3_64COSr0IGGYvDWFDIHjK4i_fAeM/edit?usp=sharing Proposal for progress on Virtio for OpenAMP] approved
+* Should have a System DT call about Lopper in early May
+==  Action items ==
+* Nathalie: Early May System DT call: More tools-oriented (Must have: Bruce, Bill, Loic, Arnaud, Stefano, Marti)
+* Stefano: Also make sure to invite Bertrand, Luca
+* Tomas: Will discuss more with Arun
+==  Notes ==
+* [https://xilinx.zoom.us/rec/share/_kJu3M6pwvuXOE0Dp3Q4w2_bReWPwC4ve6M22DCSL_Z4hphPOovKt8sBSsg1-8Eg.Sgpj_X66HyjkZaKN Recording link, view or download before it expires!]
+** Passcode: 5+0xIFL= 
+* We have quorum (6 of 9 members)
+* Andy Wafaa: interim Arm replacement for Grant (who became CTO of Linaro), on Yocto board
+* Quick update on OpenAMP System Reference activities: See [https://linaro.atlassian.net/wiki/spaces/HPP/pages/28690745587/2022-03+Update HPP progress report March update] 
+** HPP is Linaro project that organizes Linaro engineering around OpenAMP
+* Bill: Proposal for meta-open-amp maintainership
+** Bill met w/ Xilinx
+** Xilinx was primary consumer of meta-openamp & was traditionally the maintainer of it.  Xilinx has its own copy of OpenAMP in Xilinx GitHub org & that gets used for Xilinx SDKs.  They discussed meta-openamp in OpenAMP GitHub org.
+** Propose to TSC that members for meta-openamp maintainers: Bill Mills, Mark Hatle, Ben Levinsky
+*** Ben: Has been doing meta-openamp work in Xilinx SDK
+*** Mark: Long-time contributor to OE
+** Ed: This is improvement over status quo
+** Bill: Previous maintainers all left Xilinx
+** Vote: No objections to the proposal
+* Dan, Arnaud, Bill: Proposal for progress on Virtio for OpenAMP
+** [https://docs.google.com/document/d/1hoMpIfgUEEQQMK3_64COSr0IGGYvDWFDIHjK4i_fAeM/edit?usp=sharing This] is a new write-up on what we agreed to in [https://github.com/OpenAMP/open-amp/wiki/TSC-Meeting-Notes-2022#20220217_Virtio_discussion last meeting].  This document doesn't include the buffer model proposal from Bill, which is in another doc.
+** Let's expand the library that we have w/ virtio, beyond what we have for virtio for rpmsg
+** Will start w/ what's working in Dan's Zephyr work & he will incorporate Vincent's work
+** POR to move to more permissive license (requires support from Wind River).  If can't, then will have to come back to discuss w/ TSC
+** Dan: Some interest from Jackson Han from Arm.  Contacted Maarten about Zephyr virtio.  They are working on HW support for virtio, which would need Zephyr virtio on top.  Wanted to know when this would be integrated into Zephyr.
+** Arnaud: Looks good
+** Ed: No concerns
+** Any objections to moving forward with this plan?  No objections.
+** Tomas: Have we discussed contractor for this?
+** Bill: Not yet.  Once we get basics done, tasks that can split off will become more clear.  Dan owns a lot of the first step & difficult to have someone else pick that up.
+** Dan: Agree, need to handle the initial merge first.
+* Stefano: Quick update on System DT project (21:00)
+** Next call on April 26
+** Looking to describe devices w/ different addresses (secure/non-secure resources).  Came to a conclusion, very close to closing.  
+** Focused on AMP configurations lately.  Meant to work seamlessly for AMP or VMs or both.  Will look at in next month is generation of VM device assignment configuration using Lopper.  Complex b/c involves unravelling clock dependencies.
+* Bruce: Quick update on Lopper
+** Trying to do POC for what Stefano mentioned
+** Getting into more workflows to process & parse & generate more info, beyond just pruning. 
+*** Doing more work w/ specs
+*** Taking different kinds of inputs
+*** Tree manipulation
+*** On PyPI
+*** Using in Yocto to do Xen generation
+*** Stable enough that non-Xilinx ppl are trying to use it in their workflows
+** Nordic using for MCU-MCU & secure/non-secure DT for booting w/ Zephyr
+** Xilinx using for baremetal & Linux
+** Loic: Interested for generating TF-M configuration from DT.  Today, have something quite generic based on YAML, but still basic.  Maybe can find a common way to work w/ Zephyr.
+** Nathalie: Early May System DT call: More tools-oriented
+*** Must have: Bruce, Bill, Loic, Arnaud, Stefano, Marti
+** Bill: Do we need a System DT virtual sprint?  System Reference got a good jump start with sprint in Feb, especially getting documentation on how to do specific workflows.
+** Bruce: Currently instructions not there yet.  Future plans for Yocto.
+** Tomas: Need to make sure everything else around it is there (e.g. drivers in progress)
+** Tomas: Another discussion on where DT comes from: Generation vs. checked-in
+** Bill: Problem if you try to use Zephyr & Linux b/c Zephyr has own bindings for DT that are not completely compatible with Linux.  How to handle that?  Modify Zephyr so it can consume Linux bindings?  Have Lopper generate both?  Have Lopper modify symmetrically?
+** Loic: Rob indicated can have some bindings that are not used by kernel, but if defining same properties in different ways that needs discussion.
+** Bill: Think we don't know scope of problem yet.
+** Loic: Agree.  Don't think there is any Zephyr DT expert who can ensure new properties are aligned with Linux.
+** Bill: First step will be to scope problem
+** Stefano: Also make sure to invite Bertrand, Luca
+* Loic: Do we need to introduce additional OpenAMP library maintainer?  Arnaud is very busy & getting involved in other activities in OpenAMP.
+** Ed: Not likely to come back from retirement
+** Tomas: Will discuss more with Arun
+
+
 = 2022-02-17 Virtio discussion =
 
 ==  Attended ==
