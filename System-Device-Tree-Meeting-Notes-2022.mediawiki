@@ -92,6 +92,7 @@
 ** Loic: It's hard coded in the DT.  We have #define, e.g. with base address or offset, up to SoC provider to decide how you want to address the different devices.
 * ~30:00 in recording Oleksii showed example of usb_dmac0 with scmi-devid
 ** Refer to the recording for discussion of the example
+** [https://lists.openampproject.org/archives/list/system-dt@lists.openampproject.org/message/RNWDTL5TSEXJQMKJVKA5CQJTACZ3QUZS/ Example is in the System DT mailing list archive]
 * Stefano: Binding is same with service provider & consumer?
 ** Rob: But Device ID is not a service
 * Stefano: So what should it be called?
