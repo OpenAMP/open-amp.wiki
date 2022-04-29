@@ -1,3 +1,137 @@
+= 2022-04-26 = 
+==  Attended ==
+* Ayan Kumar Halder
+* Oleksii Moisieiev
+* Bill Mills
+* Bruce Ashfield
+* Max Zhen
+* Mark Dapoz
+* Loic Pallardy
+* Stefano Stabellini
+* Arnaud Pouliquen
+* Andrew Wafaa
+* Nathalie Chan King Choy
+* Lizhi Hou
+* Rob Herring
+* Christopher
+* Etienne Carriere
+* Ed Mooring
+* Tanmay Shah
+* Sonal Santan
+
+==  Agenda ==
+* Stefano, Oleksii: SCMI IDs
+* Bruce, Ayan: Xen passthrough device tree & Lopper (ran out of time)
+* Lizhi: Follow-up questions from previous call (ran out of time)
+* Stefano: Wrap up secure/non-secure topic (ran out of time)
+
+== Decisions/Conclusions ==
+* Continue discussion on LKML. Sounds like more promising is more traditional service provider-consumer approach
+
+==  Notes ==
+* [https://xilinx.zoom.us/rec/share/iOIYppJwlstWNDNvw6CEMyM9NSlLWnOJg1iFC6kcVL09-I6KqGc-a4jmSWQjcIxu.WzcickcojAVMK2wB Download the recording sooner than later if you need to catch up, before it expires]
+** Passcode: Y&1.**1B
+* Problem statement regarding SCMI IDs
+** SCMI spec is for power mgmt, clocks, resets, and related
+** Device IDs are 32-bit integers & used to restrict access to devices on certain SCMI channels
+*** e.g. Might be able to change power state on one device & not another
+** SCMI IDs are not used by Linux yet & not described in DT today.  Will start to be used by Xen with Oleksii's series.
+*** Operation to restrict access is usually done by higher privilege entity than OS (e.g. firmware, hypervisor)
+** Why interesting to System DT group: SCMI IDs are cross-project by nature (Xen & TF at minimum, future maybe OP-TEE, Linux, etc.)
+** Can we make the DT description of device IDs generic?  Generic Device ID in DT could be useful beyond SCMI.
+*** e.g. Xilinx EEMI IDs & SMIDs
+** Questions to discuss
+*** 32-bit or 64-bit?
+*** Do we need a phandle?
+*** Where would the bindings live for use by TF-A, Xen, etc. if not used by Linux?
+* Bill: You're not trying to define any semantics to the value used, those are specific to SoC?
+** Stefano: Not trying to do that. Could be any number, as long as it's unique.
+* Rob: Don't we already have device IDs e.g. clock bindings where SCMI is clock controller & clock cells is device ID or clock ID?
+** Oleksii: But one device can have >1 clock, >1 power, etc.  SCMI spec says have to stick to exact Device ID.
+* Rob: What is device ID used for?
+** Oleksii: Used for permissions - restricting access to device on certain SCMI channels. 
+* Rob: Sounds like what ST and others have proposed for controlling or getting status if you have access to a device (e.g. w/ Trust Zone controller)
+** Oleksii: Think bunch of different mechanisms need same.  I'm working on SCMI protocol.
+** Stefano: Note: SCMI has 1 SCMI call to set authorization/privilege of a channel & takes device ID
+** Oleksii: Takes agent ID for agent using the channel & the device ID.  SCMI spec doesn't describe where agent should take the Device ID, it's implementation specific.  That's why we suggest to add it to DT binding.
+* Etienne: Device ID relates to client, agent, HW, back-end HW resource?  Device can be lot of things.
+** Oleksii: We have firmware, which includes SCMI _ which receives messages from client, which is OS.  Each OS using SCMI should open channel & then send messages to the FW, which is TF-A in our case.  One of the SCMI channels is privileged to give access to base commands.  Privileged agent can set permissions for other agents.  SCMI driver in FW has some set of pre-defined devices (clocks, power, etc.) and FW knows about this relation.  What client should know?  What device is related to which ID.  Client needs to provide this ID to SCMI when it sets device permission.
+** Stefano: In simple case, Xen passes dev-id to TF to tell it that Linux can access this device, or Xen tells TF that this device ID is not accessible by the channel used by Linux.
+* Etienne: Relates to specific device? Groups HW resources?
+** Stefano: Not really grouping resources.  If you use same device ID for 3 devices, it means you can't isolate. That's not how meant to be used. How meant to be used: Each device has own ID & DMA master or node in DT could correspond to device.  SW could say which devices are permitted or restricted on a channel.
+** Etienne: So, device ID relates to specific HW resource exposed by SCMI server.  SCMI i/f for privileged client to configure which device ID is accessible from which agent.  This info is dedicated to the server & privileged client & it is abstracted/opaque ID.
+** Stefano: Yes
+* Bill: Same ID for every agent?
+** Etienne: Only privileged & F/W can manipulate Device ID
+** Rob: FW can make up whatever it relation wants, whether 1:1 to device or not
+** Bill: Likewise, if peripheral could be successfully used by >1 agent, it could be enabled for >1 agent if SCMI server is smart enough. SCMI server implementation that defines what these IDs are & what they mean.
+* Rob: Sounds like what ST has proposed & looked for solution for.
+** Loic: Yes & no.  ST would like to check at probe level the access rights.  Here, the need is more to build the access right table rules that will be included in the SCMI servers according to the different user of these resources.  It's for the runtime, but device ID of the IP that will be used by SW components according to which SW component using this IP, we define list of SCMI agent that could have access to resource.
+** Rob: Whether you're setting or getting permissions, doesn't matter.  Clock provider can know or set frequency, it's not encoded in binding.
+** Stefano: Difference is that clock & reset is manipulated via SCMI, but before you can do that, you have to set device ID.  So, it's 1 step before agent can use the clock manipulation calls.
+* Rob: For what you want to do, SCMI is 1 implementation. There could be many implementations you do this with. So, device ID is purely SCMI & not generic.
+** Etienne: It is SCMI specific ID.  It's an abstract ID to be known between agent & server
+** Rob: Way to solve in DT is to have provider & consumer (phandle + arg cells). What the cells are is defined by provider & opaque to client.  Name (instead of dev-id) should be related to what you're providing.
+** Stefano: That makes sense.
+** Bill: Would be good to see what the reset binding looks like for a peripheral b/c 
+** Rob: It's the same pattern.  Clocks is same pattern.
+* Loic: What to do with pattern after?  What is goal?
+** Stefano: When you start VM w/ assigned devices @ runtime, then Xen can enforce that DomU can access SCMI, but only change state of that 1 device & not others.  Xen will parse host DT, be asked to assign timer to a guest, check that there is SCMI device ID & say that the channel will only be open for that Device ID & make call to TF-A.  Then DomU Linux can change power state of device on that channel.  Doesn't matter if you give the dev ID to Linux b/c Linux can't do anything with it.  If operation not permitted, TF-A should reject.
+* Ayan: If SCMI device ID is not used by Linux, can't the FW have a shim layer to match register space w/ some device ID, since only FW will use device ID?
+** Stefano: Not just FW, hypervisor also needs device ID so it can set permissions at runtime.
+** Etienne: SCMI spec says can have agents that can configure these access rights, but there is only a command that allows agent to set rights, but no command for agent to query if it has access.  It's only for configuration.
+** Stefano: Need 3 entities for it to be useful:
+*** TF-A implements the calls
+*** Privileged entity: Xen, OP-TEE, Linux if user space is unprivileged
+*** Unprivileged entity is target
+*** e.g. Xen + Linux
+*** e.g. Linux + VFIO driver
+* Bill: Would be helpful to see the whole device binding w/ clock reset & power entry.  How did Linux not need device ID before?
+** Stefano: Because it wasn't privileged.
+** Etienne: Today in Linux, there is only single SCMI client & SCP, with only 1 agent & client, no need to restrict.  
+** Loic: It's hard coded in the DT.  We have #define, e.g. with base address or offset, up to SoC provider to decide how you want to address the different devices.
+* ~30:00 in recording Oleksii showed example of usb_dmac0 with scmi-devid
+** Refer to the recording for discussion of the example
+* Stefano: Binding is same with service provider & consumer?
+** Rob: But Device ID is not a service
+* Stefano: So what should it be called?
+** Rob: Go back & look at prev proposals where it does in HW and come up w/ something that works for SCMI, or something else.
+* Loic: Way we proposed at ST when wanted to modify firewall to get or check access, it's complementary functions. First we need to check that we have access. If we have access we need to request SCMI services access also.  That could be linked to our initial proposal.
+* Loic: After many reviews from Greg KH, it's more to have specific ST bus with specific probe functions.  Reference ID is the reg (base address of device).  Can do correlations to firewall to make sure we have correct access rights.  Easy to add or verify during probe if there is SCMI phandle to perform the request & Device ID parameter will also be base address b/c it's the common reference in the SoC for the device. Don't know if need specific binding b/c can be automatically done at bus level.
+* Bill: Then we would have new bus for each SoC?
+** Loic: Was new bus for ST b/c pin_ctrl framework was rejected by lot of community developers. Greg proposed to have a bus & we were only one to have this problem.  Now it looks to be a common problem, so now could look at making standard bus functions.
+* Stefano: This doesn't look like a bus function, it's an ID that is understood by SCMI implementation/back-end & privileged client, so not a bus property, it's identifier for device.  
+* Stefano: Provider & consumer model is stretch b/c it's an identifier instead of provider or property, but could reword as scmi-access. But there isn't a bus.
+** Bill: Kind of is a bus if you look at it sideways, if all these devices were on PCI, you wouldn't have this problem.  Want a smart platform device that kind of has those same properties.
+* Loic: 
+** If you don't have SCMI services in your node, you don't need to request access rights. You only ask if you need access to SCMI resources.
+** Privileged SW will grant access to someone else.  Should be done before execution of guest.
+** Xen use case is maybe bit different, but think at the end we have a list of access rights to get before can access the device. That's what we proposed in past & we got answer to implement as bus.
+* Bill: Think model here is anything described in DT & enabled you have access to when you start. But, you may want to create new agent handles w/ less privilege than you.
+* Loic: Xen could allow physical access & SCMI access.  SMMU level 2 should be correctly programmed.  If want to distinguish between the different virtual IDs, should also program firewall.  So, have same pre-probing mechanisms to perform as w/ Linux.
+** Stefano: Think you're right w/ correlation. Xilinx don't have that problem b/c our bus firewall isn't programmable at runtime, but if it was, Xen could ask SCMI to restrict channel to device ID 19 and program bus firewall to restrict to ID of firewall.  These are 2 different ID spaces.  Don't see how 1 new bus could solve the problem for both. No guarantee that SMCI is related to bus firewall.
+** Loic: Except if device ID for SCMI & bus firewall is same. You can define that it's base address of device then it's up to firewall to have translation table & SCMI server to have translation address.  All addresses are memory-mapped.  Base address of device is unique.
+** Stefano: That's possibly the most common case, but it's not guaranteed.  Bus firewall could have different IDs from SCMI, could be different widths.
+* Loic: Could create abstraction layer. So, your reference is your physical address & up to drivers to convert.
+** Bill: There is legacy to clock, reset & power domains.  So having provision for different IDs there makes sense.  If going to invent new things, better to have unique device ID that's opaque & FW figures out.  Firewalls could use different value but FW (whoever SCMI server delegates to)…
+* Stefano: See the confusion: You are assuming bus firewall is configured via SCMI or by same entity. It could be configured directly in a separate way.
+** Bill: Not saying that.  Saying whoever differentiates the common ID to domain-specific IDs has knowledge.
+* Bill: Sounds like there is a pattern.  SCMI, Xilinx, TI FW have this pattern. We need an additional ID that is decoupled from clocks, resets & power domains. Think it should be more generic & this would be the platform bus device ID.
+* Etienne: Old Benjamin Gaignard patch for domain controller - had abstracted ID that described a domain.  Domain was related to agents that can access the domain.  It was meaningful to the agents that can control.
+** Bill: If our SoCs had, like Intel SoC, a common infrastructure of PCI even for internal things, then there is a unique PCI device ID for every device in the system.  Because we rely on platform devices, we don't have that.  Suggesting we create a platform-specific device ID.
+** Rob: We have way to do that: address + node name
+** Bill: Not great b/c address is unique for given master, but not same for every processor in system.
+** Stefano: Also have to think about SCMI spec compliance which requires 32-bit ID.  Others could be 64-bit IDs.
+** Bill: SoC address?  Not necessarily as it appears in Linux DT.
+* Rob: What are the >1 things that the ID applies to?  It applies to device permissions, what else?
+** Stefano: Could apply (not on Xilinx HW) to bus firewall configs if ID is same.
+** Rob: If.
+** Loic: It's a choice.  We do this choice to use physical address of device after discussing w/ Greg b/c it is a unique way to identify device.  Know where we want to access b/c we have address.  Bill's point is valid: If we have several masters w/ different physical memory mapping, how to converge on unique physical address for all the devices?
+** Bill: Your current platforms have 32-bit base addresses, which works for SCMI.  If you have 64-bit, it doesn't work. 
+** Loic: If you follow Arm recommendation, all your devices should be in lower part of address.  But, it's only recommendation and you could do what you want.
+* Stefano: Suggest to continue discussion on LKML. Sounds like more promising is more traditional service provider-consumer approach.  
+
+
 = 2022-03-25 = 
 ==  Attended ==
 * Sonal Santan, Bill Mills, Soren Soe, Rob Herring, Mark Dapoz, Valentin Monnot, Lizhi Hou, Bruce Ashfield, Stefano Stabellini, Loic Pallardy, Arnaud Pouliquen, Christopher, Tanmay Shah, Max Zhen, Nathalie Chan King Choy
