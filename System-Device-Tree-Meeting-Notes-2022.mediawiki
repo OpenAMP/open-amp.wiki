@@ -1,3 +1,136 @@
+= 2022-05-10 =
+==  Attended ==
+* Alexandre Torgue
+* Anirudha Sarangi
+* Appana Durga Kedareswara Rao (Kedar)
+* Arnaud Pouliquen
+* Bill Mills
+* Bruce Ashfield
+* Christopher
+* Loic Pallardy
+* Nathalie Chan King Choy
+* Siva Durga Prasad Paladugu
+* Stefano Stabellini
+* Tanmay Shah
+* Tomas Evensen
+* Valentin Monot
+* Joakim Bech
+* Rob Herring
+
+==  Agenda ==
+* ST prototyping a generic way to transform dts file in c-struct for baremetal/rtos environment
+* Xilinx example of DTS transformation for baremetal drivers
+* If time allows, automatic generation of Xen passthrough device tree config files using lopper (not enough time)
+
+==  Decisions/conclusions ==
+* We need to make Lopper a little easier to get started with, without directly talking to Bruce
+* Baremetal: We should see if there are synergies. Xilinx use case: Trying to minimize change to the drivers, but should be similar to other RTOS & baremetal
+* More to discuss: Where is the true source for all this? If it's Linux, where does CPU cluster for the other cores live?  How to create a System DT out of that?  What if DT is only baremetal, no Linux?
+
+==  Action items ==
+* Kedar: Document the YAML & C structure info.  Discuss w/ Anirudha where to post these.
+
+==  Notes ==
+* [https://xilinx.zoom.us/rec/share/RP2YdY9nlz7EoWobIywsknXljR646q9U73MubHoEOV3hx_206eCPRD4uLsGW7W9V.TS7REbivvg-VF1Oi Recording link] (please download sooner than later if you need to catch up, before it expires)
+** Passcode: DTj5u!#c
+* Bruce
+** Using more assists & lops
+** Writing next level of assists to understand device more & do some validation
+** As we find new ways to deploy Lopper, trying to abstract into libraries for reuse
+** Various Xilinx & non-Xilinx use-cases
+*** Helped Marti with secure/non-secure split for Nordic
+*** Ppl can raise bugs & feature requests off of Devicetree.org
+* Bill: Is there an example flow?  Is it in Xilinx 2022.1 product?
+** Tomas: We've been pushing it out through Yocto & engaging with customers via OSS right now.  Xilinx still phasing out older flow.
+** Bill: In meta-xilinx?
+** Appana: Yes
+** Bruce: Have examples/readmes, but so far have been helping individuals get started.  Needs a bit more wrapping in getting started doc.
+* Loic:
+** Today we have __ where we have all the standard SW components on Cortex-A side configured thru DT & Cortex-M with baremetal.  How to have 1 unique tool to configure baremetal OS that is OS-independent?  DT is a good solution.
+** Valentin has been working on prototype for 2 mo to generate C structure from DT in generic way, similar to how Zephyr is doing, but Zephyr-agnostic.  How could this platform data be re-used by platform driver?
+** Would like to share w/ you & collect feedback to ensure correct direction.
+* Valentin
+** Made a Lopper assist
+** Input files: DTS file, dt-schemas, dt-bindings
+** Made library in Python to access schemas & bindings by the compatible of the node to extract info to generate C data
+** Fill in C structure w/ all the DT values
+** Using STM32-MP1 as example input file.  For now, clocks are void b/c WIP.
+** WIP: generation for phandle nodes
+** How to process optional nodes?  (we don't process them yet)
+* Stefano: This is very similar to what we're doing for Xen: starting from host DT w/ properties like what you show & need to generate DomU DT for 1 guest.  Need to transform DT accordingly b/c nodes in host DT.  Compatible string, regs, interrupts, clocks.  Output another DT.  Similar problem: What to do w/ optional properties?
+* Loic: 
+** We are targeting to be very generic & have C struct that could be processed at compile or runtime by baremetal driver, whatever the environment/RTOS.
+** Why process at compile time? Sometimes limited in memory
+* Anirudha: Xilinx has 180 legacy baremetal drivers that all had their own way of working.  All have some C structures we used to populate in a different way.  Now we use Lopper assist files.
+* Kedar showed legacy driver & updated to use Lopper assist output
+** HW persona hands off XSA to SW persona
+** YAML bindings similar to Linux YAML
+** Also generate xparameters.h and linker script
+** Have published the baremetal assist files to devicetree-org/lopper repo
+* Anirudha: 
+** The lopper assist files are kind of biased to Xilinx due to the legacy drivers, but the YAML DT bindings assist is similar to Linux 
+** Clocks property: We will add very soon
+* Loic: We are mainly YAML & don't have any dedicated C-struct definition
+* Kedar: Document the YAML & C structure info.  Discuss w/ Anirudha where to post these.
+* Loic: Valentin will clean up his proposal & provide it on a branch on his GitHub so that others can review to give feedback.  There are still some future features: e.g. compilation flags for some drivers, scatter file for reserved memory.  We are not at System DT level.  We are using Lopper to parse DT & bindings to get to C structure.  Still need to get to domain -> generic C structures for 1 RTOS.
+* Bill: Both approaches generate C structures at compile time, which don't change at runtime?
+** Kedar: Yes
+** Bill: And Xilinx tries to push to pre-processor to eliminate data & code where possible.  Would be nice if user could choose what part at compile vs. runtime.
+** Tomas: Had discussed generating a blob on host that could be loaded at boot time
+** Anirudha: Did prototype & it works.  But we had to make the legacy drivers work first.  Then we need to make drivers independent of the configuration.  PLM should be as generic as possible & just rely on config data &  not compile-time parts.  
+** Tomas: Driver doesn't know when it points to the structure if it was loaded or made at compile time.
+* Bill: Sounds like we have islands of work (Xen, ST, Xilinx, Nordic, Zephyr)
+* Bill: If I'm a new person who wants to get involved.  I have a Linux DT.  Do I turn my Linux DT into System DT?  What is onboarding flow?  Have to check kernel DTs into kernel.
+** Tomas: Think of Lopper as a framework.
+*** It can prune a System DT into Linux DT or other DT
+*** After that processing, you do the assists.  So, you could just start with assist processing on Linux DT.
+*** Lopper doesn't do a bunch of things on its own in any pre-defined flow, more does what you tell it you want.  Has internal representation & can use assists on them.
+** Bill: If you do want benefits of System DT… Linux DT only addresses Linux & not R5.  I want to start w/ what I have on Linux & then generate some stuff for R5.  Is there a way for Lopper to take Linux DT & transform it into a System DT that we can prune for the R5 & generate C structures?  Or, do I have to switch to System DT on a date to use both Linux & R5.
+** Tomas: Are you asking can I add _ in a non-intrusive way to a Linux DT?
+** Bill: Yes, can you say what the transforms look like & undo?
+** Stefano: It's possible
+*** One part of System DT is the domains, which isn't needed for this discussion on R5
+*** For R5, need to add CPU cluster node
+*** Could have address map that is/isn't 1:1
+*** Some minor differences here & there to allow address transformation (simple vs indirect bus)
+*** Can think of System DT as approximately Linux DT + CPU cluster node
+* Bill: Looking at upstream kernel today & DT that is in kernel for Xilinx today, that's pure Linux DT?  Where is Xilinx's canonical System DT?  If there is some of this, maybe we need to start collecting this communally at devicetree-org.
+** Tomas: 
+*** Relates to DT Evolution discussion of where to store the System DTs if Linux is THE source?
+*** Xilinx has other DTs if you use PL
+*** Yocto flow runs Lopper
+** Bill:
+*** Not trying to get kernel to move
+*** For the stuff not going into kernel, we should collect those someplace so we can compare them
+*** Can we share more of the source of what goes in besides what goes into kernel
+** Stefano:
+*** Agree.  Maybe we can't get to 1 place, but can we at least get to 2 places (everything not Linux)
+*** Many projects have their DT definitions
+*** Linux is the largest project, which makes it the default
+*** Rob involved with both Linux & spec
+*** QEMU, Zephyr, OP-TEE, TF, U-Boot has own bindings
+** Loic:
+*** Have been discussing w/ Arm, Rob
+*** Superset repo that could be reference to populate the other
+** Rob:
+*** It's not Linux bindings, it's DT bindings hosted in Linux tree.  Used on U-Boot, BSD.
+*** We have stripped down tree that is filtered out from kernel tree.  Would take patches against that tree, but haven't gotten any patches.  
+*** For common bindings, we're trying to host DT schemas
+*** Lives on kernel.org, work started to move it to devicetree-org but it fizzled.  
+*** Ian Campbell has a machine that runs a script, but he's not active, so would be good if we could move to someone active.  Main issue is it's signed with his key.
+** Stefano: If TF or Xen was introducing a binding that is not meant to be parsed by Linux?
+** Rob: I will accept those, doesn't have to be for Linux.
+** Loic: ST has already pushed some TF-A & _ to common bindings
+** Bill: If we added some extra DT source that goes to this tree, the synchronizations script wouldn't delete it?
+** Rob: Would transform the patch to apply it to the Linux tree for bindings.
+** Bill: If we put non-synchronized stuff in its own directory, could adjust the script to not touch that.
+** Stefano: Maybe need to do better at reaching out to the different communities
+* Tomas: Summary
+** We need to make Lopper a little easier to get started with, without directly talking to Bruce
+** Baremetal: We should see if there are synergies. Xilinx use case: Trying to minimize change to the drivers, but should be similar to other RTOS & baremetal
+** More to discuss: Where is the true source for all this? If it's Linux, where does CPU cluster for the other cores live?  How to create a System DT out of that?  What if DT is only baremetal, no Linux?
+
+
 = 2022-04-26 = 
 ==  Attended ==
 * Ayan Kumar Halder
