@@ -2,6 +2,77 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-05-05 =
+Bill Mills (Linaro)
+Mathieu Poirier (Linaro)
+Tanmay Shah (AMD/Xilinx)
+Tammy Leino (Mentor/Siemens)
+Ben Levinsky (AMD/Xilinx)
+Arnaud Pouliquen (ST)
+Ed Mooring (Independent)
+Segei Korneichuk (AMD/Xilinx)
+
+== rpmsg restart ==
+* BL: customer wants to re-establish the remoteproc
+** Linux crashes and want R5 to stay alive
+** What to do when Linux comes up again 
+*** Xilinx remoteproc does not re-init on queue, need to relook at 
+* AP: ST rproc does this, take a look at that
+== Kernel ==
+* MP: Looking at Arnaud set destination address 20 lines
+* MP: done with most easy ones
+* MP: still leaves harder ones like:
+** Pang's support for attach then crash what to do
+** Fix DMA leak when remoteproc is going down
+* MP: Xilinx remoteproc, Suggest V5 for address Rob's comments
+== openamp lib ==
+* AP: Release is done, looking at pending PR
+** Split RX buffer & rings and TX Buffer & rings areas
+** Each side needs to know the state
+** use case is not Linux
+* AP: remove check of device status
+== Other topics ==
+* AP: no update on flowctrl
+** 20 line patch to set destination is alternative to full flow control
+== R5 attach/detach ==
+* Ben wants pointers to the ST code on both 
+== AP ==
+* added Ben to PR at openamp
+== Tanmay ==
+* back compatibility at source level and wire level?
+** BM: per TSC, back compat are wire level (once upstream).  Any exception needs TSC approval.
+** EM: source level is 2 years back
+
+= 2022-04-21 =
+Bill Mills (Linaro)
+Mathieu Poirier (Linaro)
+Tammy Leino (Mentor/Siemens)
+Ben Levinsky (Xilinx)
+Arnaud Pouliquen (ST)
+Ed Mooring (Independent)
+Segei Korneichuk (AMD/Xilinx)
+
+== Kernel ==
+* MP: cleared most of the backlog, left 
+** AP: set dest address on first message rx
+*** maybe wait on flow control patches coming
+** Pang: support for self recovery
+** Mediatek: AngeloGioacchino Del Regno, Fix circular locking dependency
+*** Still trying to figure out / verify the issue
+** Hangyu Hua fixing double free 
+== openamp lib ==
+* AP: approaching release, some pull request still pending
+** EM: objectionable terms, #defines, cmake options etc
+** TL: split child memories
+*** support for suspending one side of the conversation
+*** probably RTOS to RTOS only feature
+* TL: asking what to do with legacy NS feature bit negotiation
+* AP: zero copy issue
+* TL: Assert vs error propagation has similar issue 
+== flow control for virtio ==
+* AP: presentation https://drive.google.com/file/d/1CLU3ybI3oSBGvor18AQ-HOzOJ2nOppEb/view?usp=sharing
+== rpmsg restart ==
+* ran out of time
 
 = 2022-04-07 =
 Bill Mills (Linaro)
