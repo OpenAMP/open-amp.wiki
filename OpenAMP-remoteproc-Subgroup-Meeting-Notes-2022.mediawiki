@@ -2,6 +2,35 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-05-19 =
+Bill Mills (Linaro)
+Tanmay Shah (Xilinx)
+Tammy Leino (Mentor/Siemens)
+Ben Levinsky (Xilinx)
+Segei Korneichuk (AMD/Xilinx)
+
+== Kernel ==
+* Mathieu could not attend today so we will skip kernel topics
+== openamp lib ==
+* AP: Interest in virtio from multiple parties
+** Dan has responded w/ pointers to his previous work
+** Dan is expected 
+* AP: VDEV status
+** Ben has ok'ed
+** BM:Does this violate the spec?
+*** OK to skip checks if no new kick from host
+*** I would like to hold off until we know if this follows the spec or not
+* AP: remote end point disconnect call rpmsg-dev not just EP callback
+** Custom rpmsg device
+== rpmsg restart ==
+* Crash & Recovery
+** BM: the kernmel cleans up after remote crash 
+*** does the library support this also?
+*** A lot depends of the library user but 
+== flow control for virtio ==
+* AP: will push flow-control work, RFC to kernel and PR to openamp
+** will depend on QC patches that are pending
+
 = 2022-05-05 =
 Bill Mills (Linaro)
 Mathieu Poirier (Linaro)
