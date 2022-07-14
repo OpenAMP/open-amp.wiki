@@ -2,6 +2,86 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-06-30 =
+Bill Mills (Linaro)
+Mathieu Poirier (Linaro)
+Tanmay Shah (Xilinx)
+Tammy Leino (Mentor/Siemens)
+Ben Levinsky (Xilinx)
+Arnaud Pouliquen (ST)
+Suman Anna (TI)
+Ed Mooring (Independent)
+Hari Nagalla (TI)
+Segei Korneichuk (AMD/Xilinx)
+Loic Pallardy (ST)
+
+== Kernel ==
+[PATCH v2 0/3] remoteproc: pru: Enable PRU cores on K3 AM62x SoCs (June 02, Kishon)
+[PATCH v6 0/4] remoteproc: restructure the remoteproc VirtIO device (June 3rd, Arnaud)
+[PATCH v5 0/6] Introduce PRU remoteproc consumer API (June 6th, Puranjay)
+[PATCH v2 0/9] Add support for MT8195 SCP 2nd core (June 8th, Tinghan)
+[PATCH 0/2] Introduce helpers for carveout management (June 10th, Chris Lew)
+- Looking for people to review this one.
+[PATCH v11 00/40] virtio pci support VIRTIO_F_RING_RESET (June 29th, Xuan Zhuo)
+
+https://lore.kernel.org/lkml/20220608171334.730739-1-apatel@ventanamicro.com/t/
+
+Status emails:
+OK for everyone?
+
+== general openamp lib ==
+EM: AP added mmio stuff on virtio-mmio
+EM: AP Flow control 
+EM: AP recycle buffers
+    Pending Buffers when endpoint is destroyed
+    Host: just clean up in descriptor table
+    Device: 
+    Busy status: reserved field points to descriptor idx
+AP: virtio memory buffer 
+
+
+= 2022-06-02 =
+x Bill Mills (Linaro)
+x Mathieu Poirier (Linaro)
+x Tanmay Shah (Xilinx)
+x Tammy Leino (Mentor/Siemens)
+x Ben Levinsky (Xilinx)
+x Arnaud Pouliquen (ST)
+x Suman Anna (TI)
+x Ed Mooring (Independent)
+x Hari Nagalla (TI)
+x Segei Korneichuk (AMD/Xilinx)
+x Loic Pallardy (ST)
+
+== Kernel ==
+* MP: back to patch review cycle
+** Pang's patch set, what to do after crash
+** Arnaud's virtio restructure, maybe wait until other work is done?
+*** 1st step toward making it a platform device then declare in DT
+*** MP: also fixes the DMA api usage to be more clean
+** TI PRU consume API
+** Xilinx remoteproc v7
+== general openamp lib ==
+AP: no big work except virtio-exp and flow control
+TL: Petalinux 2019.2/1 remoteproc.h has different struct in trace resource
+TL: endpt problem was running out of memory
+== virtio-exp ==
+AP: virtio-exp what is the policy
+BM: lets follow the coding standards from the start in the future
+BM: This branch should be continous history
+AP: Will accpet Dan's PR
+EM: OK for me
+== flow control for virtio ==
+AP: Don't really like the last patch
+AP: Other features, aligned with 
+BM: Do we need a feature bit?
+AP: 
+BM: NAK what you don't like
+AP: control ept as name
+== rpmsg restart ==
+AP: How to move forward on virtio?
+move meeting and 3 people
+
 = 2022-05-19 =
 Bill Mills (Linaro)
 Tanmay Shah (Xilinx)
