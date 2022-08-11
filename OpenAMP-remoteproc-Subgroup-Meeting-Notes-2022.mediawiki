@@ -2,27 +2,54 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
-= 2022-06-30 =
-Bill Mills (Linaro)
-Mathieu Poirier (Linaro)
-Tanmay Shah (Xilinx)
-Tammy Leino (Mentor/Siemens)
-Ben Levinsky (Xilinx)
-Arnaud Pouliquen (ST)
-Suman Anna (TI)
-Ed Mooring (Independent)
-Hari Nagalla (TI)
-Segei Korneichuk (AMD/Xilinx)
-Loic Pallardy (ST)
+= 2022-07-14 =
+* Bill Mills (Linaro)
+* Mathieu Poirier (Linaro)
+* Tanmay Shah (Xilinx)
+* Tammy Leino (Mentor/Siemens)
+* Ben Levinsky (Xilinx)
+* Arnaud Pouliquen (ST)
 
 == Kernel ==
-[PATCH v2 0/3] remoteproc: pru: Enable PRU cores on K3 AM62x SoCs (June 02, Kishon)
-[PATCH v6 0/4] remoteproc: restructure the remoteproc VirtIO device (June 3rd, Arnaud)
-[PATCH v5 0/6] Introduce PRU remoteproc consumer API (June 6th, Puranjay)
-[PATCH v2 0/9] Add support for MT8195 SCP 2nd core (June 8th, Tinghan)
-[PATCH 0/2] Introduce helpers for carveout management (June 10th, Chris Lew)
-- Looking for people to review this one.
-[PATCH v11 00/40] virtio pci support VIRTIO_F_RING_RESET (June 29th, Xuan Zhuo)
+* [PATCH v5 0/6] Introduce PRU remoteproc consumer API
+** MP: should finish this one soon
+* [PATCH 0/4] Introduction of rpmsg_rx_done
+** MP: Request Arnaud to look at this WRT flow control etc
+* [PATCH v2 0/9] Add support for MT8195 SCP 2nd core
+* [PATCH v9 0/6] Add Xilinx RPU subsystem support
+** MP: will get to this one this period
+* [PATCH v7 0/4] remoteproc: restructure the remoteproc VirtIO device
+** MP: may get to this one before next call
+* [PATCH 0/2] remoteproc: imx: add start up delay
+* [PATCH V4 0/6] remoteproc: imx_rproc: support i.MX8QM/QXP
+* Other
+** MP: Thanks to Arnaud for jumping into upstream virtio changes that have broken rpmsg
+== general openamp lib ==
+* MP: things are slowed slowed down for summer
+* TL: when does Xilinx update openamp lib from upstream
+** BL TS: at least 1 per year, 20XX.1
+
+= 2022-06-30 =
+* Bill Mills (Linaro)
+* Mathieu Poirier (Linaro)
+* Tanmay Shah (Xilinx)
+* Tammy Leino (Mentor/Siemens)
+* Ben Levinsky (Xilinx)
+* Arnaud Pouliquen (ST)
+* Suman Anna (TI)
+* Ed Mooring (Independent)
+* Hari Nagalla (TI)
+* Segei Korneichuk (AMD/Xilinx)
+* Loic Pallardy (ST)
+
+== Kernel ==
+* [PATCH v2 0/3] remoteproc: pru: Enable PRU cores on K3 AM62x SoCs (June 02, Kishon)
+* [PATCH v6 0/4] remoteproc: restructure the remoteproc VirtIO device (June 3rd, Arnaud)
+* [PATCH v5 0/6] Introduce PRU remoteproc consumer API (June 6th, Puranjay)
+* [PATCH v2 0/9] Add support for MT8195 SCP 2nd core (June 8th, Tinghan)
+* [PATCH 0/2] Introduce helpers for carveout management (June 10th, Chris Lew)
+** Looking for people to review this one.
+* [PATCH v11 00/40] virtio pci support VIRTIO_F_RING_RESET (June 29th, Xuan Zhuo)
 
 https://lore.kernel.org/lkml/20220608171334.730739-1-apatel@ventanamicro.com/t/
 
@@ -30,15 +57,14 @@ Status emails:
 OK for everyone?
 
 == general openamp lib ==
-EM: AP added mmio stuff on virtio-mmio
-EM: AP Flow control 
-EM: AP recycle buffers
-    Pending Buffers when endpoint is destroyed
-    Host: just clean up in descriptor table
-    Device: 
-    Busy status: reserved field points to descriptor idx
-AP: virtio memory buffer 
-
+* EM: AP added mmio stuff on virtio-mmio
+* EM: AP Flow control 
+* EM: AP recycle buffers
+** Pending Buffers when endpoint is destroyed
+** Host: just clean up in descriptor table
+** Device: 
+**Busy status: reserved field points to descriptor idx
+* AP: virtio memory buffer 
 
 = 2022-06-02 =
 x Bill Mills (Linaro)
