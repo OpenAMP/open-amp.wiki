@@ -4,6 +4,35 @@ The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
 = 2022-07-14 =
 * Bill Mills (Linaro)
+* Tanmay Shah (Xilinx)
+* Ben Levinsky (Xilinx)
+* Ed Mooring (Independent)
+
+== Kernel ==
+* Mathieu can not join today
+** His last patch queue update was on July 27 and is below
+** He reported at that time that the list is unlikely to change before Aug 15
+* [PATCH v2 0/9] Add support for MT8195 SCP 2nd core
+* [PATCH v9 0/6] Add Xilinx RPU subsystem support
+* [PATCH 0/2] remoteproc: imx: add start up delay
+* [PATCH V4 0/6] remoteproc: imx_rproc: support i.MX8QM/QXP
+* [PATCH v4 0/3] Add support for WASP SoC on AVM router boards
+== library ==
+* Arnaud is out, should be back next week
+* EM: Tammy and XXX have been submitting multiple PRs 
+** EM: Tammy's work is fixups for safety certifiablility coding standards
+** EM: May be related to host restart 
+* BL: Xilinx needs remoteproc & rpmsg in u-boot
+** BM: other people have remoteproc support, not sure about rpmsg
+* BL: remoteproc recovery from host failure, seems like some stuff may be missing
+** BM: should be a supported use case but would not be surprised is things were missing
+** BM: We need test cases for Host orderly shutdown and 
+** EM: Need arch approach
+* BL: upstream kernel rpmsg driver, how does it get activated?
+** BM: activated by name match on channel announcement, see tty_rpmsg.c line 216 or similar
+
+= 2022-07-14 =
+* Bill Mills (Linaro)
 * Mathieu Poirier (Linaro)
 * Tanmay Shah (Xilinx)
 * Tammy Leino (Mentor/Siemens)
