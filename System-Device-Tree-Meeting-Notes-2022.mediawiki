@@ -1,3 +1,95 @@
+= 2022-06-28 =
+
+== Attended ==
+* Arnaud Pouliquen
+* Bruce Ashfield
+* Francois Ozog
+* Lizhi Hou
+* Loic Pallardy
+* Mark Dapoz
+* Rob Herring
+* Stefano Stabellini
+* Tanmay Shah
+* Tomas Evensen
+* Nathalie Chan King Choy
+
+== Agenda ==
+* Update from ELC Lopper presentation
+* How to represent TCM in DT
+* PCI device tree node
+
+== Notes ==
+* [https://xilinx.zoom.us/rec/share/8IqqUxrNxj6TElt-Aj3NNY3LMJ8ssPIwYDyfDFqVQQoYk0cxR6oG1pKK6N7bguHy.eIDEyl8QGDtMriw0 Recording link]
+** Passcode: w+^F=6E9
+* Stefano & Bruce: Update from ELC Lopper presentation ([https://youtu.be/m8wh0pT_P-c video]) ([https://www.slideshare.net/StefanoStabellini/system-device-tree-and-lopper-concrete-examples-elc-na-2022 slides])
+** Using Lopper to generate partial DTs (see slide 8)
+*** Xen concept: Fragment of a DT (like DT of a domain, from before DT overlays) with some special Xen quirks (see slide 9).  
+*** Gets tricky for more complex devices with clocks, power domain, reset lines, etc. that depend on other things. (see slide 11)  Can take out power domain & reset line, but can't take out clock because Linux driver will fail the probe.  Need to provide proper description for clock & error-prone even for expert to do by hand.
+*** There is a generic part & a Xen-specific part.  For automation with Lopper: created a pipeline of assists to separate out Xen-specific parts (see slide 13, 14)
+** Bruce showed demo (see Zoom recording around t=9:00)
+*** Booted on QEMU Microblaze to show initial state
+*** First run: generated timer DTB from MPSoC boot DTS (some xen.passthrough properties required in the DTS)
+*** Second run: Started with MPSoC boot DTS, extracted ethernet device, picked up SMMU,  picked up ZynqMP firmware & all reference blocks, wrote ethernet partial DT & using image builder to generate U-Boot info
+*** Booted again with the generated DTs and showed the changes were successful
+** Wanted to be able to auto generate these subset configurations since ~10 yrs ago.  This is the first time that's been possible.
+** This work is pretty complete.  Nothing hard-coded.  Welcome ppl to try it out & report any problems.
+** Future work: Generate on target
+* Tanmay: How to represent Arm Cortex R5f Tightly Coupled Memory (TCM) in DT
+** Tanmay showed slides
+** Currently upstreaming R5 driver. Working on how to represent TCM in System DT.
+** TCM is a low-latency memory on Xilinx platforms.  Used by R5s.
+** Addresses in RPU lock-step view & RPU split view & Linux view may differ
+*** [https://docs.xilinx.com/v/u/en-US/ug1085-zynq-ultrascale-trm TCM address map is Table 4-5 in Xilinx UG1085 v2.2]
+** Current representation is non-standard & doesn't match w/ upstream guidelines.  Trying to redesign binding.
+** Have 2 proposals
+*** Proposal 1: Not sure if should use compatible string "mmio-sram" or Xilinx-specific, also b/c power domain, not sure if should use "mmio-sram"
+**** Stefano: Do other silicon vendors have TCM?
+***** Rob: Everyone has R5
+***** Tanmay: TI has TCM but they access it more like a register than SRAM
+**** Rob: Relatively minor issue for power domain, or do a new compatible
+**** Rob: Each TCM should probably be separate b/c have 4 different TCMs
+***** Tanmay: In lockstep, they are contiguous 256 KB region
+***** Rob: That's a SW problem.  You have 4 things b/c have 4 power domains.  If we allow power domains on MMIO-SRAM, should say only 1 power domain
+***** Tanmay: So would have 4 nodes and we don't care if split or lock-step. Would let SW figure out if it is contiguous or not.
+*** Proposal 2: Design just 1 node, each w/ own compatible.  At cluster level, define a property w/ that node.  Based on compatible, driver will assign correct node to each R5.
+**** Stefano: Think the compatible should be same in all the TCM nodes, whether mmio-sram or something else.  Compatible is supposed to identify the type of device - it's the same device, so would use same compatible string.
+*** Tanmay: Sounds like leaning toward Proposal 1 representation in System DT
+*** Tanmay: Node name should start with TCM, or memory, or something else?
+**** Rob: Probably SRAM, not sure if have standardized… whatever mmio-sram defines.
+** Stefano: What is ranges property under mmio-sram?
+*** Tanmay: Ranges translates APU address to RPU
+*** Stefano: That address translation is done at top w/ address mapping property.  Usually in node, usually ranges is used to translate children to parent address spaces for bus.
+*** Rob: mmio-sram can have child nodes if you sub-divide the SRAM.  Without child nodes, you don't need ranges.
+** Stefano: What is compatible for parent node? Tanmay put under TCM node, how to arrange? 
+*** Rob: Under some bus
+*** Stefano: Agree
+** Stefano: What are you trying to do with ranges under TCM node?
+*** Tanmay: Looking at global address view (APU view) in Table 4-5 of UG1085 v2.2, but R5 has different address
+*** Stefano: Under cluster, would cover w/ address map, not ranges property. Do you need to tell Linux the address of those?
+*** Tanmay: For binding purposes, think we should?
+*** Rob: Depends if you need the addresses
+*** Stefano: In the Linux DT, if you put TCM, then it should be the address seen by Linux.  Do you need the R5 DT to tell Linux the address from the R5 POV?  Probably not?
+*** Rob: Don't think so
+*** Arnaud: In ST, we use this approach to be able load the firmware in the co-processor.  We need translation to have equivalence in Linux address.  Not sure that you need to load something in TCM here.
+*** Tanmay: Translation of those addresses are hard-coded in driver.  Not sure if driver should take from DT, or if should hard-code translation in driver.
+*** Arnaud: ST has aliases that depend on which bus we are using to access the data.  For the same physical address, we can have 2 different addresses seen by the co-processor.  You can look at the STM32 MP1 DT.
+** Tanmay: Once the bindings are ready, will upstream bindings to Linux
+* Lizhi: PCI device tree node questions
+** Followed email thread with (sounds like Climate?), who has driver that needs PCIe DT node. Followed email thread.  Better to generate DT node for the parent devices
+** Question: May not be dynamically linked devices node to struct at runtime. Maybe have to generate DT node for all the PCIe devices instead of on parent?
+*** Rob: Not sure.  Want former case, but there may be issues with that.  Someone will have to experiment & figure out what the issues are.
+** Lizhi: Will work jointly with (sounds like Climate?) team & generate next patch
+** Rob: Issue w/ generating for all devices - there could be conflict w/ other devices if FW node from ACPI already
+** Lizhi: Would like to do that, but difficult to know which devices will need that before initialization.  When leaf driver is attached, it's too late to link the DT node to the parent device b/c the driver for the parent is already attached & linking to that node may change the behavior.  When parent driver is attached the __ is not.  When leaf driver is attached, it changes the parent struct device & that may confuse the parent device driver.
+** Rob: We're generating the data for the node based on the default b/c nothing there.  So, that shouldn't change behavior on parent node
+** Lizhi: If known vs. unknown do something different.  e.g. if remove driver & re-attach, it may confuse w/ different code paths being executed.
+** Rob: Potentially true.  Generally, you should only have bridge devices as parents.  Can easily audit what that expects or doesn't.
+** Lizhi: You are suggesting to dynamically link the new generated DT node to the bridge devices & do some special things if needed for the bridge?
+** Rob: Yes, it has to reflect the hierarchy, just question of if you have full hierarchy for every device or just the parent chain.
+** Lizhi: OK, will have to revisit dynamic w/ bridges.
+*Stefano: Next system DT call probably ~September b/c hard to get everyone together in July & Aug with ppl OOO
+
+
 = 2022-05-31 =
 == Recording ==
 * [https://xilinx.zoom.us/rec/share/77dpR96jzukTarv1t5JbdRTmPqQ_jQGGAK-f8OB2l8Lr__c0o2Nh-qNaUpGOWRoA.3kAvUHMnH_DUwkhI Recording link]
