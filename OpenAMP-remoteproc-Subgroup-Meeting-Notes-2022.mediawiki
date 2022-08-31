@@ -2,6 +2,67 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-08-25 =
+* Bill Mills (Linaro)
+* Mathieu Poirier (Linaro)
+* Tanmay Shah (Xilinx/AMD)
+* Ben Levinsky (Xilinx/AMD)
+* Ed Mooring (Independent)
+* Tammy Leino (Mentor/Siemens)
+* Arnaud Pouliquen (ST)
+
+== Kernel ==
+* Mathieu is back
+** His last patch queue update was Aug 25 and is the same as July 27
+** It has not updated since that time due to vacation and other duties
+* On Deck for this fortnight
+** [PATCH v2 0/9] Add support for MT8195 SCP 2nd core
+** [PATCH v9 0/6] Add Xilinx RPU subsystem support
+* others probably wont get to until next time
+** [PATCH 0/2] remoteproc: imx: add start up delay
+** [PATCH V4 0/6] remoteproc: imx_rproc: support i.MX8QM/QXP
+** [PATCH v4 0/3] Add support for WASP SoC on AVM router boards
+* rproc-next has been update to 6.0-rc2
+* AP: status of restructure patch set?
+** MP wants to apply this cycle
+** AP will send new version tomorrow
+** AP will Bjorn review again? MP will check, accept without if not
+== Library ==
+* AP: lots of pull req from Tammy and all/most look good
+* AP: two pull requests from GUIDINGLI
+** wait for buffer if empty
+*** today is a sleep, PR wants an op to do semaphore etc
+** allocate all buffers at init
+*** today host allocates as needed
+*** no protection today
+*** also can allocate more buffers than descriptors
+* AP: PR to store buffer until later
+== virtio work ==
+* AP: don't see any new pull requests
+* define virtio dev, 
+** look how ST does it for ETH HAL etc
+== rpmsg in U-boot ==
+* BM: when should polling happen? for how long?
+** U-boot does not poll in the background as far as I know
+** ex: network only responds to pings when running a network command
+** usb keyboard polls via the console's testc calls
+** usb gadget: only runs during dfu commands etc??? unsure of this one
+* would be possible to make an rpmsg command
+** simplest would be to TX to known numerical ports and expect one response
+** could add a rpmsg poll <N> command to poll for N ms
+** would allow Name announcements and async messages to be processed
+** could then TX to Named end points
+== Xilinx remoteproc patches ==
+* TS: can you review bindings?
+** have fixed the issue pointed out by Rob & Krzysztof
+* MP: I only accept DT patches that have been signed-off-by Rob etc
+** did Rob provide a conditional Signed-of-by?
+** If so then I will have to decide if your changes are small enough and faithful enough to his review to be accepted
+== rpmsg char ==
+* AP: WRT: rpmsg char to do control
+* AP: (something about arm64 config files?)
+* MP: send them again and I will push
+
 = 2022-08-11 =
 * Bill Mills (Linaro)
 * Tanmay Shah (Xilinx)
