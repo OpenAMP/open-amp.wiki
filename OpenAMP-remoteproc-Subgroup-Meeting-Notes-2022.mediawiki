@@ -17,7 +17,7 @@ The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 ** [PATCH V4 0/6] remoteproc: imx_rproc: support i.MX8QM/QXP
 ** [PATCH 0/2] remoteproc: imx: add start up delay
 ** [PATCH v4 0/3] Add support for WASP SoC on AVM router boards
-* Xilinx wants to implement attach/detach
+* Xilinx wants to implement attach/detach, how to find the resource table?
 ** TI just assumes firmware is loaded at first bank
 ** ST has DT properties that point to register bank that points to res table
 ** Xilinx will follow ST indirection model but with SRAM
