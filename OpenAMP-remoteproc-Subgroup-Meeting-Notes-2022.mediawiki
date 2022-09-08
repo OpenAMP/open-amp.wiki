@@ -2,6 +2,35 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-09-08 =
+* Bill Mills (Linaro)
+* Tanmay Shah (Xilinx/AMD)
+* Ben Levinsky (Xilinx/AMD)
+* Ed Mooring (Independent)
+* Arnaud Pouliquen (ST)
+* Tammy Leino (Mentor/Siemens)
+
+== Kernel ==
+* Mathieu could not attend today but he published his patch queue as of today
+** [PATCH v8 0/4] remoteproc: restructure the remoteproc VirtIO device
+*** rebase to next and repost, MP will accept if no objection or review from Bjorn
+** [PATCH V4 0/6] remoteproc: imx_rproc: support i.MX8QM/QXP
+** [PATCH 0/2] remoteproc: imx: add start up delay
+** [PATCH v4 0/3] Add support for WASP SoC on AVM router boards
+* Xilinx wants to implement attach/detach
+** TI just assumes firmware is loaded at first bank
+** ST has DT properties that point to register bank that points to res table
+** Xilinx will follow ST indirection model but with SRAM
+== library ==
+* AP: Pull request from AMD, adjust PMU (perf monitor) regions
+* AP: PR from GUIDINGLI, release buffer should kick the peer
+== CI ==
+* BM: getting close to kv260 in LAVA
+* BM: looking at adding ST -ev1 as well, mostly for Trusted Substrate POV
+** AP: I test openamp on both but Zephyr only tests on dk2
+* AP: mailbox is now broken upstream in zephyr
+** Linux -> Zephyr OK but not other way
+
 = 2022-08-25 =
 * Bill Mills (Linaro)
 * Mathieu Poirier (Linaro)
