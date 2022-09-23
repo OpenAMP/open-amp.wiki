@@ -2,6 +2,59 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-09-22 =
+* Bill Mills (Linaro)
+* Mathieu Poirier (Linaro)
+* Tanmay Shah (Xilinx/AMD)
+* Ed Mooring (Independent)
+* Tammy Leino (Mentor/Siemens)
+* Arnaud Pouliquen (ST)
+
+== Kernel ==
+* Merged
+** AP refactoring, all please retest with rproc-next
+* Patch Queue
+** [PATCH V7 0/2] remoteproc: support self recovery
+*** from Pang, Arnaud has looked at it
+** [PATCH v4] remoteproc: core: do pm relax when in RPROC_OFFLINE
+*** from Maria at Mediatek
+** [PATCH V5 0/6] remoteproc: imx_rproc: support i.MX8QM/QXP
+*** Might get to this one
+** [PATCH 0/2] remoteproc: imx: add start up delay
+** [PATCH v5 0/3] Add support for WASP SoC on AVM router boards
+** [PATCH V3 0/3] rpmsg signaling/flowcontrol patches (on hold)
+*** This is from Depak and he has sent new version of this (GLINK)
+*** MP has indicated Depak needs to look at what Arnaud has done for virtio also
+== library ==
+* EM: number of patches and PR
+* Return unused descriptors/buffers
+** Tammy & Arnaud have looked at this
+** Arnaud clarified that is holding on to both the desc & buffer as a pair
+*** desc & buffer use / return is NOT required to be in strict order
+*** the vring will be in order as normal
+*** (Virtio in-order use of descriptors feature is not assumed.)
+*** https://docs.oasis-open.org/virtio/virtio/v1.2/cs01/virtio-v1.2-cs01.html#x1-580009
+* AP: Library release at end of Oct, don't wait for your PRs
+== virtio work ==
+(nothing here.  See the system ref meeting.)
+== Linux Demo Apps ==
+* TS: We have Linux samples apps source code checked into meta-openamp.
+** This should be moved somewhere else
+* Where should this go:
+** Group discussed and concluded the following
+** Group: repo https://github.com/OpenAMP/openamp-system-reference
+** Dir: exmaples/linux/dir where dir is 1 per example app
+* TS: make or cmake
+** Group: just stay with Makefile
+* BM: Tanmay should fork both meta-openamp and openamp-system-reference
+** Get it working in your forks
+** send PRs for both
+** We will make sure to accept the sysref PR before the meta-openamp PR
+* BM: Aranud can you add yours as well?
+* AP: yes will do
+** https://github.com/arnopo/rpmsgexport
+
+
 = 2022-09-08 =
 * Bill Mills (Linaro)
 * Tanmay Shah (Xilinx/AMD)
