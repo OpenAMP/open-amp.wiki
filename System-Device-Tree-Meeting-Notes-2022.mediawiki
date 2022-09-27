@@ -1,3 +1,111 @@
+= 2022-09-27 =
+
+== Attended ==
+* Loic Pallardy 
+* Michal Orzel
+* Tony McDowell
+* Nathalie Chan King Choy
+* Stefano Stabellini
+* Bruce Ashfield
+* Rob Herring
+* Tanmay Shah
+* Tomas Evensen
+
+== Agenda ==
+* Tony intro
+* Tooling updates on System DT
+* Demo: Lopper to Xen-specific domains
+* Demo: Experimental GUI to define Xen domains
+
+== Notes ==
+* [https://xilinx.zoom.us/rec/share/VGS1c-ITm5R6067EGftwCKQj2RoMQLlvUhhIDKx9SfZ0dhoAHuwLYSxUYpPWh5S2.6NgKM4SzgZbxbhhC Recording link] 
+** Passcode: 1S$ju78?
+** Please download to catch up sooner than later, before the recording expires
+* Tony intro
+** When at Xilinx was evangelizing what became System DT. Now SW architect & head of OSPO at Rapid Silicon.
+** Rapid Silicon to standardize on System DT
+** Devices not as complex as Xilinx devices.  
+** Interested in the tooling topic: We have TCL-based back-end.  Want to have a TCL API that can generate SDT.  Wondering if TCL API can be standardized in the community?
+** Tomas: TCL still a standard in EDA world.  Legacy-Xilinx System SW team at AMD working towards more Python.  See Python interfaces being the future.
+** Tony: We integrate with F4PGA in back-end, which is Python-driven flow.  OK with standardizing on Python too.
+* Stefano: Making progress w/ System DT adoption internally. Domain as seen from the FW at system MPU level
+** Vivado getting to understand this better
+** Will get written out as System DT domains
+* Bruce: Lopper update
+** Plans for validation & working w/ existing schema.
+** Core of Lopper relatively unchanged thru summer
+** More sample assists
+*** DT extracted & manipulated for Xen device pass-through to really simplify that flow
+*** Looking for more use cases where we can write more plug-in/assists b/c will influence future work in core APIs
+* Demo: Lopper to Xen-specific domains
+** Stefano
+*** Problem: How to extract from DT a subset of the DT with only the devices you want to assign to that domain?
+*** Tricky: Clock dependencies & hierarchy
+*** Basic demo in June
+*** Now have a better pipeline: allows user to specify single device name & rest is done under the hood (dependencies, extracting DT, presenting to guest).  Previously was manual & error prone process.
+*** First time something like this can be automatable
+** Michal
+*** There are lots of options that are fixed for a board.  So, can re-use complex Lopper command line set of options for that board -> automation
+*** Imagebuilder config file adds 2 options for Lopper integration: LOPPER_PATH, DOMU_PASSTHROUGH_PATHS.  
+*** With these 2 commands, Can call imagebuilder uboot-script-gen to generate the passthrough DT for the guest
+*** LOPPER_CMD would allow to include/exclude certain options
+** Stefano: Can you show us what the command line would be? 
+*** Lopper is platform-generic & doesn't have Xen-specific knowledge
+*** Want to pull in clock hierarchy, but not necessarily other hierarchies (e.g. reset line & power domain hierarchy aren't needed)
+** Michal showed the LOPPER_CMD in the script for what to exclude in the "extract" assist.  Assist "extract-xen" provides the Xen-specific info.
+** Stefano: Still a little hard coded.  If you wanted to run for another silicon vendor, would require a few tweaks.
+** Tony: We are based on RISC-V & rest from multiple other IP vendors. How generic?
+** Stefano: -i zynqmp-firmware is Xilinx-specific, but the rest of the LOPPER_CMD is generic
+* Demo: Experimental GUI for Xen to define Xen domains.  Early demo, but not ready to release to open source yet.
+** Stefano: 
+*** Shows how System DT helps user to better understand.  
+*** Outputs in System DT YAML format.  Was useful exercise b/c figured out lots of options that were missing from the spec.  Would like to make spec richer & more comprehensive going forward.
+*** Imagebuilder output is easiest way to test it. Eventually would use YAML in full System DT flow.
+** Michal showed UI Configurator, which helps ppl who are not so familiar with Xen to avoid manual typing error-prone steps
+** Michal
+*** Xen binary, Linux, ramdisk, Linux DT
+*** Output of application is imagebuilder config file, which we'd use to generate proper u-boot script like in previous demo
+*** Gives some overview & organizes the config options and provides some helper text
+** Tony: Does it sanity check for valid option combos
+** Michal: 
+*** Choose kernel files from your system. For memory & VCPU, it will calculate how much remaining memory & VCPU to present to the user to choose.
+*** Device selection not fully working yet
+** Stefano: DOMU page will allow to select devices & will take away from the default assignment in DOM0.  Then will go in output imagebuilder configuration & Lopper can do the rest.
+** Stefano: 
+*** Disclaimer: YAML output is still very early alpha.
+*** New property: kernel-path is not in spec yet.
+*** Spec has way to specify CPUs that are fully assigned, but can have more VCPUs than CPUs.  VCPU need to clean up
+*** Enabled devices are listed
+** Tony: Will it support full paths, relative paths?
+** Michal: Need to fix to output full paths
+** Stefano: 
+*** Will need to clarify if relative path works by intention or by accident :)
+*** Want YAML format to become fully spec compliant so that other tools or humans could modify it.
+*** How conversion of DT was done
+**** Discussed whether to use DTC or not. The other team decided to do in Javascript b/c their tool works on Mac & Linux.  Adding DTC to Windows build is not easy.  JSON is native format to Javascript.  Took a few iterations, but pretty aligned to DTC.  Alpha quality.
+**** DTS -> JSON (subset of YAML)
+** Rob: DT schema moved away from using YAML encoding for DT data.  Now it's internal Python representation, which is similar (key-value pairs, dicts, lists).  Reason was to be able to validate DTBs when we don’t have the source.  Adding anything to DTC to have better YAML output from DTB input was rejected by David.  Now, we decode all the data using the schema itself b/c will have typed info for every property.
+** Stefano: Still have YAML output for DTC, but not schema?
+** Rob: 
+*** Not using YAML output any more.  It's still there, but bit-rotting.  David would be happy if we removed it from DTC.
+*** Numbers are floating point, so you can't represent all 64-bit integers.  Workaround is to represent as a string.  Think JSON has similar limitation.
+** Stefano: JSON was easier for Javascript implementation.  They did have to move all the #s to strings.
+* Loic: In June, showed some work: Transform DTS in C structure based on bindings described in YAML
+** Can share the GitHub repo.  Internally, cleaning up the development.
+** Complete library to load the bindings & Python representation
+** Can transform
+** Also manages optional properties for the different structures that are generated
+** Could be handled by any baremetal or RTOS environment.  
+** Will use for TF-M configuration.  When we have Zephyr + TF-M, would like to have DT everywhere.  Want to have correct C struct & same for MCU boot.  Zephyr already has a way to translate into structures.  Want to have System DT & generate the different config files.  Prototyping with System DT.  Have Lopper plugins that  translate.
+** Would be nice if others can test & see if it can meet your needs
+** Stefano: Very interesting
+* Loic: Discussion on mailing list about properties for equivalent of firewall - firewall phandle or OTP node phandle to access device according to configurations.  Didn't see any new proposal on list.  Think NXP & others interested in same properties we discussed years ago. What's the status?
+** Rob: Main issue has been coming up with a name. Initial proposal was domain, which can mean anything. Next proposal was device property which was very generic.
+** Loic: If want to change access rights at probe __.  OK if it is in DT or in driver.  Need to find better name. May be interesting to Stefano's firewall proposal.
+** Stefano: Aware of the thread, but haven't had a chance to look into it.  Likely interesting.
+* Stefano: Will have at least 1 more System DT call before end of year. Reach out if you have topics earlier.
+
+
 = 2022-06-28 =
 
 == Attended ==
