@@ -2,6 +2,51 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-10-06 =
+
+== Attendees: ==
+* Mathieu Poirier (Linaro)
+* Bill Mills (Linaro)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Independent)
+* Tanmay Shah (AMD Xilinx)
+* Tammy Leino (Siemens)
+
+== Kernel Update ==
+* ready to push when 6.1-rc2 gets released
+** [PATCH v2] remoteproc: imx_dsp_rproc: Add mutex protection for workqueue 
+* on the review list
+*** MP: does this happen on ST? probibly not because of interrupt
+*** AP: ST board did have this problem at least once, we will need a similar patch
+*** We used virtio I2C and had a similar issue, will need a different solution
+** [PATCH v4] remoteproc: core: do pm relax when in RPROC_OFFLINE
+** [PATCH V6 0/7] remoteproc: imx_rproc: support i.MX8QM/QXP
+** [PATCH v5 0/3] Add support for WASP SoC on AVM router boards
+** [PATCH v3 00/11] Add support for MT8195 SCP 2nd core
+** [PATCH V3 0/3] rpmsg signaling/flowcontrol patches
+* Other
+** [PATCH v5 0/6] Introduce PRU remoteproc consumer API
+*** Discussion still going on
+* Tanmay & MP: Module tag says GPL, SPDX says GPLv2
+** Was correct as is.  checkpatch has new logic to enforce this.
+== Library: ==
+* AP: Oct 16 code freeze
+* libmetal Xilinx R5 support, find node in list
+* update catch management on Zephyr
+* new API to check address is OK for IO range
+* 3 PRs from Tammy for robust
+* Tammy: One open-amp depends on libmetal PR
+== Other items ==
+* Webinar: Dec or Nov?
+** BM: I meant to talk about this yesterday but forgot
+** Tomas has suggested moving to December to have a better chance to get System DT demo in
+** No objection to December from this group
+** AP would prefer it.  
+** All vowed not to slow down :)
+** BM: send email to system-ref list
+* Discussion about getting --ff-only PR merge requests on github
+** Not really conclusive, will have to experiment
+
 = 2022-09-22 =
 * Bill Mills (Linaro)
 * Mathieu Poirier (Linaro)
