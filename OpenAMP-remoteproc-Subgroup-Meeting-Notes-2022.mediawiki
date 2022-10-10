@@ -46,6 +46,10 @@ The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 ** BM: send email to system-ref list
 * Discussion about getting --ff-only PR merge requests on github
 ** Not really conclusive, will have to experiment
+** Update: no way to do it in GUI 
+** you CAN do it on the command line locally and push to target branch
+** github will close the PR as long as the SHAs match (the PR would have been ff)
+** If the PR needs to be rebased, do that and update the PR before pushing to target branch
 
 = 2022-09-22 =
 * Bill Mills (Linaro)
