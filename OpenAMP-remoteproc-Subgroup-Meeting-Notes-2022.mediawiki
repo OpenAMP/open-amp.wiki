@@ -2,6 +2,137 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-12-01 =
+== Attendees: ==
+* Bill Mills (Linaro)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Independent)
+* Tanmay Shah (AMD Xilinx)
+* Ben Levinsky (AMD Xilinx)
+
+== General Discussion ==
+* BM: No Mathieu today
+* TS: adding nodes for rpmsg in user space
+** BM: good to have a test for that
+** AP: can use posix to posix for testing
+** Readme file of OpenAMP describes how to do this
+* BM: Good to have a real use case for rpmsg in user space as we carry a lot of overhead to enable it
+** BM: libmetal is kind of heavy to support Linux User space
+** AP: libmetal-lite would be good for non Linux US mode
+* TS: should we move demos to openamp-system-reference?
+** BM: should we move specific platform support to openamp-system-reference?
+** BM & AP: needs to be a collective project decision
+* AP & EM: Discuss upcoming 22.10.1 release
+
+
+= 2022-11-17 =
+== Attendees: ==
+* Mathieu Poirier (Linaro) (2nd half)
+* Bill Mills (Linaro)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Independent)
+* Tanmay Shah (AMD Xilinx)
+- Tammy Leino (Siemens)
+* Ben Levinsky (AMD Xilinx)
+
+== Library  ==
+* meta-openamp needs 2022.10 
+* Need to do more repos in 2023.04 release
+* Double declaration under specific conditions
+  AP propose 2022.10.1
+* Openamp has not been updated in Zephyr (3.2->2022.04)
+  * ipc services wrapper on top of openamp
+  * other providers: mailbox+shmem (Nordic)
+* AN541 (Dual m33)
+  * open-amp remoteproc test
+* Zephyr on MP1 A core
+
+== Kernel Update ==
+* Tanmay's remoteproc looks good, just need ack from Michael and DT
+* TI has two competing patch set
+  * v9 PRU 
+* Ben's RFC have not had time to look at it
+  * Target next meeting for discussion
+* Ben: 
+  * if driver that has multiple remotes 
+    platform probe instead rproc_alloc per child device r5 core nodes
+       rproc-core assumes 1:1, does not work for multi instance
+       rproc_get & rpeoc_put 
+  * need to call get proc by handle, not activated by sysfs
+
+= 2022-11-04 =
+== Attendees: ==
+* Mathieu Poirier (Linaro)
+* Bill Mills (Linaro)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Independent)
+* Tanmay Shah (AMD Xilinx)
+* Tammy Leino (Siemens)
+* Ben Levinsky (AMD Xilinx)
+
+== Kernel Update ==
+* PM relax lots of 
+* AVM router was easy, did not get feedback
+* Xilinx RPU, new patch set should be the good one
+
+Up next but probably wont have time
+* [PATCH v6 0/6] Introduce PRU remoteproc consumer API
+flow control
+* Bjorn agrees with Arnaud review of Deepak
+* Proceed with core API but hold off on wire protocol part
+* 2 patches from iMX8, not happy with 
+== Library: ==
+* AP: test fails with new Version 
+* Is not actually the lib, it is the iteration associated with notifyID
+* Xilinx passes resource table 0 notify ID == 1st vring
+* ST does not use remote proc resource table
+* There is no guarantee that Linux has updated the resource table
+* libopenamp should check the vring status before doing anything
+* Add Release note not a new version of the lib
+== Other items ==
+* Ben's email:
+https://lists.openampproject.org/archives/list/openamp-rp@lists.openampproject.org/thread/GF5JQX3OPFB6RX5O3LDUAQEGRL4ABHXN/
+** Ben to send RFC with real patch for remoteproc code and at least p-code for probe context in using dev
+** Ben look at AP suggesting with DT structure
+** Arnaud thinks this might be useful any way
+** 6.1 has some of this but there is more.
+** AP's step2: https://github.com/arnopo/linux/tree/step2-virtio-in-DT
+
+= 2022-10-20 =
+
+== Attendees: ==
+* Mathieu Poirier (Linaro)
+* Bill Mills (Linaro)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Independent)
+* Tanmay Shah (AMD Xilinx)
+* Tammy Leino (Siemens)
+
+== Kernel Update ==
+* Spent a lot of time on imxQ and pm relax patch
+** Want 2nd opnion from Arnaud on pm relax
+* [PATCH v5 0/3] Add support for WASP SoC on AVM router boards
+** Probibly won't get to these in next 2 weeks
+* [PATCH v3 00/11] Add support for MT8195 SCP 2nd core
+* [PATCH v10 0/6] Add Xilinx RPU subsystem support
+* [PATCH v6 0/6] Introduce PRU remoteproc consumer API
+* [PATCH V3 0/3] rpmsg signaling/flowcontrol patches
+** Waiting for new patch series V from QC author
+** Name announce does not match dev id in Linux, maybe it should use a reserved port number
+== Library: ==
+* EM: Freeze time done, execpeted one bug PR
+* EM & AP: each test on own boards
+** AP: ST MISRA lite, Zephyr, BM, freeRTOS, IDE, C++
+** EM: Baremetal Xilinx, Linux, try to do Linux Userspace but not able to
+** TS: Will try to get internal fix for common DT to support both kernel and user space
+** BM: any negative testing?  Is error path tested?
+** TS: any backcompatability testing? 2 years
+*** AP: policy and review, no mix and match testing Today, if there are issue they can be PRs
+* AP: Documentation, rpmsg spec, resource table 
+* TL: ok to defer libmetal PR
+* TL: have negative tests that could be integrated into something
+
+
 = 2022-10-06 =
 
 == Attendees: ==
