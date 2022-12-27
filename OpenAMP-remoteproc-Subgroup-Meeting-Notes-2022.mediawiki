@@ -2,6 +2,38 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2022-12-15 =
+
+== Attendees: ==
+* Mathieu Poirier (Linaro)
+* Bill Mills (Linaro)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Independent)
+* Ben Levinsky (AMD Xilinx)
+* Tammy Leino (Siemens)
+
+== Kernel Update ==
+* Signaling, new version from QC that should address Arnaud's comments
+* QC section header, Rodger has made comments
+* Mathieu has made a patch to address Ben's issue.
+* Tanmay's remote proc is queued for 6.2-rc1
+* AP: PM related patch, aka cpu relax
+** MP: kernel can cancel suspend 
+** MP: sent fix to Maria and she tested
+** MP: crash recovery is canceled if it occurs during suspend
+** AP: wants to notify rp that Linux is going to sleep
+== Library: ==
+* Released 2022.10.1
+* Doxygen PR
+* Fix doc docs
+* GH action & doxygen pub
+** Bill look at this
+* What clean-up do we want on the demos?
+** Want Zephyr on Zynqmp (hello world)
+** Want Virtio on on ST
+** Want tty on ZynqMP
+** CI-Builds vs ST-OSS
+
 = 2022-12-01 =
 == Attendees: ==
 * Bill Mills (Linaro)
