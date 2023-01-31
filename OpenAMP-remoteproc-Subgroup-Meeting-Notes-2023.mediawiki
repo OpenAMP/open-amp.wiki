@@ -1,0 +1,38 @@
+= Introduction =
+This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
+The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
+
+= 2023-01-26 =
+
+== Attendees: ==
+* Bill Mills (Linaro)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Independent)
+* Tanmay Shah (AMD Xilinx)
+* Ben Levinsky (AMD Xilinx)
+* Tammy Leino (Siemens)
+* (Mathieu had a conflict)
+
+
+== Kernel Update ==
+* Ben: GLINK seems to be simpler for init
+** Simplify rpmsg in constrained env
+** Want RPMGS over mailbox (payload fits into rpmsg)
+** AP: may want to look at my private RPMSG over UART
+*** https://github.com/arnopo?tab=projects&type=classic
+* AP: Virtio RPMSG interrupt for I2C
+** AP: tried to move rpmsg to interrupt context
+** Mailbox can call back in interrupt or in normal
+** AP: did choice based on Mailbox ID
+** Two RPMSG instances one for interrupt and one for normal
+** WAM: How does Vitio MMIO or PCI do this (assume interrupt context)
+** MMIO will need adaptation for mailbox notify
+* Mailbox is associated to one virtio
+* How do we demix the mailbox?
+* AP: remoteproc interrupt controller
+** BM: Maybe look at TI PRU INTC??
+
+== 2922-01-12 ==
+
+Meeting was hosted by Mathieu as Bill was still on vacation.
+No notes where taken as this is normally Bill's job.
