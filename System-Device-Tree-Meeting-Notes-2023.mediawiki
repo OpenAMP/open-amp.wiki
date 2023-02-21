@@ -32,7 +32,7 @@
 * Zephyr and System DT
 ** [https://xilinx.zoom.us/rec/play/GnE-A9MD8yFJoKZL0FN2DD_IqgcRiGWnxDwJYVAo8Pbwo_32hG5-8bKYtIfUTZV4NOJAZpa1ZOxbq76R.GdX_13xGYQusiwgd Recording]
 ** Passcode: @hsa0y1x
-** Marti's slides
+** [https://lists.openampproject.org/archives/list/system-dt@lists.openampproject.org/message/I7VXKPK3JWWGJOFPKQI4KSH6WYGRZSMG/attachment/4/20230221-system-dt-lopper-external.pdf Marti's slides]
 ** p.6 Differences in how Zephyr works vs others that use DT
 *** Green files go into DT scripts
 *** Can't count on host compiler on dev workstation
