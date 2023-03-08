@@ -10,7 +10,7 @@
 
 [[OpenAMP-remoteproc-Subgroup-Meeting-Notes-2023|OpenAMP remoteproc Subgroup Meeting Notes 2023]]
 
-[[OpenAMP-Application-Services-Sub-group-Meeting-Notes-2023|OpenAMP Application Services Sub-group Meeting Notes 2023]] (Delete??)
+[[OpenAMP-virtio-Subgroup-Meeting-Notes-2023|OpenAMP Virtio Meeting Notes 2023]]
 
 == 2022 ==
 [[TSC-Meeting-Notes-2022|OpenAMP Technical Steering Committee Meeting Notes for 2022]] 
