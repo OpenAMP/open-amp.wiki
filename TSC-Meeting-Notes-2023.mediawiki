@@ -27,6 +27,8 @@
 * Tomas to revisit topic of OpenAMP maintainership w/ Xilinx management
 
 == Notes ==
+* [https://xilinx.zoom.us/rec/share/xslXEdeHl1gAnl2opB9geCgua8yjx3XEOZ22wyKHMd0Wx3V-3FwyPbm5XzQLV42q.v_hrKzWTBIMB78iL Recording link]
+** Passcode: #D%a5Kz=
 * Bill: OpenAMP RP update
 ** Kernel upstreaming of Xilinx stuff is progressing well
 ** Discussing RPMsg over other types of transports besides virtio
