@@ -2,7 +2,7 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
-= 2023-02-23 =
+= 2023-03-09 =
 
 == Attendees: ==
 - Bill Mills (Linaro)
