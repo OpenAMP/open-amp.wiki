@@ -1,5 +1,10 @@
 = Introduction =
-This meeting covers AMP virtio with a focus on usage other than remoteproc and rp-message
+
+This meeting covers AMP virtio with a focus on usage other than remoteproc and rp-message.
+This is an invite only call for people actively working on this topic.
+If you would like to participate please join and send a message to the system reference mailing list.
+https://lists.openampproject.org/mailman3/lists/openamp-system-reference.lists.openampproject.org/
+
 The meeting cadence is every 2 weeks on Wednesdays 12:30 pm Eastern US time.
 
 = 2023-03-15 =
