@@ -1,3 +1,120 @@
 = Introduction =
 This meeting covers AMP virtio with a focus on usage other than remoteproc and rp-message
 The meeting cadence is every 2 weeks on Wednesdays 12:30 pm Eastern US time.
+
+= 2023-03-15 =
+
+== Attendees: ==
+* Bill Mills (Linaro)
+* Dan Milea (Wind River)
+* Felipe Neves (Linaro)
+* no: Arnaud Pouliquen (ST), (Timezone/Daylight savings time issue)
+
+== Topics for Today? ==
+* Call time
+* Availability for F2F work at Connect
+* Status of where we are
+* What needs to happen to get "upstream" on the RTOS side?
+** open-amp library
+** libmetal library
+** zephyr
+** (Linux side is a different topic and not the focus right now)
+* What are the "threads" and "chunks" of work?
+** Goal is to have chunks of work that are self contained and can be worked independently 
+
+== Call time ==
+* The meeting is at 12:30 Eastern US time every two weeks
+* US has already done daylight savings time 
+* So meeting is 16:30 UTC until fall
+* Meeting on March 29 will be after Europe has done DST so will be "normal" time
+
+== F2F at connect ==
+* Dan will land at airport ~ 2PM
+* Felipe will land early Tuesday morning but will be jet lagged
+* Bill arrives Monday morning and will be ready to go all day Tuesday
+* Arnaud will get in Monday afternoon?? 
+* Bill & Arnaud can work on something Tuesday 
+* Full Virtio topics are probably best saved for hacking rooms on Wed etc
+
+== Status ==
+* Everything on RTOS side shown in the December's demo is in OpenAMP exp-virto branches
+** libmetal, open-amp, zephyr-openamp-staging
+** see below for next level of detail
+* Host side is mostly in kvmtool-openamp-staging
+** Not discussed in call but Bill took a look later.  Se below.
+
+== Upstream at RTOS level ==
+* This was discussed but most of the point are captured in the work items.
+* libmetal
+** only patch is to directly carry the zephyr integration to make the manifest easier
+* open-amp
+** lots of stuff here
+** Dan believes most of Arnaud's objections were on the hypervisor-less mode
+*** we decided it would be good to focus on the "native" virtio support first.
+*** This can be tested with QEMU as the virtio device provider
+* zephyr-openamp-staging
+** too much stuff is in here and we need to move more of it to libs
+** the demo app is here also
+
+== Host side look (post call) ==
+* all this is in kvmtool-openamp-staging
+* In our fork the master branch and hvl-integration are equivalent right now
+* The mailbox driver for kick & notify for zynqmp is in ./user-mbox-rsld
+* Dan is using petalinux kernel v5.10
+* Instructions for building are here:
+** https://github.com/danmilea/hypervisorless_virtio_zcu102/blob/main/README.md
+* kvmtool-openamp-staging has:
+** 46 non-merge commits that are not in upstream
+** many of these patches appear to be about running vxworks in kvm, not HVL
+** newest common ancestor is 90b2d3adadf218dfc6bdfdfcefe269843360223c from Aug 10 2020
+* Note: kvmtool does not appear to have release tags
+** Ubuntu 22.04 apt install kvmtool reports a version of 0.20170904-1.1
+** This version was done by Linaro in 2017 and has had one update in 2020
+** This package is in the universe section
+
+== Work Threads and chunks ==
+
+* Get upstream at the RTOS level
+** Upstream existing virtio native support to open-amp & libmetal
+*** Can test with Zephyr and std QEMU A53
+** Move more stuff from zephyr to open-amp
+*** Helps with RTOS portability and reduces Zephyr upstreaming effort
+
+* Improve the Virtio APIs to improve features
+** Dan had to dumb down what he had in Zephyr in order to fit the OpenAMP APIs
+** Example: zero copy net
+** Improve the Virtio layer and API so that can be re-enabled
+
+* Work on improved HVL aka Vitio-MMIO AMP mode
+* Define method we think can go upstream to the OASIS virtio spec
+* implement both sides in library
+** Can work RTOS to RTOS with 2 QEMUs and ivshmem
+
+* Add another OS to prove portability
+** Prove OS portable by doing a bare-metal or FreeRTOS build
+
+* Add more virtio devices
+** Dan is interested in vsock
+** p9fs would need to hook into vfs.  
+*** Note: Zephyr DOES have a vfs layer: https://docs.zephyrproject.org/latest/services/file_system/index.html
+** Bill likes blk
+** Others include i2c, gpio, and scmi
+
+* Add support for virtio device side aka backends
+** Can focus on devices that are pretty symmetrical like console or net
+** Can test RTOS to RTOS with 2 QEMUs + IVSHMEM
+
+== Other RTOS work (added after the call) ==
+
+* Show how an external protocol can hook into the library
+** Things like gpu video and sound will probably never be part of the lib
+** Show how an external implementation can hook into the library
+** Use something simple to start with.  
+** Maybe SCMI and the SCP code base?
+
+== Other work (non-RTOS) ==
+
+* updated HVL demo Linux + RTOS
+** update demo kernel to 6.x
+** support other kicks than mailbox driver?
+** show co-existence of kernel level RPMsg and virtio-MMIO
