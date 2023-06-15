@@ -2,6 +2,162 @@
 This sub-group covers areas such as remoteproc, rp-message, virtio, big buffers, etc.
 The meeting cadence is every 2 weeks on Thursdays at 11 am Eastern US time.
 
+= 2023-06-01 =
+
+== Attendees: ==
+* Bill Mills (Linaro)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Independent)
+* Mathieu Poirier (Linaro)
+* Tanmay
+* Tammy
+
+== Kernel Update ==
+* MP: no update to list as still keeping up and queue is empty
+* MP: looking at Arnaud's patch to add a TEE mode to remoteproc
+* AP: Main focus is on OP-TEE support, then will look at kernel
+  https://lore.kernel.org/linux-remoteproc/fc7fcb92-dec6-413a-7b08-1083a444f6fc@foss.st.com/T/#maca0a1fc897aadd54c7deac432e11473fe970d1d
+* MP: also looking at tracepoint 
+  https://lore.kernel.org/linux-remoteproc/b4c67c0d-9881-3840-3b4f-3ed3bd56ede8@quicinc.com/T/#t
+* Buf size
+== Libraries ==
+* AP: PR check of virtio status #387
+* AP: OA PR #491 & LM # XX, zynqmp specific platform updates
+== RPMSG in U-boot ==
+* TS: Presentation
+** BM: Why limit to just one end point??
+** HN & AP: concern about vdev detach needed before kernel start
+** BM: How do we know detach happens before kernel start?
+*** TS: U-boot device model destroys drivers before kernel start, take care in there
+
+
+= 2023-05-18 =
+
+== Attendees: ==
+* Bill Mills (Linaro)
+* Jiafei Pan (NXP)
+* Ed Mooring (Independent)
+* Mathieu Poirier (Linaro)
+* Tanmay
+* Tammy
+* Sergei Kornei 
+
+== Kernel Update ==
+* MP: keeping up with queue, nothing pending so no email to list
+* TS: RPMSG is 512 bytes wants configurable
+* TS: Ok to 
+* ept reserved numbers
+* dynamic > 1024
+* < 128 reserve for standard usage
+* 128 to 1023 platform or app specific
+== Libraries ==
+* EM: release update has gone out, same level of pull requests etc
+* SK: Move "libmetal examples" to system reference
+** Platform support move to system reference
+** PR #231
+
+= 2023-04-20 =
+
+== Attendees: ==
+* Bill Mills (Linaro)
+* Jiafei Pan (NXP)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Independent)
+* Mathieu Poirier (Linaro)
+
+== Kernel Update ==
+* MP: Tanmay's get rproc devices for cluster
+** ping Bjorn, will look at it, still not reviewed
+** MP will give Bjorn until after that the v6.4 merge Window
+* rpmsg signaling/flowcontrol v6
+** Bjorn merged one already but it is working
+** There are 4 different V5 series! and 2 V6s
+** Need to see a clean v7 series
+* Feedback to MediaTek
+** follow the examples of TI and Xilinx
+** JP: Asked for the links:
+** Mediatek:
+** https://patchwork.kernel.org/project/linux-remoteproc/list/?series=734403
+** good examples:
+** https://elixir.bootlin.com/linux/v6.3-rc7/source/drivers/remoteproc/ti_k3_r5_remoteproc.c
+** https://elixir.bootlin.com/linux/v6.3-rc7/source/drivers/remoteproc/xlnx_r5_remoteproc.c
+* AP: Heads up to MP about authenticated firmware presentation
+* BM: Heads up to MP about AMP BOF
+== Libraries ==
+* open-amp PR 478 for doxygen
+* open-amp PR 469 use generated version_def.h
+* libmetal PR 234 fix CI for Zephyr (already merged)
+
+= 2023-04-06 =
+
+== Attendees: ==
+* Bill Mills (Linaro)
+* Mathieu Poirier (Linaro)
+* Arnaud Pouliquen (ST)
+* Ed Mooring (Independent)
+* Jiafei Pan (NXP)
+* Xiaobo Xie (NXP)
+* sergeik
+* Hari
+* Mingkai Hu (NXP)
+
+== Kernel Update ==
+* MP: update yesterday
+** TI PRU patch is only thing pending
+** Tanmay get-rproc patch
+** Arnaud 
+* JP: kernel 
+* JP: we use rpmsg-lite on RTOS side
+* JP: resource sharing peripherals
+* Invites to virtio call for NXP
+== Libraries Update ==
+* AP: Not a ton of activities
+* AP: fixes 
+* AP: 
+* SK: Trying to upstream some fixes 
+* JP: rpmsg on Zephyr on new platform
+** mostly in libmetal and app
+** call remoteproc vdev 
+* There is a PR for NXP platform for open-amp rpmsg
+* Jailhouse Linux + RTOS 
+* Zephyr RTOS + Linux 
+** Using HW partitioning for separation
+* AP: flow control
+* AP: secure side OP-TEE based remote proc image and resources
+** Optionally encrypt firmware
+** will load multiple images
+** Will effect U-boot, OP-TEE, and Linux kernel
+
+
+= 2023-03-23 =
+
+== Attendees: ==
+- Bill Mills (Linaro)
+- Tanmay Shah (AMD Xilinx)
+- Ben Levinsky (AMD Xilinx)
+- Tammy Leino (Siemens)
+- Ed Mooring (Independent)
+
+== Kernel Update ==
+* MP: no review queue update as it is empty right now
+* Sent patch to release device-nodes 
+** Still waiting for RENESAS
+* Looked at Tanmay's multi cluster rproc-get-by-handle
+** will clean up a bit
+* V5 PRU consumer review (will check for Rodger's review )
+** Tony Lingrine has already looked at everything and is happy
+* BL are there virtio tracers?
+** MP: no not today
+== Topics for Today? ==
+== Library: ==
+* Release in April, code freeze by April 15
+* TL will have the doc PRs ready
+* Arnaud tests on ST platforms
+** AP has check list
+** Bare-metal FreeRTOS Zephyr
+* EM testing is mostly virtual
+* Linux PC can test open-amp
+
 = 2023-03-09 =
 
 == Attendees: ==
