@@ -48,6 +48,8 @@ The meeting cadence is every 2 weeks on Wednesdays 12:30 pm Eastern US time.
 * This will enable rpmsg to work on Zephyr and Tanmay will get the demos to run
 ** [https://github.com/OpenAMP/openamp-system-reference/tree/main/examples/zephyr/rpmsg_multi_services openamp-system-reference rpmsg_multi_services]
 ** [https://github.com/OpenAMP/zephyr-openamp-staging/tree/main/samples/subsys/ipc/openamp_rsc_table zephyr openamp_rsc_table]
+* Bill will get Zephyr v3.4.0 on the zephyr-openamp-staging and Tanmay will rebase on that.
+** v3.4.0 has Felipe's initial support for KV260
 
 = 2023-03-15 =
 
