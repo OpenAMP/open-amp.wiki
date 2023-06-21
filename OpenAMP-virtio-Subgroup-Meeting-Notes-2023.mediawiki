@@ -80,6 +80,15 @@ Passcode: VV5*%^JU
 == Zoom recording ==
 [https://linaro-org.zoom.us/rec/share/VjN0XcFR38aVY7zaAivU9OSyzgEBlebaiSBttgWfbJf2Kody6Uz4lkICWKTrGJ26._2qyt2OvKl0Tw8Rd?startTime=1680107237000 Zoom link]
 Passcode: 2jT3$9x$ 
+== Topics ==
+* What are the big blockers for our work?
+* Review of the Work threads Bill created in the March 15 notes
+* We need to support at least Virtio 1.0
+** What changes do we expect
+** Endian is always LE in >= 1.0
+** Should we support packed mode?
+* Do we need to support [https://docs.oasis-open.org/virtio/virtio/v1.2/virtio-v1.2.html Virtio 1.2]?
+* What devices should we support / prioritize
 
 = 2023-03-15 =
 
