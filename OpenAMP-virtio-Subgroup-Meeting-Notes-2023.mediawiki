@@ -89,6 +89,19 @@ Passcode: 2jT3$9x$
 ** Should we support packed mode?
 * Do we need to support [https://docs.oasis-open.org/virtio/virtio/v1.2/virtio-v1.2.html Virtio 1.2]?
 * What devices should we support / prioritize
+== Bill's post call notes ==
+=== Native samples ===
+* samples/virtio/net/DHCP
+* samples/virtio/entropy
+* samples/virtio/serial/shell_poll
+* build with 
+   west build -p auto -b qemu_cortex_a53 samples/virtio/XXXXX
+* builds all of modules/open-amp and modules/libmetal
+* uses drivers/virtio/virtio-{mmio,rng,serial,net} as glue layer
+=== HVL sample ===
+** build with 
+   west build -p auto -b qemu_cortex_r5 samples/virtio/hvl_net_rng_reloc
+
 
 = 2023-03-15 =
 
