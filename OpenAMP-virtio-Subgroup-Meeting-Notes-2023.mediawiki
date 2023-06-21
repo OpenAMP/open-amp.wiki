@@ -8,20 +8,46 @@ https://lists.openampproject.org/mailman3/lists/openamp-system-reference.lists.o
 The meeting cadence is every 2 weeks on Wednesdays 12:30 pm Eastern US time.
 
 = 2023-06-21 =
+== Attendees: ==
+* Bill Mills (Linaro)
+* Arnaud Pouliquen (ST)
+* Dan Milea (Wind River)
+* Felipe Neves (Linaro)
+* Mathieu Poirier (Linaro)
+* Tanmay Shal (AMD Xilinx)
 
-== Links ==
-ST's I2C demo slide set:
-https://drive.google.com/file/d/1iI-ddDGzDS4pNuFiF7Z9I04iD0VfiWI1/view?usp=drive_link
+== ST virtio-mmio I2C prototype ==
+* M4 has physical I2C controler w/ bus and devices
+* M4 provides an I2C virtio-mmio controller device to Linux
+* M4 bridges the virtual I2C to the physical bus allowing Linux to access it as well
+* [https://drive.google.com/file/d/1iI-ddDGzDS4pNuFiF7Z9I04iD0VfiWI1/view?usp=drive_link ST's I2C demo slide set]
+* [https://github.com/Nicolas62x/zephyr_stm32mp1/tree/virtio_mmio_i2c Zephyr work] (new branch with only I2C virtio)
+* [https://github.com/Nicolas62x/linux/tree/I2C-demo Linux kernel work] (right now is mixed I2C over rpmsg AND over virtio-mmio)
 
-Zephyr work (new branch with only I2C virtio):
-https://github.com/Nicolas62x/zephyr_stm32mp1/tree/virtio_mmio_i2c
+== "Native" virtio for Open-amp and Zephyr ==
+* In our context, "Native" virtio is existing virtio without hypervisorless or AMP support.
+* Dan has isolated the work he did for native mode and created [https://github.com/OpenAMP/open-amp/pull/494 open-amp PR#494]
+* Another PRs also touches the virtio transport model [https://github.com/OpenAMP/open-amp/pull/489 PR#489]
+** 489 and 494 need to be resolved.  489 is not yet ready for merge as it breaks compatability.
+** Aranud will suggest a strategy/order for merge in the next day or two.
+* Independent but also virtio [https://github.com/OpenAMP/open-amp/pull/493 PR#493]
 
-Linux kernel work (mixed I2C over rpmsg AND over virtio-mmio)
-https://github.com/Nicolas62x/linux/tree/I2C-demo
+== Dual QEMU w/ ivshmem ==
+* Work is being done by Felipe Neves at Linaro
+* repo is here: [https://github.com/uLipe/zephyr-openamp-rpmsg-ivshmem uLipe/zephyr-openamp-rpmsg-ivshmem]
+** will redo this as a PR from openamp-system-reference repo
+* Demo use of ivshmem to connect two QEMU instances and use for OpenAMP test bed
+* Both QEMU's are Cortex-A53 as we need pci for ivshmem
+** hope to do QEMU enhancement to enable a simple memap version.  That will make use with MCU QEMU instances more natural and simpler.
+* Right now both QEMU's are running Zephyr
+** Technique works with Linux also but not tackling that yet
 
-Felipe's rpmsg over dual QEMU w/ ivshmem:
-https://github.com/uLipe/zephyr-openamp-rpmsg-ivshmem
-
+== KV260 Zephyr RPMSG ==
+* Tanmay has been working on a Zynqmp mailbox driver for Zephyr
+* Dan's Zephyr branch also had something for the mailbox
+* This will enable rpmsg to work on Zephyr and Tanmay will get the demos to run
+** [https://github.com/OpenAMP/openamp-system-reference/tree/main/examples/zephyr/rpmsg_multi_services openamp-system-reference rpmsg_multi_services]
+** [https://github.com/OpenAMP/zephyr-openamp-staging/tree/main/samples/subsys/ipc/openamp_rsc_table zephyr openamp_rsc_table]
 
 = 2023-03-15 =
 
