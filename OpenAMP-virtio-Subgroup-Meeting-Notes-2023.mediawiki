@@ -8,6 +8,7 @@ https://lists.openampproject.org/mailman3/lists/openamp-system-reference.lists.o
 The meeting cadence is every 2 weeks on Wednesdays 12:30 pm Eastern US time.
 
 = 2023-06-21 =
+
 == Links ==
 ST's I2C demo slide set:
 https://drive.google.com/file/d/1iI-ddDGzDS4pNuFiF7Z9I04iD0VfiWI1/view?usp=drive_link
@@ -20,22 +21,6 @@ https://github.com/Nicolas62x/linux/tree/I2C-demo
 
 Felipe's rpmsg over dual QEMU w/ ivshmem:
 https://github.com/uLipe/zephyr-openamp-rpmsg-ivshmem
-
-
-= 2023-03-XX =
-
-== Attendees: ==
-* Bill Mills (Linaro)
-* Dan Milea (Wind River)
-* Felipe Neves (Linaro)
-* no: Arnaud Pouliquen (ST), (Timezone/Daylight savings time issue)
-
-
-== Attendees: ==
-* Bill Mills (Linaro)
-* Dan Milea (Wind River)
-* Felipe Neves (Linaro)
-* no: Arnaud Pouliquen (ST), (Timezone/Daylight savings time issue)
 
 
 = 2023-03-15 =
