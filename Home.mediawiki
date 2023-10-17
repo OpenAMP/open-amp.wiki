@@ -7,7 +7,8 @@
 * The OpenAMP project home page: https://www.openampproject.org/
 * The OpenAMP documentation: https://openamp.readthedocs.io/en/latest/
 * OpenAMP mailing lists: https://lists.openampproject.org/mailman/listinfo
-** Note: Before getting the mailing lists, we used this [https://groups.google.com/forum/#!forum/open-amp Google Group].  The Google Group is only listed here for reference to older content.  Please use the mailing lists.
+** Note: Prior to 2020, we used this [https://groups.google.com/forum/#!forum/open-amp Google Group].  
+** The google group is no longer used and is listed here for reference to older content.
 
 == Meeting Notes ==
 [[Meeting-Notes|Meeting Notes]]
