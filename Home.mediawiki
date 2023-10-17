@@ -1,11 +1,14 @@
 = Welcome to the OpenAMP wiki! =
 
+This wiki is used for meeting notes and work in progress.
+Please see that main [[OpenAMP Docs|https://openamp.readthedocs.io/]] for anything else.
+
 == OpenAMP Overview ==
-[[OpenAMP-Overview|https://openamp.readthedocs.io/en/latest/openamp/overview.html]]
+[[OpenAMP Overview in Docs|https://openamp.readthedocs.io/en/latest/openamp/overview.html]]
 
 == OpenAMP links ==
 * The OpenAMP project home page: https://www.openampproject.org/
-* The OpenAMP documentation: https://openamp.readthedocs.io/en/latest/
+* The OpenAMP documentation: https://openamp.readthedocs.io/
 * OpenAMP mailing lists: https://lists.openampproject.org/mailman/listinfo
 ** Note: Prior to 2020, we used this [https://groups.google.com/forum/#!forum/open-amp Google Group].  
 ** The google group is no longer used and is listed here for reference to older content.
