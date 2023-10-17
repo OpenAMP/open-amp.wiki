@@ -9,9 +9,6 @@
 == Application Services ==
 * [https://github.com/OpenAMP/open-amp/wiki/Application-Services Application Services landing page]
 
-== Inclusive Language and Biased Terms ==
-* [https://github.com/OpenAMP/open-amp/wiki/Inclusive-Language-and-Biased-Terms Approved proposal]
-
 == OpenAMP CI ==
 * CI regression for every push request from OpenAMP repo
 * Enabling OpenAMP tests for different users to run on different platforms
