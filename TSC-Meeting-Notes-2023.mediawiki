@@ -1,3 +1,58 @@
+= 2023-11-20 =
+== Attended ==
+* Tomas, Bruce, Gokhan, Dan, Loic, Jiafei, Arnaud, Hari, Nathalie, Bill Mills, Tammy
+
+== Agenda ==
+* Had some folks missing from the accepts list
+* Updates:
+** Nathalie: Governance page: At Linaro Connect, Arnaud, Bill & Nathalie made updates so that it reflects what we actually do 
+** Bill: Did the October release of the libraries & meta-open-amp.  Rest of the project is trickling through (demo images, putting tag on docs)
+** AMP Virtio work is continuing, including normal Virtio as RTOS library.  -> Zephyr as guest w/ virtio devices
+** Tomas: Linaro member meeting 2 weeks ago talked about HPP/OpenAMP System Reference
+*** AMD thinks important to make things plug together - open source + proprietary
+*** Folks see lots of promise, but looking for proof (e.g. connect w/ SOAFEE, Xen using OpenAMP to connect multiple instances of Xen)
+*** Trying to push OpenAMP into other projects
+* Linux Plumbers: 
+** Unfortunately, Bruce and Tanmay had to leave before the System DT on the final day
+* Tomas: RISC-V
+** Are there others interested in OpenAMP on RISC-V?
+** AMD has just released Microblaze-V
+** AMD has joined RISE (similar to Linaro for RISC-V)
+** RISE moves a bit slower than Linaro (lower cost to join, so have less staff support than Linaro)
+* Documentation
+** Tammy & System Reference team made big improvements
+** Proposal for hiring a contractor to try out & improve the docs further
+** Bill: Michael from Bootlin does a lot of tech writing for Yocto Project & is main editor for man pages for Linux Kernel & glibc.  Bootlin probably cares about OpenAMP & would be good way to get Bootlin involved in project.
+** Tomas: Hoping to get more boards into System Reference, and put it into other projects so that it's more pervasive
+** Gokhan: We need to get new platform on & have collab on Cassini project w/ Linaro in 2024.  Will be looking at OpenAMP more in 2024.
+** Arnaud: Maybe we could have a survey to collect feedback & comments.  How to reach folks who aren't on the mailing lists - maybe via GitHub? (chicken & egg problem)
+** Jiafei: Technical docs written by developer.  Would be good to have professional author.
+** Arnaud: e.g. Architecture overview to have global view before digging into the code?
+** Jiafei: Need basic arch info in document & maybe pro author can provide re-wording to make more readable & help maintain website
+** Tomas: If we hire someone, what do we actually ask them to do?  If they're really good, we can give loose bounds "help new user get the big picture & then get started".  I'm thinking reducing starting cost for a new user.
+** Nathalie: For arch docs, need something that covers the gap between the elevator pitch deck and the technical docs
+** Tomas: How to move forward?  Wait for Arm & others to dig in first?
+** Gokhan: Don't wait for us, in case roadmaps change.
+** Bill: Should figure out size of engagement - content or size.  We know how much money we have & could look at how many hours that could buy us and is it worth it?  How many hours of work do we think it will take?
+** Nathalie: Also have the board sub-working group to look into if OpenAMP sponsors a conference
+** Tomas: Summary - no one is against it, but there are questions around scope & content & how much we can spend & if that is enough to do something meaningful.
+** Bill: 8 weeks, 40h/week, $150/h -> $48K for docs seems a lot.  5yrs ago, YP had a person half-time on the project for $100K, but YP has way more docs & components.
+** Tammy: Are we also thinking porting?  Is $200/h the going rate?
+** Bill: Could split into cleanup operation + 12 mo retainer.  Think it's between $100-$200/h
+** Tomas: Who are we trying to attract?  Want to get OpenAMP running on new architectures & new operating systems
+* Bill: RP call last week
+** Libmetal is big & over-designed for RTOS-only.  Would be good to keep what Linux user space needs, but have compile time flag to trim it down.  Could be a constrained enough job that it's something a contractor could look into.  That would likely be $40-50K range.
+** Tomas: Agree that part of the attraction is that OpenAMP is small & baremetal use case
+** Nathalie: Need to save $ for compute & storage as CI ramps
+** Bill: Backlog of ~$60K for one-time projects vs. the yearly income from members for ongoing
+** Tomas: Need something like a request for proposal (e.g. what could we get for $30K).  
+** Bill: Wrote an outline as an issue in libmetal for Compile-flag effort https://github.com/OpenAMP/libmetal/issues/278
+** Tomas: Who can volunteer for docs RFP scoping?
+*** Bill, TAmmy, Arnaud, Nathalie, Tomas
+*** Nathalie: Should reach out to Ed b/c was a tech writer in past life
+*** Arnaud: Can reach out to Felipe
+*** Gokhan: Have new team member who might be good - need to ask permission from his manager before volunteering him 
+
 = 2023-02-16 = 
 == Attended ==
 * Tanmay, Tammy, Tomas, Nathalie, Hari, Ed, Dan, Bill, Loic, Bruce, Nishanth, Stefano
