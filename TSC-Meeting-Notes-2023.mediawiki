@@ -3,6 +3,34 @@
 * Tomas, Bruce, Gokhan, Dan, Loic, Jiafei, Arnaud, Hari, Nathalie, Bill Mills, Tammy
 
 == Agenda ==
+* Updates:
+** Nathalie: Website Governance page updated
+** Bill: October release
+** Bill: AMP Virtio work
+** Tomas: Linaro member meeting
+* Anything interesting from Linux Plumbers?
+* Tomas: RISC-V and RISE
+* Discussion: Documentation - could engaging a contractor make sense?
+
+== Decisions/Conclusions ==
+* OpenAMP Governance on webpage now reflects what we actually do
+* October release of libraries & meta-open-amp is done, but some items remain (demo images, docs)
+* AMP Virtio work is continuing
+* OpenAMP has a lot of potential benefit to other projects if we can get them to adopt it
+* RISC-V: Would like them not to invent their own version of how to do AMP.  The TSC participants who went to RISC-V Summit unfortunately weren't able to join the call
+* Docs: 
+** It might be useful to hire a professional tech writer contractor to try out & improve the docs further.  No one was against the idea, but there are open questions. --> Spin up a small working group to discuss what RFP could look like (Bill, Tammy, Arnaud, Nathalie, Tomas + will ask Ed, Felipe & Arm guy)
+** Who are we trying to attract?  Want to get OpenAMP running on new architectures & new operating systems
+* Another candidate for how to use budget:
+** Libmetal is big & over-designed for RTOS-only.  Would be good to keep what Linux user space needs, but have compile time flag to trim it down. 
+** Bill: Wrote an outline as an issue in libmetal for Compile-flag effort https://github.com/OpenAMP/libmetal/issues/278
+
+ == Action items ==
+* Arnaud: Reach out to Felipe about if he has feedback on the OpenAMP docs
+* Gokhan: Reach out to manager about new team member who might be a candidate to give feedback on the docs
+* Nathalie: Schedule call with Bill, Tammy, Arnaud, Nathalie, Tomas & Ed about coming up with RFP for docs contractor
+
+== Notes ==
 * Had some folks missing from the accepts list
 * Updates:
 ** Nathalie: Governance page: At Linaro Connect, Arnaud, Bill & Nathalie made updates so that it reflects what we actually do 
