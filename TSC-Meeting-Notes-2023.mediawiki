@@ -25,7 +25,7 @@
 ** Libmetal is big & over-designed for RTOS-only.  Would be good to keep what Linux user space needs, but have compile time flag to trim it down. 
 ** Bill: Wrote an outline as an issue in libmetal for Compile-flag effort https://github.com/OpenAMP/libmetal/issues/278
 
- == Action items ==
+== Action items ==
 * Arnaud: Reach out to Felipe about if he has feedback on the OpenAMP docs
 * Gokhan: Reach out to manager about new team member who might be a candidate to give feedback on the docs
 * Nathalie: Schedule call with Bill, Tammy, Arnaud, Nathalie, Tomas & Ed about coming up with RFP for docs contractor
