@@ -1,0 +1,14 @@
+
+* M4 has physical I2C controler w/ bus and devices
+* Or M4 has simpler model of an I2C RAM in memory and does not use the real hardware I2C
+** This version is easier to demo and port
+* M4 provides an I2C virtio-mmio controller device to Linux
+* M4 bridges the virtual I2C to the physical bus allowing Linux to access it as well
+* [https://drive.google.com/file/d/1iI-ddDGzDS4pNuFiF7Z9I04iD0VfiWI1/view?usp=drive_link ST's I2C demo slide set]
+* [https://github.com/Nicolas62x/zephyr_stm32mp1/tree/virtio_mmio_i2c Zephyr work with full I2c bridge] (new branch with only I2C virtio)
+* [https://github.com/Nicolas62x/linux/tree/I2C-demo OLD Linux kernel work] (right now is mixed I2C over rpmsg AND over virtio-mmio)
+
+* [https://github.com/OpenAMP/openamp-system-reference/pull/20 system reference PR 20] to add I2C RAM app
+* [https://github.com/OpenAMP/zephyr-openamp-staging/pull/3 Zephyr OS staging PR 3 ] for required changes to ST board definition
+* [https://github.com/arnopo/linux/commits/virtio_mmio_i2c/ Kernel work]
+
