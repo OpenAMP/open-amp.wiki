@@ -14,5 +14,5 @@
 
 * [https://github.com/OpenAMP/openamp-system-reference/pull/20 system reference PR 20] to add I2C RAM app
 * [https://github.com/OpenAMP/zephyr-openamp-staging/pull/3 Zephyr OS staging PR 3 ] for required changes to ST board definition
-* [https://github.com/OpenAMP/linux-openamp-staging/pull/1 Kernel work]
+* [https://github.com/OpenAMP/linux-openamp-staging/pull/1 Linux Kernel staging PR 1] for virtio-mmio and virtio-i2c updates
 
