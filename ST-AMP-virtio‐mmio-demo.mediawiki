@@ -1,18 +1,48 @@
 
+== ntroducction ==
+This page provide information about demonstrators on STM32MP157-DK2 board to implement virtio-2C over virtio MMIO in AMP system.
 
+A document related to the associated study is available here: [https://drive.google.com/file/d/1iI-ddDGzDS4pNuFiF7Z9I04iD0VfiWI1/view?usp=drive_link Virtio MMIO for coprocessor study]
 
+== Cortex M4 simulate 2 RAMs connected on an I2C ==
+=== Requested Hardware ===
+stm32mp157F-DK2 board
 
-
-* M4 has physical I2C controler w/ bus and devices
-** M4 bridges the virtual I2C to the physical bus allowing Linux to access it as well
-* Or M4 has simpler model of an I2C RAM in memory and does not use the real hardware I2C
-** This version is easier to demo and port
-* M4 provides an I2C virtio-mmio controller device to Linux
-* [https://drive.google.com/file/d/1iI-ddDGzDS4pNuFiF7Z9I04iD0VfiWI1/view?usp=drive_link ST's I2C demo slide set]
-* [https://github.com/Nicolas62x/zephyr_stm32mp1/tree/virtio_mmio_i2c Zephyr work with full I2c bridge] (new branch with only I2C virtio)
-* [https://github.com/Nicolas62x/linux/tree/I2C-demo OLD Linux kernel work] (right now is mixed I2C over rpmsg AND over virtio-mmio)
+=== Related source code ===
 
 * [https://github.com/OpenAMP/openamp-system-reference/pull/20 system reference PR 20] to add I2C RAM app
 * [https://github.com/OpenAMP/zephyr-openamp-staging/pull/3 Zephyr OS staging PR 3 ] for required changes to ST board definition
 * [https://github.com/OpenAMP/linux-openamp-staging/pull/1 Linux Kernel staging PR 1] for virtio-mmio and virtio-i2c updates
 
+=== Build step === 
+Refer to [https://openamp.readthedocs.io/en/latest/demos/system_reference-ST.html System Reference Samples and Demos on STM32MP157C/F-DK2 board] to build the image for thr stm32mp157F-DK2 board updating the source code with references provided above.
+
+The Linux kernel image should be updated to include [https://github.com/OpenAMP/linux-openamp-staging/pull/1 Linux Kernel staging PR 1]
+
+=== Demos ===
+Refer to [https://github.com/OpenAMP/openamp-system-reference/blob/0a615d5dd5f930b7d159b18e2d1b9f76282f5d26/examples/zephyr/virtio_i2c_ram/README.rst examples/zephyr/virtio_i2c_ram/README.rst]
+
+
+== Sharing an I2C physical bus between the COrtex-A7 and the Cortex-M4 ==
+* The Cortex-M4 has physical I2C controller w/ bus and devices.
+* The Cortex-M4 bridges the virtual I2C to the physical bus allowing Linux on Cortex-A7 to access it as well.
+
+=== Requested Hardware ===
+* STM32MP115c-dk2 board
+* Nucleo shield ISK01A2
+* 2 SSD1306 displays connected on I2C arduino connectors:
+** display @0x3C: managed by Zephyr
+** display @0x3D: managed by Remote processor
+
+=== Related source code ===
+* [https://github.com/OpenAMP/linux-openamp-staging/pull/1 Linux Kernel staging PR 1] for virtio-mmio and virtio-i2c updates
+* [https://github.com/arnopo/zephyr_stm32mp1/tree/virtio_mmio_i2c Zephyr work with full I2c bridge] (new branch with only I2C virtio)
+* [https://github.com/arnopo/open-amp/tree/virtio_mmio_i2c openAMP work with virtio mmio and virtio-i2 devices]
+
+=== Build step === 
+Refer to [https://openamp.readthedocs.io/en/latest/demos/system_reference-ST.html System Reference Samples and Demos on STM32MP157C/F-DK2 board] to build the image for the stm32mp157F-DK2 board, updating the code with updating the source code with references provided above
+
+
+=== Demos ===
+Refer to https://github.com/arnopo/zephyr_stm32mp1/tree/virtio_mmio_i2c/samples/subsys/ipc/openamp_virtio_i2c
+On Lunix an application can be installed to play some demo on display connected on the I2C bus at address 0x3D 
