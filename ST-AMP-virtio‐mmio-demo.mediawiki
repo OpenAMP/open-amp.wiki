@@ -4,7 +4,7 @@ This page provide information about demonstrators on STM32MP157-DK2 board to imp
 
 A document related to the associated study is available here: [https://drive.google.com/file/d/1iI-ddDGzDS4pNuFiF7Z9I04iD0VfiWI1/view?usp=drive_link Virtio MMIO for coprocessor study]
 
-== Cortex M4 simulate 2 RAMs connected on an I2C ==
+== Demo 1: Zephyr on Cortex-M4 simulates 2 RAMs connected on an I2C ==
 === Requested Hardware ===
 stm32mp157F-DK2 board
 
@@ -23,7 +23,7 @@ The Linux kernel image should be updated to include [https://github.com/OpenAMP/
 Refer to [https://github.com/OpenAMP/openamp-system-reference/blob/0a615d5dd5f930b7d159b18e2d1b9f76282f5d26/examples/zephyr/virtio_i2c_ram/README.rst examples/zephyr/virtio_i2c_ram/README.rst]
 
 
-== Sharing an I2C physical bus between the COrtex-A7 and the Cortex-M4 ==
+== Demo 2: Sharing an I2C physical bus between the Cortex-A7 and the Cortex-M4 ==
 * The Cortex-M4 has physical I2C controller w/ bus and devices.
 * The Cortex-M4 bridges the virtual I2C to the physical bus allowing Linux on Cortex-A7 to access it as well.
 
