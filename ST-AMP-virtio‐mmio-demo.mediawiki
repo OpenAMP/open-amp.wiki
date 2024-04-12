@@ -1,4 +1,8 @@
 
+
+
+
+
 * M4 has physical I2C controler w/ bus and devices
 ** M4 bridges the virtual I2C to the physical bus allowing Linux to access it as well
 * Or M4 has simpler model of an I2C RAM in memory and does not use the real hardware I2C
@@ -10,5 +14,5 @@
 
 * [https://github.com/OpenAMP/openamp-system-reference/pull/20 system reference PR 20] to add I2C RAM app
 * [https://github.com/OpenAMP/zephyr-openamp-staging/pull/3 Zephyr OS staging PR 3 ] for required changes to ST board definition
-* [https://github.com/arnopo/linux/commits/virtio_mmio_i2c/ Kernel work]
+* [https://github.com/OpenAMP/linux-openamp-staging/pull/1 Kernel work]
 
