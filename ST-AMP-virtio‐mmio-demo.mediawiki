@@ -1,5 +1,5 @@
 
-== ntroducction ==
+== Introduction ==
 This page provide information about demonstrators on STM32MP157-DK2 board to implement virtio-2C over virtio MMIO in AMP system.
 
 A document related to the associated study is available here: [https://drive.google.com/file/d/1iI-ddDGzDS4pNuFiF7Z9I04iD0VfiWI1/view?usp=drive_link Virtio MMIO for coprocessor study]
