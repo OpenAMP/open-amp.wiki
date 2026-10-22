@@ -1,5 +1,9 @@
 = Meeting Notes =
 
+== 2026 ==
+[https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Technical-Call-Notes-2026 OpenAMP Technical Call Meeting notes for 2026]
+[https://github.com/OpenAMP/openamp-system-reference/wiki/OpenAMP-System-Reference-Meeting-Notes-2026 OpenAMP System Reference / End-to-end Example Working Group Meeting Notes for 2026]
+
 == 2025 ==
 [https://github.com/OpenAMP/openamp-system-reference/wiki/OpenAMP-System-Reference-Meeting-Notes-2025 OpenAMP System Reference / End-to-end Example Working Group Meeting Notes for 2025]
 
