@@ -1,3 +1,105 @@
+= 2026-11-05 =
+
+== Attended ==
+* Andrew, Arnaud, Ben, Iulia, Jan, Nathalie
+
+== Agenda ==
+* Congratulations on 2026.10 libraries release!
+* PRs for 2026.10 system reference/docs release
+* Virtio-msg collab resumes: CoreCollective Virtualization WG call Nov 12th
+* Any kernel topics?
+* Any Zephyr topics?
+* OpenAMP docs improvement project topics?
+* Other Recent PRs
+* 2026 task tracker / individual updates
+
+== Decisions/conclusions ==
+* The V2026.10 milestone list is the reference for what's targeted for the 2026.10 system reference/docs release
+* Virtio-msg collab resumes: call Nov 12th.  Non-CoreCollective members can attend CoreCollective Virtualization calls and see the mailing list archive.  [https://corecollective.dev/working-groups/virtualization Details on this page.]
+* Target: release system reference & docs at the end of this month; Arnaud will handle the system reference release, Bill will likely handle the documentation release
+
+== Action items ==
+* All: Add any PR you want included in the 2026.10 system reference/docs release to the V2026.10 milestone (or tell Arnaud) at least one week before end of November
+* All: Review open openamp-docs & system reference PRs and try to get them merged for the 2026.10 release
+** https://github.com/OpenAMP/openamp-system-reference/milestone/3
+** https://github.com/OpenAMP/openamp-docs/milestone/3
+
+== Notes ==
+* Introductions
+** Jan Bednar (AMD, tech marketing for OpenAMP in embedded software) joined his first OpenAMP call; attendees went around and gave quick intros
+
+* Release PRs (2026.10 system reference/docs)
+** If you need a PR included in the next release, flag it or add it directly to the V2026.10 milestone
+** Target is to release system reference & docs at the end of this month; would like milestone additions at least one week before that
+** Arnaud will release system reference himself, but Bill will likely do the documentation release
+*** https://github.com/OpenAMP/openamp-system-reference/milestone/3
+*** https://github.com/OpenAMP/openamp-docs/milestone/3
+** https://github.com/OpenAMP/openamp-system-reference/pull/106
+*** rpmsg buf size config via vdev config space (Tanmay)
+*** Ben tested on an AMD platform; merged
+** https://github.com/OpenAMP/openamp-system-reference/pull/119
+*** examples: libmetal: amd_linux_userspace: Uio updates (Ben)
+*** Ben's pushes after Arnaud's feedback are meant to address all of it; Arnaud to confirm tomorrow
+** https://github.com/OpenAMP/openamp-system-reference/pull/124
+*** examples: linux rpmsg-utils: fix chapter name in the README.md (Arnaud)
+*** New PR Arnaud just submitted; needs reviewers (Sipke, Ed, Bill, Tanmay requested)
+
+* Virtio-msg collab resumes
+** CoreCollective Virtualization working group is resuming the collaboration from Linaro HVAC call
+** Nov 12th Zoom call to kick it off; link posted on the [https://corecollective.dev/working-groups/virtualization CoreCollective Virtualization working group website]
+** If your company is a CoreCollective member (AMD already is — signed the agreement), sign up for an account at hub.corecollective.dev with your company email, then join the Virtualization working group
+** If your company isn't a member, it's free to join if you want to champion within your company, or you can follow along via the mailing list archive and attend the calls open to the general public
+** Mailing list archive: [https://lists.corecollective.dev/archives/list/virtualization-wg@lists.corecollective.dev/latest link]
+** Call info: [https://corecollective.dev/working-groups/virtualization/ link]
+
+* Any kernel or Zephyr topics?
+** Arnaud pushed the Zephyr release update; waiting on a second approval before merge, should be integrated into Zephyr soon
+** Arnaud's plan: push a PR to let the RPMsg buffer size be configured via vdev config space (keeping today's size as the default), to optimize message size; will integrate this into the Zephyr OpenAMP resource table sample
+** Iulia confirmed: this means updating the OpenAMP resource table sample
+** Works with Linux today (7.3); the corresponding Linux kernel-side change lands in Linux 7.4, but Arnaud's change is retrocompatible with 7.3
+** It's a Virtio feature; since Linux doesn't support declining it, Linux doesn't need to account for it
+
+* OpenAMP docs improvement project topics?
+** Iulia: Will look at the open docs PRs and try to help them get merged for the next release
+
+* Other Recent PRs
+** https://github.com/OpenAMP/open-amp/pull/712
+*** virtio_mmio: fix config read offset (atulakella)
+*** Merged
+** https://github.com/OpenAMP/open-amp/pull/708
+*** Update folder structure in readme (Sipke)
+*** Arnaud confirmed Sipke's changes address the feedback
+** https://github.com/OpenAMP/open-amp/pull/707
+*** Coverity static analysis fixups (Ben)
+*** Latest changes now depend on new [https://github.com/OpenAMP/libmetal/pull/377 libmetal PR #377] (Ben)
+** https://github.com/OpenAMP/open-amp/pull/706
+*** rpmsg: virtio: Check TX buffer length in get_tx_payload_buffer (atulakella)
+*** Still under discussion with submitter
+** https://github.com/OpenAMP/open-amp/pull/700
+*** virtio: mmio: Bound registered virtqueue setup (Ben)
+*** Arnaud still needs to think on this further; confirmed it's pushed to a future release
+** https://github.com/OpenAMP/libmetal/pull/376
+*** Restructure content in readme (Sipke)
+*** Ready once Sipke removes the issue reference from the commit message; still needs a second reviewer
+** https://github.com/OpenAMP/libmetal/pull/374
+*** Fix issue reported by test-all-metal-static (Arnaud)
+*** Ed and Tanmay are the listed reviewers; not tagged for the current release, so can wait until Tanmay is back — no urgency unless someone raises a concern
+** https://github.com/OpenAMP/libmetal/pull/343
+*** Add QNX cross-compilation support (dchordia)
+*** Submitter has moved the PR to Draft while finalizing fixes to elahav's feedback on a fork
+** https://github.com/OpenAMP/openamp-system-reference/pull/123
+*** examples: libmetal: amd_rpu: finalize PM init on ZynqMP (Ben)
+*** Reviewers added; neither Ed nor Tanmay (the reviewers) were on today's call, so skipped ahead
+** https://github.com/OpenAMP/openamp-system-reference/pull/122
+*** zephyr: add stm32mp257F-EV1 support (Arnaud)
+*** Waiting on a second review; already tagged for the 2026.10 release
+** https://github.com/OpenAMP/openamp-system-reference/pull/101
+*** examples: linux: add rpmsg udev rules and scripts (Tanmay)
+*** Deferred to the future, after #120; keeps the symlink discussion history
+
+* 2026 task tracker / individual updates
+** No one had updates
+
 = 2026-10-22 =
 
 == Attended ==
