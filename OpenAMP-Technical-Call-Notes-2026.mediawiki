@@ -1,3 +1,56 @@
+= 2026-11-19 =
+
+== Attended ==
+* Andrew, Arnaud, Ben, Bill, Dan, Ed, Iulia, Nathalie
+
+== Agenda ==
+* GitHub/Read the Docs authorization issue
+* Any kernel topics?
+* Any Zephyr topics?
+* Any OpenAMP docs improvement project topics?
+* New mailing list for technical call? Keep using system reference + RP lists? Use TSC list?
+* Recent PRs
+* 2026 task tracker / individual updates
+
+== Decisions/conclusions ==
+* Read the Docs/GitHub app authorization: cause identified (OpenAMP needs to re-declare Read the Docs as an authorized GitHub app). Not blocking — docs still generate correctly even though the CI status doesn't update.
+* Mailing lists: keep using both system reference and RP lists for the technical call agenda/notes for now; no new unified list.
+* open-amp PR #714 is more urgent than #715 — same patch, but #714 targets the v2026.10 branch.
+* Tag all the repos with v2026.10.1 even if it's the same as v2026.10, to prevent ambiguity
+* Documentation guidelines: adopt Title Case (per openamp-docs PR #103; no opposition on Discord).
+* Security policy: will only apply to open-amp and libmetal; other repos (docs/examples only) need a different, non-security policy.
+* libmetal #343 (QNX support): let dchordia and elahav keep discussing async on GitHub rather than inviting them onto the call.
+
+== Action items ==
+* Nathalie: Follow up with Megan Knight (OpenSSF) for guidance on what a security.md should say for repos that are not security-supported
+* (DONE) Nathalie: Provide Arnaud the latest version of the security policy so he can add it to GitHub
+* (DONE) Bill: Get GitHub invoice costs for Jamie's financials
+* Bill: Help with the Read the Docs/GitHub authorization issue if Arnaud hasn't resolved it by next Tuesday
+* Bill: Test [https://github.com/OpenAMP/openamp-system-reference/pull/120 openamp-system-reference PR #120] on hardware (earliest next Tuesday)
+* Bill: Look at [https://github.com/OpenAMP/meta-openamp/pull/54 meta-openamp PR #54] (Ben's questions) next week
+* Arnaud: Resolve the Read the Docs/GitHub app authorization issue
+* Arnaud: Release OpenAMP v2026.10.1 (point release with the config space fix), then submit a Zephyr PR to update the resource table sample with config space support
+* Arnaud: Merge [https://github.com/OpenAMP/open-amp/pull/714 open-amp PR #714] once Ed approves it, then push to both branches
+* Arnaud: Add Ed as a reviewer on [https://github.com/OpenAMP/libmetal/pull/377 libmetal PR #377]
+* Arnaud: Try to address Iulia's review comments on [https://github.com/OpenAMP/openamp-system-reference/pull/120 openamp-system-reference PR #120] before Bill's hardware test; if not resolved in time, open a follow-up issue listing Iulia's points to address after the release
+* Arnaud: Add the security policy to GitHub once Nathalie provides the latest version
+* Ed: Review [https://github.com/OpenAMP/open-amp/pull/714 open-amp PR #714] (today)
+* Dan: Approve [https://github.com/OpenAMP/open-amp/pull/700 open-amp PR #700] (stale nitpick comment can be ignored)
+* Iulia: Review [https://github.com/OpenAMP/libmetal/pull/377 libmetal PR #377]
+* Iulia: Review [https://github.com/OpenAMP/openamp-system-reference/pull/123 openamp-system-reference PR #123] (wants it in the system-reference .1 release)
+
+== Notes ==
+* GitHub/Read the Docs authorization issue
+** Arnaud: the link between Read the Docs and OpenAMP is broken, mainly due to a GitHub authorization update — OpenAMP now needs to be declared as an authorized GitHub app on Read the Docs
+** Arnaud already did the migration but isn't sure it's fully working; documentation is generated correctly, but Read the Docs isn't sending feedback back to GitHub, so the CI status for doc generation stays pending/no status update
+** Not a blocking point — Arnaud can manually check that everything is okay
+** Bill: when logging into Read the Docs it says projects need to be migrated to the new GitHub app; confirmed Arnaud already did that step
+** Bill occupied until Tuesday; will look into it then if Arnaud can't solve it in the meantime
+
+* OpenAMP Project Financials
+** Jamie had a line item in the financials for GitHub but no numerical value for the past year; Bill will try to get the invoices
+** Sipke's contract runs through December 31st; he'll be on vacation in December, so the approved funds may not be fully spent this year — something to discuss with him (e.g., do we carry last bit of budget into January?)
+
 = 2026-11-05 =
 
 == Attended ==
