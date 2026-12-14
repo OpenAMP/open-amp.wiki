@@ -1,3 +1,128 @@
+= 2026-12-03 =
+
+== Attended ==
+* Arnaud, Bill, Ed, Iulia, Nathalie
+
+== Agenda ==
+* OpenAMP Security Policy & EU CRA
+* Any kernel topics?
+* Any Zephyr topics?
+* Any OpenAMP docs improvement project topics?
+* V2026.10.1 release + 2026.10 Documentation & System Reference release
+* Recent PRs
+* 2026 task tracker / individual updates
+
+== Decisions/conclusions ==
+* OpenAMP docs improvement project: contractor work wraps up in December. Only minor fixes (e.g. merge conflicts) remain on his open PRs, which Arnaud can push himself if needed.
+* 2027 board project funding: no proposals submitted yet; will revisit at the spring board call.
+* V2026.10.1 release target: release open-amp, libmetal, system reference, and docs this week.
+* Read the Docs CI "pending" status on PRs is cosmetic — docs generate correctly and build details are visible even though the status doesn't update; this lowers the urgency of fixing it.
+* Next call: December 17th; no one indicated being on holiday by then yet
+
+== Action items ==
+* Arnaud: Tag open-amp, libmetal, system reference, and docs with 2026.10.0 and 2026.10.1, and create a branch in the docs repo for Bill to publish from
+* Arnaud: [https://github.com/OpenAMP/openamp-system-reference/pull/125 openamp-system-reference PR #125]
+* Arnaud: Ping Ben on Discord to review [https://github.com/OpenAMP/openamp-system-reference/pull/127 openamp-system-reference PR #127] (regression fix)
+* Bill: Look at [https://github.com/OpenAMP/meta-openamp/pull/54 meta-openamp PR #54] (Ben's questions) tomorrow or next week
+* Bill: Publish the documentation release once Arnaud provides the tagged branch
+* (IN PROGRESS) Nathalie: Follow up with Megan Knight (OpenSSF) next week on security.md guidance for repos that aren't security-supported
+* (DONE) Arnaud: Merge [https://github.com/OpenAMP/open-amp/pull/714 open-amp PR #714] once Ed approves it (merged 2026-12-04)
+* (DONE) Arnaud: Merge [https://github.com/OpenAMP/open-amp/pull/715 open-amp PR #715] after #714, using Iulia's existing review (merged 2026-12-04)
+* (DONE) Arnaud: Merge [https://github.com/OpenAMP/libmetal/pull/377 libmetal PR #377] (merged 2026-12-08)
+* (DONE) Bill: Review and merge [https://github.com/OpenAMP/openamp-system-reference/pull/120 openamp-system-reference PR #120], based on Arnaud's testing on his ST platform (merged 2026-12-04)
+* (DONE) Iulia: Review [https://github.com/OpenAMP/openamp-system-reference/pull/127 openamp-system-reference PR #127] regression, needed for tomorrow's release target
+* (DONE) Nathalie: Add herself as reviewer on [https://github.com/OpenAMP/openamp-system-reference/pull/126 openamp-system-reference PR #126]
+* (DONE) Nathalie: Add herself as second reviewer on [https://github.com/OpenAMP/open-amp/pull/716 open-amp PR #716] (merged 2026-12-08)
+* (DONE) Nathalie: Add herself as reviewer on [https://github.com/OpenAMP/libmetal/pull/379 libmetal PR #379] (merged 2026-12-08)
+
+== Notes ==
+* Security policy / EU CRA
+** Nathalie attended the OpenSSF workshop on EU CRA at Open Source Summit Europe; the community was asked what artifacts (e.g. broader security.md templates) OpenSSF should create for projects trying to comply
+** She reached out to Megan Knight, who facilitated the breakout group, but Megan is currently at AWS re:Invent; Nathalie will follow up next week to see if the task has been assigned to an OpenSSF working group to follow
+
+* Kernel / Zephyr topics
+** Arnaud's only topic ties into the release (RPMsg config space fix), so it was folded into the release discussion rather than being a separate item
+
+* OpenAMP docs improvement project
+** Sipke emailed that his OpenAMP work is finished and he'll be OOO in December; thanked the team for the collaboration
+** Arnaud replied thanking him and said he'd address any remaining points if needed
+** Sipke had previously asked if OpenAMP was interested in further contracting; the board hasn't discussed 2027 projects yet since the financials report from the Linaro accounts team only arrived recently
+** Anyone on the Board can propose 2027 projects by email; Bill thinks it's better to wait until spring given the holiday season and his being OOO in Jan & Feb
+
+* V2026.10.1 release + 2026.10 Documentation & System Reference release
+** [https://github.com/OpenAMP/open-amp/pull/714 open-amp PR #714]: fixes a config space issue to align with Linux; Iulia already reviewed it; Arnaud wants to release everything this week (target Friday) and will merge with just Iulia's review if needed; Ed will try to review it this afternoon
+** Arnaud will tag open-amp, libmetal, system reference, and docs with both 2026.10.0 and 2026.10.1
+** [https://github.com/OpenAMP/openamp-system-reference/pull/127 openamp-system-reference PR #127]: fixes a regression introduced by one of Ben's commits; needs review — Arnaud will ping Ben on Discord, and Iulia will also take a look given it's needed for release by tomorrow
+** [https://github.com/OpenAMP/openamp-system-reference/pull/120 openamp-system-reference PR #120]: already approved by Arnaud and Iulia; Bill can't test it on hardware but is fine merging based on Arnaud's testing on his ST platform; Bill posted the review and will put the link in the chat
+** Documentation release: Arnaud will create tags and a dedicated branch so the docs repo references the right versions; Bill will handle publishing
+** Read the Docs CI check showing "pending" on many PRs: not blocking — it's a reporting issue where Read the Docs isn't sending status back to GitHub even though the docs build and generate correctly (build details are visible); this makes fixing it less urgent
+
+* Recent PRs
+** https://github.com/OpenAMP/open-amp/pull/717
+*** rpmsg: virtio: Harden RX path against malformed peer frames (Ben)
+*** Needs reviewers assigned; Arnaud is focused on the release and hasn't had bandwidth for PRs not targeting it — will assign once he does
+** https://github.com/OpenAMP/open-amp/pull/716
+*** Update Titles to Title Case as per Document Guidelines (Sipke)
+*** Nathalie added herself as a second reviewer
+** https://github.com/OpenAMP/open-amp/pull/715
+*** backport on main from openamp v2026.10.1 (Arnaud)
+*** Same fix as #714, just a rebase/cherry-pick to main; Iulia's review on #714 covers it — Arnaud will merge after #714 lands
+** https://github.com/OpenAMP/open-amp/pull/707
+*** Coverity static analysis fixups (Ben)
+*** Skipped — Ben isn't on the call and it's in draft state until libmetal PR #377 merges
+** https://github.com/OpenAMP/open-amp/pull/706
+*** rpmsg: virtio: Check TX buffer length in get_tx_payload_buffer (atulakella)
+*** Submitter pushed changes; deferred to discuss after the release
+** https://github.com/OpenAMP/open-amp/pull/700
+*** virtio: mmio: Bound registered virtqueue setup (Ben)
+*** Already has two approvals; just needs bandwidth to merge
+** https://github.com/OpenAMP/libmetal/pull/379
+*** Update Titles to Title Case as per OpenAMP Document Guidelines (Sipke)
+*** Nathalie added herself as a reviewer
+** https://github.com/OpenAMP/libmetal/pull/378
+*** Overlapping IRQ ranges and duplicate bus registration (JDLambrose1231)
+*** Submitter yet to address Arnaud's requested changes
+** https://github.com/OpenAMP/libmetal/pull/377
+*** utilities: Add bounded bitmap accessors (Ben)
+*** Approved by Iulia and Arnaud; ready to merge
+** https://github.com/OpenAMP/libmetal/pull/374
+*** Fix issue reported by test-all-metal-static (Arnaud)
+*** Has one review (Ed); waiting on Tanmay for the second
+** https://github.com/OpenAMP/libmetal/pull/343
+*** Add QNX cross-compilation support (dchordia)
+*** Still an active discussion between dchordia and elahav on GitHub; no call action needed
+** https://github.com/OpenAMP/openamp-system-reference/pull/128
+*** examples: legacy_apps: xlnx: derive linker placement from metadata (Ben)
+*** Needs reviewers assigned, along with #126 and #125 — Arnaud will handle all three the same way
+** https://github.com/OpenAMP/openamp-system-reference/pull/126
+*** Update Titles to Title Case as per OpenAMP Document Guidelines (Sipke)
+*** Nathalie added herself as a reviewer
+** https://github.com/OpenAMP/openamp-system-reference/pull/125
+*** Mbv rpmsg and libmetal demo single remoteproc (Ben)
+*** Grouped with #128 and #126 as needing reviewers assigned
+** https://github.com/OpenAMP/openamp-system-reference/pull/123
+*** examples: libmetal: amd_rpu: finalize PM init on ZynqMP (Ben)
+*** Ready to merge
+** https://github.com/OpenAMP/openamp-system-reference/pull/101
+*** examples: linux: add rpmsg udev rules and scripts (Tanmay)
+*** Keeps the symlink discussion history
+*** Let's discuss during the OpenAMP Technical call on Dec 17th
+** https://github.com/OpenAMP/openamp-docs/pull/106
+*** Add to title case utility (Sipke)
+*** No review needed — it's a utility script, not documentation or code
+** https://github.com/OpenAMP/openamp-docs/pull/105
+*** Update Titles to Title Case as per Document Guidelines (Sipke)
+*** Ready to go with two approvals
+** https://github.com/OpenAMP/meta-openamp/pull/54
+*** fix override order on append operators (twoerner)
+*** Bill hasn't looked at it yet; will take a look tomorrow or next week
+
+* 2026 task tracker / individual updates
+** Arnaud: new personal task to publish the security policy; hasn't had time yet
+** Bill: no updates
+** Iulia: no updates
+
+
 = 2026-11-19 =
 
 == Attended ==
