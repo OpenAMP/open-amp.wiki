@@ -20,12 +20,13 @@
 * Next call: December 17th; no one indicated being on holiday by then yet
 
 == Action items ==
-* Arnaud: Tag open-amp, libmetal, system reference, and docs with 2026.10.0 and 2026.10.1, and create a branch in the docs repo for Bill to publish from
-* Arnaud: [https://github.com/OpenAMP/openamp-system-reference/pull/125 openamp-system-reference PR #125]
-* Arnaud: Ping Ben on Discord to review [https://github.com/OpenAMP/openamp-system-reference/pull/127 openamp-system-reference PR #127] (regression fix)
+publish from
+* Arnaud: Add reviewers to [https://github.com/OpenAMP/openamp-system-reference/pull/125 openamp-system-reference PR #125]
 * Bill: Look at [https://github.com/OpenAMP/meta-openamp/pull/54 meta-openamp PR #54] (Ben's questions) tomorrow or next week
 * Bill: Publish the documentation release once Arnaud provides the tagged branch
 * (IN PROGRESS) Nathalie: Follow up with Megan Knight (OpenSSF) next week on security.md guidance for repos that aren't security-supported
+* (OBSOLETE) Arnaud: Ping Ben on Discord to review [https://github.com/OpenAMP/openamp-system-reference/pull/127 openamp-system-reference PR #127] (regression fix)
+* (DONE) Arnaud: Tag open-amp, libmetal, system reference, and docs with 2026.10.0 and 2026.10.1, and create a branch in the docs repo for Bill to 
 * (DONE) Arnaud: Merge [https://github.com/OpenAMP/open-amp/pull/714 open-amp PR #714] once Ed approves it (merged 2026-12-04)
 * (DONE) Arnaud: Merge [https://github.com/OpenAMP/open-amp/pull/715 open-amp PR #715] after #714, using Iulia's existing review (merged 2026-12-04)
 * (DONE) Arnaud: Merge [https://github.com/OpenAMP/libmetal/pull/377 libmetal PR #377] (merged 2026-12-08)
