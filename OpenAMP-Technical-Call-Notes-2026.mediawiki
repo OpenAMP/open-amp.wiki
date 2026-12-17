@@ -1,3 +1,143 @@
+= 2026-12-17 =
+
+== Attended ==
+* Andrew, Arnaud, Ben, Bill, Ed, Iulia, Nathalie, Tanmay
+
+== Agenda ==
+* What to do with 12/31 call?
+* Any kernel topics?
+* Any Zephyr topics?
+* Any OpenAMP docs improvement project topics?
+* OpenAMP Security Policy
+* 2026.10.1 fix discussion
+* Recent PRs
+* 2026 task tracker / individual updates
+
+== Decisions/conclusions ==
+* Next call: move from Dec 31st to Jan 7th
+* GPIO RPMsg patch (NXP): on hold for now; Iulia to check if it's still on their roadmap
+* 2026.10.1 config space fix: may have an unnecessary TX/RX buffer size swap on the host side; needs HW verification before deciding whether to revert (which would mean a 2026.10.2 release)
+* RPMsg device symlink naming (system-reference PR #101/#120): Needs more thought/discussion on symlink directory & how to disambiguate multiple cores announcing the same channel name; a Linux-side name-service prefix/suffix convention could help but shouldn't block the symlink work itself — can raise the prefix idea on the Linux mailing list as a separate track
+* open-amp PR #707 (Coverity fixups): closed; Ben split it into several smaller, independently reviewable PRs per Arnaud's preference for short PRs over one large one
+
+== Action items ==
+* Arnaud: Look into Iulia's Zephyr address-translation PR ([https://github.com/zephyrproject-rtos/zephyr/pull/126177 zephyr PR #126177])
+* Arnaud: Merge [https://github.com/OpenAMP/openamp-system-reference/pull/126 openamp-system-reference PR #126] when he has bandwidth
+* Arnaud: Ping atulakella to rebase [https://github.com/OpenAMP/open-amp/pull/706 open-amp PR #706]; asked Ed or Tanmay to review before merging
+* Bill: Look at [https://github.com/OpenAMP/meta-openamp/pull/55 meta-openamp PR #55] tomorrow or next week
+* Iulia: Check whether the NXP GPIO RPMsg patch is still on the contributor's roadmap or being dropped upstream
+* (DONE) Nathalie: Review [https://github.com/OpenAMP/open-amp/pull/719 open-amp PR #719] and [https://github.com/OpenAMP/libmetal/pull/380 libmetal PR #380] (SECURITY.md) today
+* (DONE) Nathalie: Look up where the Core Collective Virtio message working group notes are posted and share
+* Tanmay: Test the 2026.10.1 config space buffer-size swap on hardware; post the equivalent Linux-side change
+* Tanmay: Post a proposal on [https://github.com/OpenAMP/openamp-system-reference/pull/101 openamp-system-reference PR #101] covering symlink directory choice and multi-core naming disambiguation
+* Tanmay: Raise the RPMsg name-service prefix/suffix proposal on the Linux mailing list
+* Tanmay: Review [https://github.com/OpenAMP/openamp-system-reference/pull/125 openamp-system-reference PR #125] and [https://github.com/OpenAMP/openamp-system-reference/pull/123 openamp-system-reference PR #123]
+* Tanmay: Sync with Edgar on Core Collective Virtio message work ahead of a possible KV260 demo
+
+== Notes ==
+* Kernel topics
+** Arnaud asked Iulia about the status of the GPIO RPMsg patch from NXP — no activity seen on it for a while
+** Iulia: it's on hold for now; she'll check with colleagues if it's still on their roadmap
+
+* Zephyr topics
+** Arnaud plans to push the 2026.10.1 work - will wait for Tanmay to test & see if we need 2026.10.2 first
+** Iulia has a PR on address translation for shared memory; an ARM contributor wants to add a device-tree-based translation approach on top of it and has pushed a new version she hasn't reviewed yet — she shared the link ([https://github.com/zephyrproject-rtos/zephyr/pull/126177 zephyr PR #126177]) and Arnaud will take a look
+
+* OpenAMP docs improvement project
+** Bill confirmed [https://openamp.readthedocs.io/en/v2026.10.1/ 2026.10 docs release] is done
+** Read the Docs CI check still reports "pending" instead of pass/fail on PRs touching docs; not blocking since the docs do build correctly and build details remain visible — Arnaud hasn't had time to dig deeper but manually checks the action when there's doc impact
+
+* OpenAMP Security Policy
+** Arnaud submitted [https://github.com/OpenAMP/open-amp/pull/719 open-amp PR #719] and [https://github.com/OpenAMP/libmetal/pull/380 libmetal PR #380] (SECURITY.md); Ed has approved both, Arnaud just wants a second review
+** Nathalie will take a look today
+
+* 2026.10.1 fix discussion
+** Arnaud's config space fix ([https://github.com/OpenAMP/open-amp/pull/714/commits/e6f2c08bc20e72c8e31e81db1ab8acb6bda341be commit]) addresses a Linux/remote config-space buffer description mismatch
+** Tanmay thinks the device-to-host / host-to-device buffer size field swap this fix introduced may not have been needed — on the host side it could be swapping the TX and RX buffer sizes
+** Tanmay will post the equivalent Linux-side change and test on hardware to confirm the correct TX/RX buffer sizes
+** If the fix needs to be reverted, Arnaud will wait for Tanmay's results before sending a pull request to Zephyr, and the project would release 2026.10.2
+
+* Possible bot contributor account
+** Nathalie flagged that a new contributor who'd approved a PR that got merged looked like it might be a bot account, based on a scattered/unrelated mix of repos in their account history
+** Arnaud clarified that, in this case, he had merged based on Iulia's approval and based not on the unknown contributor's approval.  Agrees it looks like a bot.
+
+* Recent PRs
+** https://github.com/OpenAMP/open-amp/pull/720
+*** remoteproc, rpmsg: Use new bounded libmetal bitmap accessors (Arnaud)
+*** Merged
+** https://github.com/OpenAMP/open-amp/pull/719
+*** Add SECURITY.md to enhance security policy details (Arnaud)
+*** Approved by Ed; Nathalie will review today
+** https://github.com/OpenAMP/open-amp/pull/717
+*** rpmsg: virtio: Harden RX path against malformed peer frames (Ben)
+*** Ben rebased after a CI fix; still needs review from Arnaud, Ed and Tanmay — not high priority
+** https://github.com/OpenAMP/open-amp/pull/707
+*** Coverity static analysis fixups (Ben)
+*** Closed — Ben split it into smaller, independently reviewable PRs per Arnaud's preference: 
+**** [https://github.com/OpenAMP/open-amp/pull/721 #721] (proxy: bound _open filename length)
+**** [https://github.com/OpenAMP/open-amp/pull/722 #722] (remoteproc_virtio: validate vdev resource accesses)
+**** [https://github.com/OpenAMP/open-amp/pull/723 #723] (virtio: check pointers before dereference)
+**** [https://github.com/OpenAMP/open-amp/pull/724 #724] (remoteproc: bound notification ID allocation)
+** https://github.com/OpenAMP/open-amp/pull/706
+*** rpmsg: virtio: Check TX buffer length in get_tx_payload_buffer (atulakella)
+*** Approved by Arnaud; waiting on one more approver (Ed or Tanmay) and a rebase for a clean CI run
+** https://github.com/OpenAMP/libmetal/pull/380
+*** Add SECURITY.md to enhance security policy details (Arnaud)
+*** Approved by Ed; Nathalie will review today
+** https://github.com/OpenAMP/libmetal/pull/378
+*** Overlapping IRQ ranges and duplicate bus registration (JDLambrose1231)
+*** Pending: Submitter to address Arnaud's requested changes
+** https://github.com/OpenAMP/libmetal/pull/374
+*** Fix issue reported by test-all-metal-static (Arnaud)
+*** Has one review (Ed); waiting on Tanmay for the second
+** https://github.com/OpenAMP/libmetal/pull/343
+*** Add QNX cross-compilation support (dchordia)
+*** Pending: Submitter to address Arnaud's requested changes
+** https://github.com/OpenAMP/openamp-system-reference/pull/128
+*** examples: legacy_apps: xlnx: derive linker placement from metadata (Ben)
+*** Needs reviewers assigned
+** https://github.com/OpenAMP/openamp-system-reference/pull/126
+*** Update Titles to Title Case as per OpenAMP Document Guidelines (Sipke)
+*** Approved by Arnaud and Nathalie.  Arnaud merged.
+** https://github.com/OpenAMP/openamp-system-reference/pull/125
+*** Mbv rpmsg and libmetal demo single remoteproc (Ben)
+*** Tanmay will review
+** https://github.com/OpenAMP/openamp-system-reference/pull/123
+*** examples: libmetal: amd_rpu: finalize PM init on ZynqMP (Ben)
+*** Has two approvals (Arnaud, Iulia)
+*** Tanmay to also review before merge
+** https://github.com/OpenAMP/meta-openamp/pull/55
+*** rpmsg-examples: Fix Zephyr RPMsg firmware instructions (Ben)
+*** Approved by Mark; still needs one more reviewer assigned — Bill will take a look tomorrow or next week
+** Nothing new in openamp-demo or openamp-docs
+
+* RPMsg device symlink naming (system-reference PR #101 / #120)
+** [https://github.com/OpenAMP/openamp-system-reference/pull/120 openamp-system-reference PR #120] (merged Dec 4th) creates RPMsg devices under /dev automatically via udev rules whenever a remote processor announces a name service, but the device names are just generic (e.g. /dev/rpmsg0, rpmsg1...) — a user-space app still can't tell which channel/endpoint a given device corresponds to
+** [https://github.com/OpenAMP/openamp-system-reference/pull/101 openamp-system-reference PR #101] is Tanmay's earlier, still-open proposal to additionally create a symlink named after the announced channel name, so apps know exactly which endpoint they're talking to
+** Bill asked for the context/README showing the merged flow vs. the symlink proposal; Tanmay walked through both (the READMEs in PR #101 and #120 document the flow)
+** Arnaud's main concern: can the symlink name be guaranteed stable across boots? Two remote processors can enumerate in a different order from boot to boot (seen on STM32MP2 with a Cortex-M33 and Cortex-M4), and multiple instances can share the same name service name — e.g. the Zephyr OpenAMP remoteproc sample announces two RPMsg TTY channels (console and serial) under the same name, so which one lands on which /dev node isn't guaranteed either
+** Tanmay: if there are multiple cores with static endpoints, he'd expect the name to be stable per boot; for dynamic endpoints, at least the name should stay consistent across boots. Possible mitigation: make the name-service name unique per RPU (e.g. suffix per core) to avoid ambiguity
+** Arnaud suggested a more generic fix: a name-service name suffix/prefix convention (discussed previously with Mathieu) so two name services with the same base feature can be distinguished without a new compatible string for every new Linux driver variant
+** Tanmay noted static endpoints already let firmware designate purpose (shell vs. console), but that's firmware-dependent and hard to generalize; also raised a longest-prefix-match concern if two RPMsg TTY driver versions coexist with overlapping compatible-string prefixes
+** Bill: the symlink work and the prefix convention should be decoupled — the symlink should include the processor and announced endpoint name regardless of whether a prefix rule exists; apps can wildcard-match a directory listing if there's ambiguity. A prefix rule, if adopted, should use an explicit separator character between the base name and suffix
+** Next steps: 
+*** Tanmay to raise the prefix idea separately on the Linux mailing list
+*** Tanmay will think it through further and post a proposal on PR #101 covering (1) which directory to create the symlink in, and (2) how to name/disambiguate symlinks when multiple cores share the same name service announcement — not planning to write code until the discussion is finalized (ideally by January)
+
+* 2026 task tracker / individual updates
+** Arnaud: push the firmware release (2026.10.1 or .2, depending on Tanmay's HW test results) and continue security policy work (in progress)
+** Bill: no updates
+** Iulia: no updates
+** Tanmay: no updates
+
+* Virtio message / KV260
+** Tanmay asked about progress on upstreaming Virtio message, since he wants to bring the stack to a KV260 demo and wanted to check timing
+** Nathalie: Core Collective's virtualization Virtio working group has funded phase 1 of work relating to virtio-msg; phase 2 funding is in discussion among member companies. She'll look up where the group's notes are posted and share
+** Bill: hasn't joined those calls yet, plans to in the new year; had a sync with Ilias — funding cleared but no merging progress yet. Suggested Tanmay sync with Edgar as the best resource there
+** No one is currently working on Virtio message between an A-core and an R-core specifically; current related work is on PCIe-based systems (e.g. "5050A") within Xen and other hypervisors — the coprocessor/Zephyr case might fit in a phase 2
+** Arnaud: an existing A-core/R-core sample exists but is out of date and would need rebasing; separately, it seems someone (possibly from NXP) has started reworking the Linux remoteproc Virtio driver
+
+
 = 2026-12-03 =
 
 == Attended ==
